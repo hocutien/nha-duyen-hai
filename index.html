@@ -27,32 +27,26 @@
   .tmbody th{background:#f3f4f6}
   .tmbody .warn{background:#fff7e6;border-left:3px solid #f59e0b;padding:6px 8px;border-radius:4px}
   .tmbody ul{padding-left:18px;margin:4px 0}
+  .top{position:fixed;left:8px;right:8px;top:8px;z-index:2;display:flex;flex-direction:column;gap:8px;pointer-events:none}.top>*{pointer-events:auto}
+  .mode{display:flex;align-self:flex-start;background:#fff;border-radius:10px;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.22)}.mode button{border:0;background:none;border-radius:8px;min-height:40px;padding:0 16px;font:600 14px system-ui;color:#1c2b31}.mode .on{background:#b45f06;color:#fff}
+  .top .bar{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.top .bar button{white-space:nowrap;min-height:40px;border-radius:10px;padding:0 13px}
+  .bar2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar2>*{white-space:nowrap;flex:none}
+  .dock{position:fixed;left:8px;right:8px;bottom:8px;z-index:3;display:flex;gap:6px;max-width:520px;margin:auto}.dock button{flex:1 1 auto;min-height:46px;border:0;border-radius:10px;background:#1c2b31;color:#fff;font:500 14px system-ui;padding:0 10px}.dock button.on{background:#b45f06}.dock button:last-child{flex:0 0 46px}
+  .pn{position:fixed;left:8px;right:8px;bottom:62px;z-index:3;max-width:492px;margin:auto;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.28);font-size:14px;line-height:1.45;color:#1c2b31;max-height:60vh;overflow:auto}.pn[hidden]{display:none}
+  .pn>div{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 12px}.pn button{border:1px solid #cdd5d4;background:#fff;border-radius:8px;min-height:42px;padding:0 13px;font:inherit;color:inherit}.pn button.on{background:#1c2b31;color:#fff}
+  .lk a{display:flex;flex-direction:column;padding:9px 0;border-bottom:1px solid #e5e9e8;color:inherit;text-decoration:none}.lk a:last-child{border:0}.lk span{color:#5b6b71;font-size:13px}
 </style>
 </head>
 <body>
 <div id="c"></div>
+<div class="top"><div class="mode" role="group" aria-label="Phương án"><button id="mMin">Tối thiểu</button><button id="mFull">Hoàn thiện</button></div>
 <div class="bar">
-  <button data-v="lo" class="on">Nhìn từ lộ</button>
-  <button data-v="tong">Tổng thể</button>
-  <button data-v="tren">Từ trên (Bắc ↑)</button>
-  <button data-v="trong">Bên trong</button>
-  <button data-v="song">Phối cảnh sông</button>
-  <button id="mai">Ẩn mái</button>
-  <button id="nhan">Hiện chữ</button>
-  <button id="tl">Tương lai: tường, nền</button>
-  <button id="dn">Điện</button>
-  <button id="nc">Nước</button>
-  <button id="mg">Mạng</button>
-  <button id="cay">Ẩn cây</button>
-  <button id="pa">PA A: sân thượng</button>
-  <button id="pb">PA B: lầu gỗ</button>
-</div>
+  <button data-v="lo" class="on">Từ lộ</button><button data-v="trong">Bên trong</button><button data-v="khu">WC + giặt</button><button data-v="tong">Tổng thể</button><button data-v="tren">Từ trên</button><button data-v="song">Phía sông</button>
+</div></div>
 <div class="bar bar2" id="ckt" style="display:none"><button data-k="all" class="on">Tất cả mạch</button><button data-k="FD">Nguồn + tiếp địa</button><button data-k="C1">C1 đèn</button><button data-k="C2">C2 ổ nhà chính</button><button data-k="C3">C3 máy lạnh</button><button data-k="C4">C4 tủ mạng</button><button data-k="R1">R1 bếp từ</button><button data-k="R2">R2 ổ bếp</button><button data-k="R3">R3 giặt sấy</button><button data-k="R4">R4 nóng lạnh</button><button data-k="R5">R5 ngoài trời</button><span class="lg"><i style="background:#e53935"></i>L <i style="background:#1e88e5"></i>N <i style="background:repeating-linear-gradient(90deg,#43a047 0 4px,#fdd835 4px 8px)"></i>PE</span></div>
-<button id="tm" class="tmbtn">📋 Thuyết minh</button>
-<a class="tmbtn" style="bottom:160px;text-decoration:none" href="https://hocutien.github.io/nha-duyen-hai/map.html">🗺 Bản đồ thực địa</a>
-<a class="tmbtn" style="bottom:244px;text-decoration:none" href="dien.html">⚡ Điện · 💧 Nước · 🌐 Mạng</a>
-<a class="tmbtn" style="bottom:286px;text-decoration:none" href="ban-ve/">📐 Bản vẽ thiết kế</a>
-<a class="tmbtn" style="bottom:202px;text-decoration:none" target="_blank" href="https://earth.google.com/web/@9.6204462,106.4984046,3a,140d,35y,230h,65t,0r">🌍 Google Earth 3D</a>
+<div class="dock"><button data-p="pLop">Lớp</button><button id="tm">Thuyết minh</button><button data-p="pLk">Trang khác</button><button data-p="pHd" aria-label="Hướng dẫn">?</button></div>
+<div class="pn" id="pLop" hidden><b>Hệ thống</b><div><button id="dn">Điện</button><button id="nc">Nước</button><button id="mg">Mạng</button></div><b>Hiển thị</b><div><button id="mai">Ẩn mái</button><button id="nhan">Hiện chữ</button><button id="cay">Ẩn cây</button></div><b>Phương án về sau</b><div><button id="tl">Tường, nâng nền</button><button id="pa">A: sân thượng</button><button id="pb">B: lầu gỗ</button></div></div>
+<div class="pn lk" id="pLk" hidden><a href="toi-thieu.html"><b>Gói tối thiểu</b><span>Mặt bằng, dự toán, thứ tự làm</span></a><a href="ban-ve/"><b>Bản vẽ thiết kế</b><span>17 tờ PDF và DXF</span></a><a href="dien.html"><b>Điện, nước, mạng</b><span>Sơ đồ chi tiết</span></a><a href="map.html"><b>Bản đồ thực địa</b><span>Ảnh vệ tinh, GPS</span></a><a target="_blank" href="https://earth.google.com/web/@9.6204462,106.4984046,3a,140d,35y,230h,65t,0r"><b>Google Earth</b><span>Xem vị trí nhà</span></a></div>
 <div id="tmp" class="tm" hidden>
 <div class="tmhead"><b>Thuyết minh kỹ thuật – Nhà Duyên Hải</b><button id="tmx">✕</button></div>
 <div class="tmbody">
@@ -364,8 +358,8 @@
 <li>Kết quả xét nghiệm nước giếng.</li></ul>
 </div></div>
 
-<div id="compass" title="Hướng Bắc" style="position:fixed;right:12px;top:60px;width:48px;height:48px;z-index:6;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(0,0,0,.3)"><svg id="cneedle" viewBox="-24 -24 48 48" width="48" height="48"><polygon points="0,-17 6,0 -6,0" fill="#d32f2f"/><polygon points="0,17 6,0 -6,0" fill="#90a4ae"/><text x="0" y="-8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">B</text></svg></div>
-<div class="note"><b>Kéo 1 ngón</b>: xoay · <b>2 ngón</b>: phóng to. Ranh vàng: đất sử dụng (phần đã cấp theo GCN + phần chưa cấp ~1.200m² dò theo ảnh vệ tinh), vạch đỏ: ranh GCN phía sau. Bật riêng từng lớp: <b>Điện</b> (vẽ từng sợi: đỏ = pha L · xanh dương = trung tính N · sọc vàng-xanh = tiếp địa PE · ống luồn xám mờ; bấm C1…R5 để xem riêng từng mạch) · <b>Nước</b> (xanh dương = nước lạnh · đỏ = nước nóng · xám = thoát nước thải · xám nhạt = nước mưa · đen = van khoá, vàng = van an toàn) · <b>Mạng</b> (xanh tím trục Ø32 + nhánh cáp mạng · cam cáp quang · xám ống chờ).</div>
+<div id="compass" title="Hướng Bắc" style="position:fixed;right:12px;top:112px;width:48px;height:48px;z-index:6;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(0,0,0,.3)"><svg id="cneedle" viewBox="-24 -24 48 48" width="48" height="48"><polygon points="0,-17 6,0 -6,0" fill="#d32f2f"/><polygon points="0,17 6,0 -6,0" fill="#90a4ae"/><text x="0" y="-8" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">B</text></svg></div>
+<div class="pn" id="pHd" hidden><b>Kéo 1 ngón</b>: xoay · <b>2 ngón</b>: phóng to. Ranh vàng: đất sử dụng (phần đã cấp theo GCN + phần chưa cấp ~1.200m² dò theo ảnh vệ tinh), vạch đỏ: ranh GCN phía sau. Bật riêng từng lớp: <b>Điện</b> (vẽ từng sợi: đỏ = pha L · xanh dương = trung tính N · sọc vàng-xanh = tiếp địa PE · ống luồn xám mờ; bấm C1…R5 để xem riêng từng mạch) · <b>Nước</b> (xanh dương = nước lạnh · đỏ = nước nóng · xám = thoát nước thải · xám nhạt = nước mưa · đen = van khoá, vàng = van an toàn) · <b>Mạng</b> (xanh tím trục Ø32 + nhánh cáp mạng · cam cáp quang · xám ống chờ).</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1088,17 +1082,17 @@ label('Ao',36,55,1.5);
 
 // ---- goc nhin ----
 function S(a,b,z){const v=new THREE.Vector3(a,z,-b);v.applyAxisAngle(new THREE.Vector3(0,1,0),PHI);return v;}
-const views={lo:[S(12,-16,3.2),S(13,8,1.5)],tong:[S(-35,-45,75),S(25,45,0)],tren:[S(27,48,175).add(new THREE.Vector3(0,0,1)),S(27,48,0)],trong:[S(12.5,-1,19),S(13,12.5,0)],song:[S(-12,-38,30),S(38,130,0)]};
+const views={lo:[S(12,-16,3.2),S(13,8,1.5)],tong:[S(-35,-45,75),S(25,45,0)],tren:[S(27,48,175).add(new THREE.Vector3(0,0,1)),S(27,48,0)],trong:[S(12.5,-1,19),S(13,12.5,0)],khu:[S(11.6,9.5,8.5),S(11.2,17,0.6)],song:[S(-12,-38,30),S(38,130,0)]};
 function go(k){const v=views[k];camera.position.copy(v[0]);controls.target.copy(v[1]);controls.update();
   document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));
-  setCut(k==='trong');setRoof(k!=='trong');}
+  const inn=k==='trong'||k==='khu';setCut(inn);setRoof(!inn);}
 let roofOn=true;function setRoof(on){roofOn=on;roofs.forEach(r=>r.visible=on);document.getElementById('mai').textContent=on?'Ẩn mái':'Hiện mái';}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.getElementById('mai').onclick=()=>setRoof(!roofOn);
 let lblOn=false;function syncLbl(){labels.forEach(l=>{const own=l.parent===site;l.visible=lblOn&&!(own&&(mD.visible||mN.visible||mM.visible));});}
 document.getElementById('nhan').onclick=e=>{lblOn=!lblOn;syncLbl();e.target.textContent=lblOn?'Ẩn chữ':'Hiện chữ';};
 const CK=document.getElementById('ckt');CK.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.k;Object.entries(DG).forEach(([kk,g])=>g.visible=(k==='all'||kk===k));CK.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===bt));});
-document.getElementById('dn').addEventListener('click',()=>setTimeout(()=>{CK.style.display=mD.visible?'flex':'none';CK.style.top=(document.querySelector('.bar').offsetHeight+14)+'px';}));
+document.getElementById('dn').addEventListener('click',()=>setTimeout(()=>{CK.style.display=mD.visible?'flex':'none';CK.style.top=(document.querySelector('.top').offsetHeight+14)+'px';}));
 [['dn',mD],['nc',mN],['mg',mM]].forEach(([id,g])=>{document.getElementById(id).onclick=e=>{g.visible=!g.visible;e.target.classList.toggle('on',g.visible);syncLbl();};});
 document.getElementById('pa').onclick=e=>{optA.visible=!optA.visible;e.target.classList.toggle('on',optA.visible);if(optA.visible){camera.position.copy(S(30,-6,16));controls.target.copy(S(15,11,4));controls.update();}};
 document.getElementById('pb').onclick=e=>{optB.visible=!optB.visible;e.target.classList.toggle('on',optB.visible);if(optB.visible){camera.position.copy(S(2,-10,9));controls.target.copy(S(11,8,4));controls.update();}};
@@ -1119,9 +1113,33 @@ go('lo');syncLbl();
  const sT=new THREE.Vector3(18,0,-14).applyAxisAngle(new THREE.Vector3(0,1,0),PHI);sun.target.position.copy(sT);scene.add(sun.target);
  const az=245*Math.PI/180,el=42*Math.PI/180;sun.position.copy(sT).add(new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)).multiplyScalar(120));})();
 
+// ---- CHE DO TOI THIEU (22/12/2026): an nha phu phia truoc + hang muc dot sau, them mai rieng cho khu WC + giat ----
+const minHide=[],minG=new THREE.Group();
+(function(){site.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(site.matrixWorld).invert(),bb=new THREE.Box3(),t=new THREE.Box3();
+ const skip=new Set([mep,mD,mN,mM,fut,optA,optB]);
+ site.children.forEach(o=>{if(skip.has(o)||!o.isMesh||o.isInstancedMesh)return;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();bb.copy(g.boundingBox).applyMatrix4(t&&new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));
+  const a0=bb.min.x,a1=bb.max.x,b0=-bb.max.z,b1=-bb.min.z,z1=bb.max.y;
+  const front=a0>6.6&&a1<14.12&&b0>6.3&&b1<15.36&&z1>0.06,             // vach, bep, ban an, tu
+   span=a0>6.6&&a1<14.3&&b0>6.3&&b0<14.9&&b1>15.3&&z1>2.4,               // mai va da dai suot nha phu
+   wallL=a0>7.8&&a1<8.15&&b0>7.6&&b1<15.4&&z1>0.06,fg=a0>6.6&&a1<14.3&&b0>15.8&&z1>2.6&&roofs.includes(o),
+   bike=a0>-0.5&&a1<9&&b0>0.6&&b1<16&&z1<3.3&&z1>0.06&&!(b1<5.2&&a0>8);    // xe, nha xe
+  if(front||span||wallL||bike&&a1<8)minHide.push(o);});
+ const P=[];function add(m){minG.add(m);return m;}const old=site.add;site.add=function(m){minG.add(m);return this;};
+ try{[15.12,16.8,18.4].forEach(y=>slopeX(7.9,14.0,y,y+0.06,2.88,3.48,0.12,C.gocu,'roof'));slopeX(7.6,14.0,15.0,18.8,3.0,3.61,0.03,C.toncu,'roof');
+  box(8.0,15.1,0,0.15,0.15,2.85,C.gocu);box(10.05,15.27,0.02,3.95,0.05,2.9,C.toncu);
+  box(12.3,15.4,0.8,1.65,0.6,0.04,0x4a4a4a);box(12.32,15.42,0,1.61,0.55,0.8,0x8d6e63);box(12.45,15.5,0.82,0.5,0.4,0.05,0xcfd6da);box(13.35,15.5,0.84,0.4,0.4,0.08,0x3a3a3a);
+  for(let b=6.8;b<17;b+=1.1)box(7.2,b,-0.1,0.2,0.2,0.28,C.gach);}finally{site.add=old;}
+ site.add(minG);})();
+let minOn=true;function setMin(v){minOn=v;minHide.forEach(o=>{if(v){if(o.userData.par===undefined)o.userData.par=o.parent;site.remove(o);}else if(o.parent!==site)site.add(o);});minG.visible=v;treeObjs.forEach(o=>o.visible=!v&&treeOn);
+ document.getElementById('mMin').classList.toggle('on',v);document.getElementById('mFull').classList.toggle('on',!v);}
+document.getElementById('mMin').onclick=()=>setMin(true);document.getElementById('mFull').onclick=()=>{treeOn=true;document.getElementById('cay').textContent='Ẩn cây';setMin(false);};
+document.querySelectorAll('.dock [data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pn').forEach(p=>p.hidden=p.id===b.dataset.p?!p.hidden:true);document.querySelectorAll('.dock [data-p]').forEach(x=>x.classList.toggle('on',!document.getElementById(x.dataset.p).hidden));});
+renderer.domElement.addEventListener('pointerdown',()=>{document.querySelectorAll('.pn').forEach(p=>p.hidden=true);document.querySelectorAll('.dock button').forEach(x=>x.classList.remove('on'));});
+
 // duong ong am: hien xuyen nen khi bat Dien nuoc
 [mD,mN,mM].forEach(g=>{g.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh||m.material.opacity<0.6)return;const bb=new THREE.Box3().setFromObject(m);if(bb.max.y<0.45){m.material=m.material.clone();m.material.depthTest=false;m.material.transparent=true;m.material.opacity=0.85;m.renderOrder=5;}});});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+setMin(new URLSearchParams(location.search).get('che-do')!=='hoan-thien');treeOn=!minOn;document.getElementById('cay').textContent=treeOn?'Ẩn cây':'Hiện cây';
 (function loop(){requestAnimationFrame(loop);wtex.offset.x+=0.00025;wtex.offset.y+=0.0001;controls.update();cneedle.style.transform='rotate('+controls.getAzimuthalAngle()+'rad)';renderer.render(scene,camera);})();
 </script>
 </body>

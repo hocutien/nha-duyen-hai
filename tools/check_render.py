@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools'); OUT = os.path.join(TOOLS, 'out'); os.makedirs(OUT, exist_ok=True)
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
-VIEWS = os.environ.get('VIEWS','tong,trong,dn,song,pa,pb').split(',')   # id các nút trên thanh công cụ
+VIEWS = os.environ.get('VIEWS','tong,trong,khu,dn,song,pa,pb').split(',')   # id các nút trên thanh công cụ
 
 html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 if os.path.isdir(os.path.join(TOOLS, 'node_modules', 'three')):

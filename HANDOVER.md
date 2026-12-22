@@ -69,7 +69,7 @@ Tài liệu này giúp người khác hoặc một tài khoản Claude khác ti�
 |---|---|
 | `index.html` | Trang 3D (three.js r128, một tệp duy nhất). Là nguồn chính của mọi thứ. Panel Thuyết minh nằm trong `<div id="tmp">`. |
 | `map.html` | Bản đồ thực địa (Leaflet), có `ORIGIN`, `BRG0`, danh sách khối `F` và điểm `P`. Hàm `toLL(a,b)` đổi toạ độ công trình sang kinh/vĩ độ. |
-| `phuong-an.kml` | Lớp 2D; repo Tracuu nạp tệp này qua nút “🏠 Lớp nhà Duyên Hải”. |
+| `phuong-an.kml` | Lớp 2D cho Google Earth, bản đồ (repo Tracuu không còn dùng). |
 | `nha-duyen-hai-3d.kmz` | Mô hình 3D chi tiết cho Google Earth (~14.000 tam giác, gồm thư mục Đợt 1, PA A, PA B). |
 | `tools/genkml.js` | `map.html` → `phuong-an.kml` |
 | `tools/export_kmz.py` | `index.html` + `map.html` → `nha-duyen-hai-3d.kmz` |
@@ -120,7 +120,7 @@ python3 sodo_dien.py && python3 sodo_nuoc.py && python3 sodo_mang.py   # sinh l�
 - [ ] Nếu sửa vị trí khối nhà: chạy lại `export_kmz.py`, và cập nhật `F`/`P` trong `map.html` rồi chạy `genkml.js`.
 
 ## 7. Repo liên quan
-- `hocutien/Tracuu`: ứng dụng tra cứu thửa đất. Nút `bnha` gọi hàm `napNha()`, hàm này nạp `phuong-an.kml` từ GitHub Pages.
+- `hocutien/Tracuu`: từng nạp `phuong-an.kml` qua nút “Lớp nhà Duyên Hải”; đã gỡ hẳn ngày 22/12/2026 theo yêu cầu chủ nhà.
 - `hocutien/quyhoach`: **không** nhúng nhà vào repo này (đã từng làm nhầm và đã revert).
 
 ## 8. Lịch sử audit (đợt tự kiểm tra 15/11/2026)
@@ -138,3 +138,4 @@ python3 sodo_dien.py && python3 sodo_nuoc.py && python3 sodo_mang.py   # sinh l�
 - 15/11 tối: nhà xe chuyển vào lớp `fut` (đợt 2, bật nút Tương lai). Ống thông hơi bể tự hoại dời từ giữa cửa nhà phụ (10,9; 7,68) lên góc trái nhà chính (13,88; 6,0), cao 5,3m. Ống âm (đáy dưới +0,45m) trong nhóm `mep` dùng depthTest=false để hiện xuyên nền; thêm 2 hố thu + ống Ø114 ra ao, hố ga góc rẽ ống xí, bơm tăng áp.
 - 15/11 khuya: gói vào ở. Nhà phụ: vách gạch ống 10cm trát (vách trái b7,85–15,3; vách sau a11,35–14; mặt trước) trên đà kiềng, dải bông gió xi măng tháo từ nhà 914 (màu xám, `bong(...,col)`), 1 quạt trần (17/11: bỏ 2 quả cầu hút nhiệt). Mí lộ + rào tạm chuyển vào lớp `fut`. Máy giặt–sấy trên giá chồng, ống thoát hơi Ø100. Bàn làm việc ở phòng khách, kệ sắt + tủ mạng ở phòng kho. Dự toán: loại `Tự làm` (0đ, ghi tiết kiệm), `Đồ cũ` (0đ); nhóm `Đợt 2 – ...` không cộng vào đợt 1.
 - 17/11: rà soát độc lập 2 lượt (Docs "Rà soát thiết kế điện – nước – mạng"). Đã sửa: bỏ Aruba; dời bể về sân trước bếp, ống chính 19m dốc 1,5% đi nổi, bỏ nắp lật/hố ga/phễu sàn khu giặt, ống cấp lên trên ống thoát, máy nước nóng trực tiếp 4500W; điện thêm RCCB #2 cho C1–C3, RCBO C4, R4 4mm² + 32A, R5 3×2,5, tủ 24 module. Script sodo_* đổi sang đường dẫn tương đối. Còn chờ: thử thấm (chốt bãi thấm), công tơ (chốt cáp nguồn), model máy giặt, cao độ ống bồn cầu; bảng nhánh công tắc C1 (dây đảo chiều, công tắc đầu giường) chưa sửa.
+- 22/12: chủ nhà chọn làm **tối thiểu để vào ở**: điện, WC có chỗ máy giặt đúng thiết kế, sơn lại phòng. Trang `toi-thieu.html` (dữ liệu giá nằm trong hằng `G`, chưa nối với `tools/dutoan.py`). Nhà phụ phía trước (bếp, ăn) để sau; mái chỉ che WC + giặt. `index.html`: nhóm `minHide` (ẩn) và `minG` (mái, vách riêng), hàm `setMin()`; `?che-do=hoan-thien` mở bản đầy đủ. Bếp tạm ở chỗ chừa WC 2 là đề xuất, **chưa chốt**.
