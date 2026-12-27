@@ -155,7 +155,7 @@ def frond(L,m,n=34,w=.34,droop=.55,up=.9,lw=.035):
         pr=(px,pz)
     me=bpy.data.meshes.new('fr');me.from_pydata(vs,[],fs);me.materials.append(m);return me
 def cau(x,y,z,H=5,m=None,s=1):
-    tube((x,y,z),(x+.08,y+.05,z+H),.075*s,mat('thancau',(.33,.32,.27),.85,bump=(.5,.01),kind=None) if 0 else CO,14,.055*s);tube((x+.08,y+.05,z+H),(x+.09,y+.05,z+H+.6),.062*s,LF3,12,.045*s)
+    tube((x,y,z),(x+.08,y+.05,z+H),.075*s,mat('thancau',(.17,.165,.12),.85,bump=(.5,.01,14),var=.4,vs=6),14,.055*s);tube((x+.08,y+.05,z+H),(x+.09,y+.05,z+H+.6),.062*s,LF3,12,.045*s)
     f=frond(1.9*s,m or LF2,46,.3,.5,1.0,.03)
     for i in range(9):inst(f,(x+.09,y+.05,z+H+.55),(random.uniform(-.1,.1),random.uniform(-.25,.2),i*.698+random.uniform(-.1,.1)),random.uniform(.85,1.1))
 def fern(x,y,z,s=.6):
