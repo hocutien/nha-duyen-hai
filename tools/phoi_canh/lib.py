@@ -201,7 +201,7 @@ def render(f,W,H,spp,expo=0):
     r=SC.render;r.engine='CYCLES';c=SC.cycles;c.device='CPU';c.samples=spp;c.use_adaptive_sampling=True;c.adaptive_threshold=.03;c.use_denoising=True
     try:c.denoiser='OPENIMAGEDENOISE'
     except Exception as e:print('dn',e)
-    c.max_bounces=8;c.diffuse_bounces=4;c.transparent_max_bounces=8;c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=6
+    c.max_bounces=globals().get('NAY',8);c.diffuse_bounces=min(4,c.max_bounces);c.transparent_max_bounces=8;c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=6
     r.resolution_x=W;r.resolution_y=H;r.filepath=f;r.image_settings.file_format='JPEG';r.image_settings.quality=93
     SC.view_settings.view_transform='AgX'
     try:SC.view_settings.look='AgX - Medium High Contrast'
