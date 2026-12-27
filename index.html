@@ -45,8 +45,8 @@
 </div></div>
 <div class="bar bar2" id="ckt" style="display:none"><button data-k="all" class="on">Tất cả mạch</button><button data-k="FD">Nguồn + tiếp địa</button><button data-k="C1">C1 đèn</button><button data-k="C2">C2 ổ nhà chính</button><button data-k="C3">C3 máy lạnh 1</button><button data-k="C4">C4 tủ mạng</button><button data-k="C5">C5 máy lạnh 2</button><button data-k="R1">R1 bếp từ</button><button data-k="R2">R2 bếp tạm</button><button data-k="R3">R3 giặt sấy</button><button data-k="R4">R4 nóng lạnh</button><button data-k="R5">R5 ngoài trời, bơm</button><button data-k="R6">R6 ổ bếp lớn</button><span class="lg"><i style="background:#e53935"></i>L <i style="background:#1e88e5"></i>N <i style="background:repeating-linear-gradient(90deg,#43a047 0 4px,#fdd835 4px 8px)"></i>PE</span></div>
 <div class="dock"><button data-p="pLop">Lớp</button><button id="tm">Thuyết minh</button><button data-p="pLk">Trang khác</button><button data-p="pHd" aria-label="Hướng dẫn">?</button></div>
-<div class="pn" id="pLop" hidden><b>Hệ thống</b><div><button id="dn">Điện</button><button id="nc">Nước</button><button id="mg">Mạng</button></div><b>Hiển thị</b><div><button id="mai">Ẩn mái</button><button id="nhan">Hiện chữ</button><button id="cay">Ẩn cây</button></div><b>Phương án về sau</b><div><button id="tl">Tường, nâng nền</button><button id="pa">A: sân thượng</button><button id="pb">B: lầu gỗ</button></div></div>
-<div class="pn lk" id="pLk" hidden><a href="toi-thieu.html"><b>Gói tối thiểu</b><span>Mặt bằng, dự toán, thứ tự làm</span></a><a href="ban-ve/index.html"><b>Bản vẽ thiết kế</b><span>17 tờ PDF và DXF</span></a><a href="dien-tu-lam.html"><b>Tự làm điện</b><span>Âm tường, vật tư, sơ đồ đấu</span></a><a href="map.html"><b>Bản đồ thực địa</b><span>Ảnh vệ tinh, GPS</span></a><a target="_blank" href="https://earth.google.com/web/@9.6204462,106.4984046,3a,140d,35y,230h,65t,0r"><b>Google Earth</b><span>Xem vị trí nhà</span></a></div>
+<div class="pn" id="pLop" hidden><b>Hệ thống</b><div><button id="dn">Điện</button><button id="nc">Nước</button><button id="mg">Mạng</button></div><b>Hiển thị</b><div><button id="mai">Ẩn mái</button><button id="nhan">Hiện chữ</button><button id="cay">Ẩn cây</button></div><b>Phương án về sau</b><div><button id="tl">Tường, nhà xe, nâng nền</button><button id="pa">A: sân thượng</button><button id="pb">B: lầu gỗ</button></div></div>
+<div class="pn lk" id="pLk" hidden><a href="toi-thieu.html"><b>Gói tối thiểu</b><span>Mặt bằng, dự toán, thứ tự làm</span></a><a href="tong-the.html"><b>Tổng thể, chi phí</b><span>Mặt bằng toàn khu, các giai đoạn sau</span></a><a href="ban-ve/index.html"><b>Bản vẽ thiết kế</b><span>17 tờ PDF và DXF</span></a><a href="dien-tu-lam.html"><b>Tự làm điện</b><span>Âm tường, vật tư, sơ đồ đấu</span></a><a href="map.html"><b>Bản đồ thực địa</b><span>Ảnh vệ tinh, GPS</span></a><a target="_blank" href="https://earth.google.com/web/@9.6204462,106.4984046,3a,140d,35y,230h,65t,0r"><b>Google Earth</b><span>Xem vị trí nhà</span></a></div>
 <div id="tmp" class="tm" hidden>
 <div class="tmhead"><b>Thuyết minh kỹ thuật – Nhà Duyên Hải</b><button id="tmx">✕</button></div>
 <div class="tmbody">
@@ -483,7 +483,7 @@ function fill(pts,c){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0
  const g=new THREE.ExtrudeGeometry(s,{depth:0.45,bevelEnabled:false});g.rotateX(-Math.PI/2);
  const m=new THREE.Mesh(g,mat(c));m.position.y=-0.1;site.add(m);}
 fill([[18.2,0.2],[23,0.2],[23,25.5],[6.6,25.5],[5.2,20.0],[18.2,20.0]],0x9cb873);
-fill([[23,0.2],[42,0.2],[42,14],[23,14]],0x8fae6a);
+
 fill([[0.4,0.0],[7.95,0.0],[7.95,19.6],[5.3,20.6]],0xbdb6a6);
 // ---- CAY THEO LOAI (chan that hon): mu u, bang Dai Loan, phi lao ----
 function blob(r,det,jit,seed){const g=new THREE.IcosahedronGeometry(r,det),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const k=1+jit*Math.sin(x*12.99/r+y*78.23/r+z*37.72/r+seed)+jit*0.5*Math.sin(x*41.3/r-z*23.9/r+seed*2.3);p.setXYZ(i,x*k,y*k,z*k);}g.computeVertexNormals();return g;}
@@ -570,8 +570,8 @@ box(14,0,-0.1,4,2,0.4,C.xaban);box(14,2.0,-0.1,4,0.3,0.08,C.ranh);
 
 // ---- nen nha tam 6m (sat hong trai, mep sau bang mep sau nha kien co): bep + kho + giat ----
 box(8,7.8,-0.1,6,10.7,0.1,C.nen);
-box(8.2,0.5,-0.1,5.8,7.3,0.5,C.xaban);
-box(8.3,-0.3,0.6,0.3,0.3,2,C.trang);box(11.9,-0.3,0.6,0.3,0.3,2,C.trang);gate(8.6,11.9,-0.2,0.8,1.8,0x5a3d2b);
+box(8.2,0.5,-0.1,5.8,7.2,0.05,C.xaban);[1.2,2.1,3,3.9,4.8,5.7,6.6].forEach((b,i)=>box(10.35+(i%2)*0.12,b,-0.05,0.75,0.5,0.05,C.bt));
+const gm0=site.children.length;box(8.3,-0.3,0.6,0.3,0.3,2,C.trang);box(11.9,-0.3,0.6,0.3,0.3,2,C.trang);gate(8.6,11.9,-0.2,0.8,1.8,0x5a3d2b);const congCu=site.children.slice(gm0);
 [7.85,13.1,18.3].forEach(y=>{box(7.93,y-0.08,0,0.3,0.3,0.4,C.bt);box(8.0,y,0.4,0.15,0.15,2.33,C.gocu);});
 box(7.95,7.7,2.73,0.15,10.9,0.15,C.gocu);
 [7.7,9.8,11.9,14,16.1,18.4].forEach(y=>slopeX(7.9,14.0,y,y+0.06,2.88,3.48,0.12,C.gocu,'roof'));
@@ -629,7 +629,7 @@ box(8.0,12.82,2.22,0.12,0.16,0.16,0x9aa3a8);// dot 1 chi khoan lo O150 tam +2,30
 cyl(11.3,11.2,0.72,0.6,0.03,0xc3c9ce);cyl(11.3,11.2,0,0.04,0.72,0xa7aeb4);cyl(11.3,11.2,0,0.3,0.03,0xa7aeb4);label('Bàn ăn tròn inox có sẵn (mặt ~Ø1,2m, cần đo lại)',11.3,11.2,1.15);
 [[10.3,11.0,'w'],[11.9,11.0,'e'],[11.1,10.0,'n'],[11.1,12.0,'s']].forEach(([a,b,s])=>{box(a,b,0.42,0.4,0.4,0.03,C.go);if(s==='w')box(a,b,0.45,0.03,0.4,0.45,C.go);if(s==='e')box(a+0.37,b,0.45,0.03,0.4,0.45,C.go);if(s==='n')box(a,b,0.45,0.4,0.03,0.45,C.go);if(s==='s')box(a,b+0.37,0.45,0.4,0.03,0.45,C.go);[[0,0],[0.36,0],[0,0.36],[0.36,0.36]].forEach(q=>box(a+q[0],b+q[1],0,0.04,0.04,0.42,C.go));});
 // binh gas 12kg: ngoai vach trai, long sat thoang, day dan <=1,5m; [6] doi ra a6,75-7,25 khoi tuyen ong thoat O90 (a7,3)
-box(6.75,13.25,0,0.5,0.5,0.03,C.bt);cyl(7.0,13.5,0.03,0.17,0.6,0x1565c0);[[6.75,13.25],[7.2,13.25],[6.75,13.7],[7.2,13.7]].forEach(p=>box(p[0],p[1],0,0.03,0.03,0.85,0x555555));box(6.75,13.25,0.85,0.48,0.48,0.02,0x555555);
+
 // ke sat mat go co san cua chu nha ~2,0 x 0,5 x 1,9 (4 tang + noc), sat vach phai nha phu, ngoai khu WC
 (function(){const a0=13.4,b0=11.0,W=0.5,L=2.0,H=1.9,S=0x8a9096;[[a0,b0],[a0+W-0.04,b0],[a0,b0+L/2-0.02],[a0+W-0.04,b0+L/2-0.02],[a0,b0+L-0.04],[a0+W-0.04,b0+L-0.04]].forEach(q=>box(q[0],q[1],0,0.04,0.04,H,S));[0.12,0.6,1.05,1.5,1.88].forEach(z=>box(a0,b0,z,W,L,0.02,0xc9a26b));})();label('Kệ sắt mặt gỗ có sẵn 2,0×0,5×1,9m',13.65,12.0,2.1);
 // [3] tu kho cao 2,2m doc vach WC phia bep
@@ -667,9 +667,9 @@ MG=mD;function outlet(a,b,z){mbox(a-0.05,b-0.05,z,0.1,0.1,0.1,0xffffff);}
 MG=mD;function lamp(a,b,z){const m=new THREE.Mesh(new THREE.SphereGeometry(0.12,8,6),mat(0xfff59d));m.position.set(a,z,-b);MG.add(m);}
 MG=mN;(function(){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.6,8),mat(0x455a64));m.position.set(12.0,0.2,-19.75);MG.add(m);})();
 MG=mN;mbox(12.5,19.35,0,0.45,0.3,0.35,0x1565c0);
-MG=mN;mbox(15.4,19.55,0,1.0,1.0,0.5,0xbcaaa4);// be gach 0,5m + bom tang ap (ra soat 21/11)
+MG=mN;mbox(16.1,20.3,0,1.0,1.0,0.5,0xbcaaa4);// be gach 0,5m + bom tang ap (ra soat 21/11)
 MG=mN;mbox(16.5,19.7,0,0.35,0.25,0.3,0x1565c0);
-MG=mN;(function(){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.2,16),mat(0xcfd8dc));m.position.set(15.9,1.1,-20.05);MG.add(m);})();
+MG=mN;(function(){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.2,16),mat(0xcfd8dc));m.position.set(16.6,1.1,-20.8);MG.add(m);})();
 MG=mN;pipe([[12.25,18.17,0.355],[12.45,18.3,0.36]],0x37474f,0.05);label('Chờ WC 2: chếch Y Ø90 + nút bít',12.3,17.9,0.6,MG);pipe([[12.25,18.17,0.355],[8.4,18.17,0.295],[7.3,17.6,0.274],[7.3,6.7,0.114],[9.0,5.0,0.078],[9.0,4.65,0.072]],0x37474f,0.05);
 MG=mN;(function(){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,2.3,20),mat(0x546e7a));m.rotation.x=Math.PI/2;m.position.set(9.0,-0.33,-3.45);MG.add(m);[2.75,4.15].forEach(b=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.5,16),mat(0x546e7a));r.position.set(9.0,0.1,-b);MG.add(r);});[2.6,4.25].forEach(b=>mbox(8.35,b,-0.95,1.3,0.06,1.25,0x212121));})();
 MG=mN;pipe([[9.0,2.3,0.0],[9.0,1.6,-0.008],[2.25,1.6,-0.089],[1.65,2.2,-0.099]],DRN2,0.045);pipe([[1.65,2.2,-0.1],[1.65,8.3,-0.1]],0x8d6e63,0.045);mbox(1.0,2.0,-0.3,1.3,6.3,0.25,0x9e9d8f);mbox(2.3,1.45,-0.1,6.0,0.3,0.06,0xbdbdbd);
@@ -756,9 +756,9 @@ MG=mD;
 // ---- NUOC CHI TIET (da toi uu) ----
 MG=mN;const g1N=[],g2N=f=>{const n=mN.children.length;f();mN.children.slice(n).forEach(o=>g2D.push(o));};const HOT=0xe53935,VAN=0x212121,DRN=0x7a7a7a;const van=(a,b,z)=>mbox(a-0.04,b-0.04,z-0.04,0.08,0.08,0.08,VAN);const ftd=(a,b,z)=>mbox(a-0.08,b-0.08,z,0.16,0.16,0.02,0x263238);
 pipe([[12.0,19.75,0.35],[12.5,19.5,0.2]],BLU,0.025);pipe([[12.95,19.5,0.2],[13.47,19.6,0.2]],BLU,0.025);
-pipe([[13.73,19.6,1.25],[15.45,19.75,1.25],[15.45,19.75,3.75],[15.75,19.95,3.75]],BLU,0.025);
+pipe([[13.73,19.6,1.25],[16.05,20.4,1.25],[16.05,20.4,1.75],[16.3,20.6,1.75]],BLU,0.025);
 label('Giếng → bơm → cột lọc (chỉ lắp nếu nước phèn) → ống Ø27 lên bồn, phao điện ngắt bơm khi đầy',14.6,19.75,4.1,MG);
-pipe([[15.9,20.05,2.5],[15.9,20.05,0.15],[15.35,19.55,0.15]],BLU,0.03);van(15.9,20.05,1.5);
+pipe([[16.6,20.3,0.6],[16.6,20.2,0.15],[15.35,19.55,0.15]],BLU,0.03);van(16.6,20.2,0.35);
 pipe([[15.0,19.5,0.15],[14.6,19.5,0.15],[14.6,19.5,-0.3]],BLU,0.03);
 label('Ø34 đoạn dưới bồn + van tổng · bơm tăng áp lắp ngay đợt 1',15.9,20.0,1.85,MG);
 pipe([[14.6,19.5,-0.3],[14.6,18.75,-0.3],[7.95,18.75,-0.3],[7.62,18.6,0.7],[7.62,15.0,0.7]],BLU,0.025);const D2W=0xb3e5fc;g2N(()=>{pipe([[7.62,15.0,0.7],[7.62,6.9,0.7],[8.3,6.9,0.7]],BLU,0.02);van(8.3,6.9,0.7);});
@@ -889,26 +889,20 @@ function moto(a,b,z,col,kind){const g=new THREE.Group(),R=0.27;wheel(g,0.27,R,R,
  [-0.27,0.27].forEach(s=>{gb2(g,0.42,0.44,1.06,1.28,s-0.01,s+0.01,0x333333);gb2(g,0.4,0.46,1.27,1.33,s-0.05,s+0.05,0x333333);});
  const f=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.75,6),mat(0x777777));f.rotation.x=-0.45;f.position.set(0,0.62,-0.34);g.add(f);
  if(arguments.length>5){const th=arguments[5];g.rotation.y=th;g.position.set(a+0.93*Math.sin(th),z,-b+0.93*Math.cos(th));}else{g.rotation.y=Math.PI;g.position.set(a,z,-(b+1.86));}site.add(g);return g;}   // quay dau xe vao trong (dau o b lon)
-sedan(6.76,0.75,0.4,0x8f979f);
-[[4.6,0xb71c1c,'s'],[5.4,0xf5f5f5,'s'],[6.2,0x212121,'n'],[7.0,0x1565c0,'n']].forEach(v=>moto(v[0],6.45,0.4,v[1],v[2],-Math.PI/4));
+sedan(5.65,10.2,-0.02,0x8f979f);
+[[12.0,0xb71c1c,'s'],[12.75,0xf5f5f5,'s'],[13.5,0x1565c0,'n']].forEach(v=>moto(v[0],5.55,0.0,v[1],v[2]));slopeY(3.2,7.7,0,6.0,0.55,-0.12,0.12,0xb9b2a3);box(2.6,6.0,-0.1,4.6,9.3,0.1,0xb9b2a3);
 const cp0=site.children.length;
 // nha xe goc trai - KHUNG GO lap ghep bulong: cot go 12x12 tren de BT roi (chan sat U bat bulong), ke goc, xa go go, ton cu; nen da mi -> thao/doi duoc
-box(2.3,0.5,-0.1,5.7,7.1,0.5,0xb9b2a3);
-[[2.42,0.6,2.3],[7.8,0.6,2.3],[2.42,7.38,2.6],[7.8,7.38,2.6]].forEach(p=>{box(p[0]-0.08,p[1]-0.08,0.4,0.28,0.28,0.18,C.bt);box(p[0]-0.01,p[1]-0.01,0.58,0.14,0.14,0.08,0x37474f);box(p[0],p[1],0.58,0.12,0.12,p[2]-0.18,C.gocu);});
-box(2.3,0.55,2.62,5.7,0.08,0.16,C.gocu,'roof');box(2.3,7.35,2.92,5.7,0.08,0.16,C.gocu,'roof');
-[[2.42,0.6],[7.8,0.6],[2.42,7.38],[7.8,7.38]].forEach(p=>{const d=p[0]<5?1:-1;box(p[0]+(d>0?0.12:-0.5),p[1],(p[1]<4?2.2:2.5),0.5,0.06,0.06,C.gocu);});
-[2.45,3.85,5.25,6.65,7.85].forEach(x=>slopeY(x,x+0.06,0.45,7.5,2.78,3.08,0.08,C.gocu,'roof'));
-slopeY(2.2,8.05,0.35,7.6,2.86,3.17,0.03,C.toncu,'roof');
-box(2.2,0.22,2.68,5.85,0.14,0.12,0x9e9e9e,'roof');
+[[4.0,8.7],[7.25,8.7],[4.0,15.05],[7.25,15.05]].forEach(p=>{box(p[0]-0.08,p[1]-0.08,0,0.28,0.28,0.18,C.bt);box(p[0],p[1],0.18,0.12,0.12,p[0]<5?2.22:2.42,C.gocu);});
+[8.7,11.9,15.05].forEach(y=>slopeX(3.85,7.5,y,y+0.08,2.4,2.62,0.12,C.gocu,'roof'));slopeX(3.75,7.55,8.55,15.35,2.54,2.76,0.03,C.toncu,'roof');box(3.68,8.55,2.42,0.12,6.8,0.12,0x9e9e9e,'roof');
 const cpObjs=site.children.slice(cp0);
 
 // ---- CAO DO TUONG LAI (an/hien bang nut) ----
-const fut=new THREE.Group();site.add(fut);fut.visible=false;cpObjs.forEach(o=>{site.remove(o);fut.add(o);});label('Nhà xe gỗ 5,7×7,1m – đợt 2',5.1,4.0,3.5,fut);
+const fut=new THREE.Group();site.add(fut);fut.visible=false;cpObjs.forEach(o=>{site.remove(o);fut.add(o);});label('Nhà xe gỗ 3,6×6,7m cạnh nhà phụ',5.6,11.9,3.2,fut);
 (function(){function pl(pts,y,c,op){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));
  const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat(c,op));m.position.y=y;fut.add(m);}
- pl([[0.4,0.4],[41,0.4],[41.3,26],[5.6,26],[4.2,20.5]],0.4,0x2f80ed,0.35);
- pl([[8.05,7.85],[17.8,5.75],[17.8,18.3],[8.05,18.45]],0.45,0xf2994a,0.55);})();
-label('Sân tương lai +0,40 (thấp hơn nền 5cm, rãnh tự chảy ra ao) · mặt lộ +0,70',28,8,1.3,fut);label('Nền nhà nâng +0,45m',12,12,1.0,fut);
+})();
+
 // ---- MAT TIEN KIN DAO (theo chu nha): nen nang mi lo + rao kem gai tam; tuong kin 2,6m + vai o bong gio o lop "tuong lai" ----
 function wireFence(p,q){const L=Math.hypot(q[0]-p[0],q[1]-p[1]),ang=Math.atan2(q[1]-p[1],q[0]-p[0]),k=Math.max(1,Math.floor(L/3));
  for(let i=0;i<=k;i++){const t=i/k;box(p[0]+(q[0]-p[0])*t-0.05,p[1]+(q[1]-p[1])*t-0.05,0.4,0.1,0.1,1.7,C.bt);}
@@ -922,20 +916,20 @@ function fbox(a,b,z,w,d,h,c){const m=box(a,b,z,w,d,h,c);site.remove(m);fut.add(m
 fbox(12.25,15.35,0,1.75,1.25,0.45,C.wc);fbox(12.25,16.5,0.45,1.75,0.1,2.45,C.gach);fbox(12.25,15.35,0.45,0.1,1.15,2.45,C.gach);fbox(13.35,15.78,0.45,0.65,0.4,0.42,0xffffff);
 // dot 1: nang nen dai mi lo doan truoc nha (con lai lam cung san lap ao) + rao kem gai tam
 const mf0=site.children.length;
-box(12.0,0.2,-0.1,11.0,2.8,0.8,0xb9b2a3);
-wireFence([0.3,0.3],[2.9,0.3]);wireFence([12.3,0.3],[53.2,0.3]);
+
+wireFence([23.2,0.3],[53.2,0.3]);
 site.children.slice(mf0).forEach(o=>{site.remove(o);fut.add(o);});label('Đợt 2: nâng dải mí lộ + rào kẽm gai tạm',18,1.5,1.6,fut);
 // tuong lai: mong + da kieng + tuong kin cao 2,6m tren mat lo, diem 5 o bong gio, cong kin bang go
-(function(){const Z0=0.7,H=2.6,T=0.2,P=[[12.6,13.8],[15.4,16.6],[25,26.2],[37,38.2],[49,50.2]];
+(function(){const Z0=0.7,H=2.0,T=0.12,P=[[14,18]];
  const seg=(a0,a1)=>{fbox(a0,-0.05,-0.3,a1-a0,0.45,0.8,C.bt);let cur=a0;P.filter(p=>p[0]>=a0&&p[1]<=a1).forEach(p=>{if(p[0]>cur)fbox(cur,0.05,Z0,p[0]-cur,T,H,C.trang);
-   fbox(p[0],0.05,Z0,p[1]-p[0],T,0.8,C.trang);fbox(p[0],0.05,Z0+2.0,p[1]-p[0],T,H-2.0,C.trang);bong(p[0],0.15,p[1],0.15,Z0+0.8,Z0+2.0,fut);cur=p[1];});
+   bong(p[0],0.11,p[1],0.11,Z0+0.1,Z0+2.0,fut,0.2);cur=p[1];});
   if(a1>cur)fbox(cur,0.05,Z0,a1-cur,T,H,C.trang);};
- seg(0.3,2.9);seg(7.7,8.6);seg(11.9,53.2);
- [[2.75,0.3],[7.7,0.3],[8.45,0.3],[11.9,0.3]].forEach(p=>fbox(p[0]-0.15,0,Z0,0.3,0.35,H+0.2,C.trang));
- fbox(3.2,-0.25,Z0,4.5,0.06,2.3,C.go);fbox(8.6,-0.25,Z0,3.3,0.06,2.3,C.go);
- fbox(23,0.2,-0.1,30.2,2.8,0.6,0xb9b2a3);})();
-label('Tường mặt tiền kín cao 2,6m, điểm 5 ô gạch bông gió, cổng kín bằng gỗ (làm sau)',30,-0.5,3.8,fut);
-label('Dải nền nâng đoạn qua ao: làm cùng san lấp ao',38,1.6,1.2,fut);
+ seg(0.3,2.9);seg(7.7,10.1);seg(11.5,23);
+ [[2.95,0.3],[7.75,0.3],[23,0.3]].forEach(p=>fbox(p[0]-0.15,0,Z0,0.3,0.35,H+0.2,C.trang));
+ fbox(3.2,-0.25,Z0,4.5,0.06,2.0,C.go);fbox(10.2,0.02,Z0,1.2,0.06,2.1,C.go);fbox(10.05,-0.05,Z0,0.15,0.4,2.35,C.bt);fbox(11.4,-0.05,Z0,0.15,0.4,2.35,C.bt);fbox(10.05,-0.05,Z0+2.2,1.5,0.4,0.15,C.bt);
+ })();
+label('Tường 16,5m cao 2m, đoạn trước nhà là bông gió',16,-0.5,3.8,fut);
+
 // ---- NHA PHU CHONG NONG: vach kin len mai, dai bong gio, cach nhiet duoi ton, 2 quat tran; mai hat chong tat mua phia sau ----
 function gableX(b,pts,c){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));const m=new THREE.Mesh(new THREE.ShapeGeometry(s),mat(c));m.position.z=-b;site.add(m);return m;}
 bong(8.05,7.8,9.4,7.8,2.4,2.9,null,0.14,0x8f8b83);bong(11.6,7.8,13.95,7.8,2.4,2.9,null,0.14,0x8f8b83);gableX(7.8,[[8.0,2.9],[14,2.9],[14,3.58],[8.0,3.02]],C.toncu);
@@ -953,13 +947,11 @@ label('Mái hắt 1,2m chỉ a12,9–17,9: che D10, D2, W3',15.4,19.4,3.3);
 
 // ---- cay ----
 planter(18.55,3.4);planter(18.55,4.8);
-[[3.4,8.9],[4.3,12.4],[5.2,16.0]].forEach(([a,b])=>{mound(a,b,1.0);bigTree(a,b,0.7,'muu');});label('3 cây tán cao bên trái nhà phụ, cách rào 1,2m, tỉa nhánh dưới ≥2,5m [18]',4.3,12.4,5.5);
-mound(24.5,4);bigTree(24.5,4,0.9,'muu');mound(25,12.5);bigTree(25,12.5,0.95,'muu');mound(33,8,1.8);bigTree(33,8,1,'cong');
-bigTree(17.5,26.5,0.9,'muu');mound(25,25.5,1.8);bigTree(25,25.5,0.85,'cong');
-chaLa(5.8,21.6);chaLa(14.8,24.6,0.9);chaLa(21.3,20.8);chaLa(7.4,25.8,0.9);
-[[23.2,3.0],[26,5.2],[24,11.3],[26.3,13.6],[16.3,27.6],[18.8,25.6],[23.7,24.3],[26.2,26.8],[31.6,9.3],[34.2,7]].forEach((p,i)=>duongXi(p[0],p[1],0.9+0.15*(i%3)));
-cau(20.4,6.8);cau(20.2,12.4);cau(20.5,16.8);
-[[23.3,5.2],[24,13.8],[16.2,25.2],[19,27.6],[6.6,22.6],[21.8,22]].forEach(p=>ray(p[0],p[1]));
+cau(2.75,9.6,0.7);cau(3.3,11.8,0.7);
+mound(21.2,24,1.2);bigTree(21.2,24,0.72,'muu');mound(9.4,25,1.0);bigTree(9.4,25,0.6,'muu');
+[[18.6,18.9],[18.7,17.4],[18.6,16.2],[20.4,21.6],[19.1,21.5],[7.4,19.2],[8.3,3.0],[9.9,2.6],[8.3,4.6]].forEach((p,i)=>duongXi(p[0],p[1],0.7+0.1*(i%3)));
+cau(20.4,6.8,0.8);cau(20.4,12.4,0.8);cau(20.4,16.8,0.8);
+[[18.8,15],[22.0,22.4],[7.6,21.5],[9.9,4.6]].forEach(p=>ray(p[0],p[1]));
 bigTree(30,69.5,1.1,'cong');bigTree(45,67.5,1,'muu');
 
 for(let t=0.08;t<0.95;t+=0.1){phiLao(E3[0]+(E4[0]-E3[0])*t,E3[1]+(E4[1]-E3[1])*t+1.5,0.9+0.2*Math.sin(t*40));}
@@ -969,11 +961,11 @@ label('Đường nhựa',30,-3.5,1.5);
 label('53,45m (giáp đường)',30,0.4,2.6);label('41,65m',3.2,20,2.4);label('44,07m – ranh GCN phía sau',32,42.7,2.0);label('44,91m',54.6,22,2.6);label('Mốc 1',53.45,0,2.0);label('Mốc 2',0,0,2.6);label('Mốc 3',10,40.4,2.6);label('Mốc 4',53.84,44.9,2.6);
 label('Phần đã cấp GCN: thửa 320 tờ 51 – 2.064,2m²',32,30,2.2);
 label('Phần chưa cấp ~1.200m² (theo ảnh vệ tinh, tới bờ sông – cần đo)',35,57,2.2);
-label('Cổng chính – cổng sắt cũ',10.2,-0.2,3.0);label('Cổng phụ ra lối sau',5.3,-0.2,2.6);
+label('Cổng phụ ra lối sau',5.3,-0.2,2.6);
 label('Lối đi ra sau (sau nhà xe): rộng ~6m → 4,3m (đá mi)',4.6,12,1.4);
-label('Chỗ đậu xe góc trái (đợt 1 để trống, đợt 2 làm nhà xe gỗ)',5.1,4,1.6);label('Sedan lùi vào, đầu ra cổng (≤4,7 × 1,8m)',6.76,3.0,2.0);label('4 xe máy đậu xéo 45° sau đuôi ô tô',5.8,6.5,1.5);label('Cột gỗ trên đế BT rời, chân sắt U',2.4,0.6,1.0);label('Lối đi dọc rào ≥1,3m ra sau nhà',3.0,5.5,0.9);label('Sân trước bếp: lối đi cổng chính → hiên, bếp; chỗ đậu xe khách',11.1,3.0,2.2);
+label('Sân trước bếp: lối đi cổng chính → hiên, bếp; chỗ đậu xe khách',11.1,3.0,2.2);
 label('Nền nhà tạm 6 × 10,7m',11,12.5,4.4);label('Mái tôn cũ: xà gồ ≤0,85m, vít + ke chống bão, úp nóc/úp sườn',11,9,4.2);
-label('Bàn bếp 3,4m × sâu 60 × cao 85cm',8.6,12.1,2.9);label('Chậu đôi 80×45',8.4,11.25,1.3);label('Bếp từ đôi 73×43',8.4,12.9,1.25);label('Bếp gas đơn dự phòng',8.4,13.55,1.05);label('Lỗ chờ hút mùi Ø150 (máy lắp đợt 2, đáy +2,0)',8.4,12.9,2.45);label('Lồng bình gas ngoài vách',7.5,13.5,1.1);label('Bình chữa cháy 4kg',9.4,8.0,0.75);label('Tủ lạnh 70×70',8.45,9.95,2.05);label('Tủ chén 120×40×180',8.7,8.1,2.1);label('Lối đi 2,2m',9.8,11.2,0.4);
+label('Bàn bếp 3,4m × sâu 60 × cao 85cm',8.6,12.1,2.9);label('Chậu đôi 80×45',8.4,11.25,1.3);label('Bếp từ đôi 73×43',8.4,12.9,1.25);label('Bếp gas đơn dự phòng',8.4,13.55,1.05);label('Lỗ chờ hút mùi Ø150 (máy lắp đợt 2, đáy +2,0)',8.4,12.9,2.45);label('Bình chữa cháy 4kg',9.4,8.0,0.75);label('Tủ lạnh 70×70',8.45,9.95,2.05);label('Tủ chén 120×40×180',8.7,8.1,2.1);label('Lối đi 2,2m',9.8,11.2,0.4);
 label('Hầm cũ – lấp bỏ',9.8,19.4,1.0);label('Nắp bể tự hoại (không cho ô tô chạy lên)',15.95,1.15,0.9);
 label('Nhà kiên cố 4 × 16m (cả hiên)',16,10,6.2);
 label('Phòng khách',16,7.8,5.4);
@@ -984,11 +976,11 @@ label('Phòng ngủ 1 (máy lạnh)',16.7,12,4.2);label('Hành lang',14.8,13,3.6
 label('Phòng ngủ 2 (em bé / người thân)',16.7,16.2,4.2);label('Chân tường ẩm: trát chống thấm 1,2m',15.8,15,1.6);
 label('Khu tắm–giặt: máy giặt + sấy chồng, lavabo ngoài',12.7,16.9,2.9);label('Lối từ hành lang nhà chính → WC (không qua bàn ăn)',13.6,17.1,2.3);label('Cửa ra dây phơi',13.5,18.6,2.4);label('Dây phơi đồ (nắng sáng–trưa)',11.0,21.4,2.3);label('Cửa sau hành lang (đợt 1): cao 2,7m, mái hắt 1,2m, gió vườn sau vào nhà',14.8,19.6,3.3);label('Rãnh thu nước + ngạch 12cm',14.8,19.5,0.8);label('Cây che nắng chiều (Tây Nam)',16,24,6.9);
 
-label('Đắp đợt 1: hông nhà + sân sau (~200m²)',15,23,1.6);
-label('Đắp đợt 2: dọc đường (~265m²)',32,7,1.6);
+
+
 
 label('Rào cây gai + kẽm gai',54.6,50,2.6);
-label('Mù u ×2 + còng trên ụ đất – che nắng chiều Tây Bắc',27,8,11);label('Vườn rừng nhiệt đới: mù u, còng, chà là rừng, cau, dương xỉ, môn ráy',19,25,9);
+
 label('Phi lao chắn gió (~10 cây)',36,73,8.5);
 label('Hiên tiếp khách',16.5,3.6,2.0);
 label('Ao',36,55,1.5);
@@ -1050,7 +1042,7 @@ const minHide=[],minG=new THREE.Group();
   box(12.3,15.4,0.8,1.65,0.6,0.04,0x4a4a4a);box(12.32,15.42,0,1.61,0.55,0.8,0x8d6e63);box(12.45,15.5,0.82,0.5,0.4,0.05,0xcfd6da);box(13.35,15.5,0.84,0.4,0.4,0.08,0x3a3a3a);box(10.2,15.5,0,0.7,0.7,1.75,0xd9dde0);lbMin.push(['Tủ lạnh',10.55,15.8,1.9],['Bếp tạm',13.1,15.7,1.1]);
   for(let b=6.8;b<17;b+=1.1)box(7.2,b,-0.1,0.2,0.2,0.28,C.gach);}finally{site.add=old;}
  site.add(minG);lbMin.forEach(l=>{label(l[0],l[1],l[2],l[3],minG);labels[labels.length-1].userData.p2=false;});})();
-let minOn=true;function setMin(v){minOn=v;window.minMode=v;g1N.forEach(o=>{o.visible=v;if(o.isSprite)o.userData.p1=1;});minHide.forEach(o=>{if(v){if(o.userData.par===undefined)o.userData.par=o.parent;site.remove(o);}else if(o.parent!==site)site.add(o);});minG.visible=v;g2D.forEach(o=>{o.visible=!v;if(o.isSprite)o.userData.p2=true;});treeObjs.forEach(o=>o.visible=!v&&treeOn);syncLbl();
+let minOn=true;function setMin(v){minOn=v;window.minMode=v;g1N.forEach(o=>{o.visible=v;if(o.isSprite)o.userData.p1=1;});minHide.forEach(o=>{if(v){if(o.userData.par===undefined)o.userData.par=o.parent;site.remove(o);}else if(o.parent!==site)site.add(o);});minG.visible=v;g2D.forEach(o=>{o.visible=!v;if(o.isSprite)o.userData.p2=true;});treeObjs.forEach(o=>o.visible=!v&&treeOn);congCu.forEach(o=>o.visible=v);fut.visible=!v;document.getElementById('tl').classList.toggle('on',!v);syncLbl();
  document.getElementById('mMin').classList.toggle('on',v);document.getElementById('mFull').classList.toggle('on',!v);}
 document.getElementById('mMin').onclick=()=>setMin(true);document.getElementById('mFull').onclick=()=>{treeOn=true;document.getElementById('cay').textContent='Ẩn cây';setMin(false);};
 document.querySelectorAll('.dock [data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pn').forEach(p=>p.hidden=p.id===b.dataset.p?!p.hidden:true);document.querySelectorAll('.dock [data-p]').forEach(x=>x.classList.toggle('on',!document.getElementById(x.dataset.p).hidden));});
