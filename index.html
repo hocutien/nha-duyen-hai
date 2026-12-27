@@ -27,18 +27,19 @@ nav a{color:#dfe8e8;text-decoration:none;padding:13px 14px;white-space:nowrap;fo
 <script>
 // Toa do (m): x doc lo, y tu lo vao trong. n: [diem toi, x cua, y cua, huong nhin khi toi (do, 0 = nhin vao trong, 90 = sang phai)]
 const P={
-san:{t:'Sân trước',s:'Cửa đi bộ, đá bước, vườn nhỏ',p:[11.3,3.6],h:22,n:[['khach',16.2,5.6,-8],['bep',10.5,7.8,20]]},
-khach:{t:'Phòng khách',s:'Trần, gạch ốp, cửa giữ như nhà thật',p:[16,7.45],h:-15,n:[['san',16.6,5.4,185],['bep',14.1,8.9,-40],['hl',15.2,10,0]]},
-hl:{t:'Hành lang',s:'',p:[15,11.7],h:0,n:[['khach',15.2,10,170],['ngu1',15.9,13.5,95],['hl2',15,16,0]]},
+san:{t:'Sân trước',s:'Cửa đi bộ, đá bước, chỗ để xe máy có mái',p:[11.3,3.4],h:-20,n:[['hien',10,5.2,-35]]},
+hien:{t:'Góc về nhà',s:'Rửa chân, sơ chế đồ ăn, cởi giày',p:[9.75,5.55],h:-35,n:[['san',11,4,150],['bep',10.1,7.7,-35]]},
+khach:{t:'Lab PC',s:'Phòng khách cũ, vách kính ngăn lối đi',p:[16.95,7.65],h:20,n:[['hl',15.9,8.95,0],['bep',15.7,8.3,-40]]},
+hl:{t:'Hành lang',s:'',p:[15,11.7],h:0,n:[['khach',15.4,10,20],['bep',14.6,10,200],['ngu1',15.9,13.5,95],['hl2',15,16,0]]},
 ngu1:{t:'Phòng ngủ 1',s:'',p:[16.55,12.9],h:95,n:[['hl',15.85,13.62,0]]},
 hl2:{t:'Cuối hành lang',s:'Cửa ra vườn thay cửa sổ cũ',p:[15,16.6],h:0,n:[['hl',15,14,180],['ngu2',15.85,17.7,80],['giat',14.1,16.9,-72],['vuon',14.8,18.4,-25]]},
 ngu2:{t:'Phòng ngủ 2',s:'',p:[16.55,15.7],h:60,n:[['hl2',15.95,17.6,-90]]},
-giat:{t:'Khu giặt',s:'Sau khi nâng nền, không còn bậc',p:[12.7,16.75],h:-60,n:[['hl2',14.1,16.9,-8],['wc',9.95,17.1,-80],['bep',11.8,15.3,200]]},
+giat:{t:'Khu giặt',s:'Sau khi nâng nền, không còn bậc',p:[11.75,17],h:-30,n:[['hl2',14.1,17,-8],['wc',9.95,17.1,-80],['wc2',13.4,16.55,215],['bep',11.8,15.3,200]]},
 wc:{t:'WC 1',s:'',p:[9.25,16.75],h:-20,n:[['giat',10,17.15,80]]},
-bep:{t:'Bếp và bàn ăn',s:'Nhà phụ, giai đoạn 4',p:[10,9.35],h:10,n:[['san',10.5,7.7,165],['khach',14.1,8.9,50],['giat',11.85,15.3,-70]]},
-vuon:{t:'Vườn sau',s:'Giàn hoa giấy, bàn trà',p:[14.55,20.45],h:-25,n:[['hl2',14.8,18.4,180],['lab',11.4,20.95,-8],['xuong',10.6,19.55,0],['de',15.85,23.7,10]]},
-xuong:{t:'Xưởng mộc, sửa xe',s:'',p:[7.8,20.95],h:15,n:[['vuon',7.05,20.1,20]]},
-lab:{t:'Lab PC',s:'Vách kín bụi, máy lạnh riêng',p:[10.6,21.55],h:-5,n:[['vuon',11.4,20.95,60]]},
+wc2:{t:'WC 2',s:'Làm sau khi nâng nền khu giặt',p:[13.2,16.3],h:215,n:[['giat',13.4,16.7,-55]]},
+bep:{t:'Bếp và bàn ăn',s:'Móc chìa khóa, kệ nón ở vách cạnh cửa',p:[10,9.35],h:10,n:[['hien',10.1,7.7,-150],['khach',14.1,8.9,20],['giat',11.85,15.3,-70]]},
+vuon:{t:'Vườn sau',s:'Giàn hoa giấy, bàn trà',p:[14.55,20.45],h:-25,n:[['hl2',14.8,18.4,180],['xuong',11.4,20.95,-50],['de',15.85,23.7,10]]},
+xuong:{t:'Xưởng mộc, sửa xe',s:'Một phòng rộng, chỗ sửa một xe',p:[9.35,20.95],h:-45,n:[['vuon',11.4,20.95,60]]},
 de:{t:'Đê sát ao',s:'Đê kiêm lối dạo',p:[14,25.1],h:150,n:[['vuon',15.3,23.9,195]]}};
 const $=q=>document.querySelector(q),D=Math.PI/180,V=$('#v'),C=$('#c'),mt=$('#mt'),gi=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl=C.getContext('webgl',{antialias:false,alpha:false}),W,H,yaw=0,pit=-7*D,fov,zoom=1,cur,busy=false,can=true;const T={};
@@ -62,7 +63,7 @@ const SH=[[0,.42],[.40,-.02],[.40,-.24],[0,.16],[-.40,-.24],[-.40,-.02]];
 function muiten(){const p=P[cur],hs=[];[...mt.children].forEach((g,i)=>{const n=p.n[i],h=Math.atan2(n[1]-p.p[0],n[2]-p.p[1]);let R=2.25;if(hs.some(q=>Math.abs(Math.atan2(Math.sin(q-h),Math.cos(q-h)))<20*D))R=3.6;hs.push(h);
 const s=Math.sin(h),c=Math.cos(h),q=SH.map(([a,b])=>ch(s*(R+b)+c*a,c*(R+b)-s*a,-1.12)),t=ch(s*(R+.5),c*(R+.5),-.93);if(q.some(z=>!z)||!t||mix<1){g.style.display='none';return}g.style.display='';
 const X=q.map(z=>z[0]),Y=q.map(z=>z[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);g.children[0].setAttribute('x',x0-14);g.children[0].setAttribute('y',Math.min(y0,t[1]-16)-6);g.children[0].setAttribute('width',x1-x0+28);g.children[0].setAttribute('height',y1-Math.min(y0,t[1]-16)+20);g.children[1].setAttribute('points',q.map(z=>z.map(v=>v.toFixed(1)).join()).join(' '));g.children[2].setAttribute('x',t[0]);g.children[2].setAttribute('y',t[1])})}
-const PH=[['san',8,0,10,7.7],['khach',14,5.6,4.6,4.4],['bep',8,7.8,6,7.5],['hl',14,10,1.8,8.4],['ngu1',15.8,10,2.8,4.1],['ngu2',15.8,14.1,2.8,4.3],['wc',8,15.3,2,3.1],['giat',10,15.3,4,3.1],['xuong',6,20.2,3.5,3.6],['lab',9.5,20.2,1.9,3.6],['vuon',12.1,20.9,3.2,2.8],['de',6,24.6,16.5,1]];
+const PH=[['san',8,0,10,7.7],['khach',14,5.6,4.6,4.4],['bep',8,7.8,6,7.5],['hl',14,10,1.8,8.4],['ngu1',15.8,10,2.8,4.1],['ngu2',15.8,14.1,2.8,4.3],['wc',8,15.3,2,3.1],['giat',10,15.3,4,3.1],['xuong',6,20.2,5.4,3.6],['wc2',12.35,15.4,1.6,1.3],['vuon',12.1,20.9,3.2,2.8],['de',6,24.6,16.5,1]];
 $('#map').innerHTML=`<svg viewBox="5.4 -26 17.4 26.4" role="img" aria-label="Sơ đồ nhà, chấm vàng là chỗ đang đứng"><path d="M5.4 0H22.8V-26H5.4Z" fill="#dfe8d3"/>${PH.map(r=>`<rect data-k="${r[0]}" x="${r[1]}" y="${-r[2]-r[4]}" width="${r[3]}" height="${r[4]}" fill="#fff" stroke="#5b6b71" stroke-width=".18"/>`).join('')}${Object.keys(P).map(k=>`<circle data-k="${k}" cx="${P[k].p[0]}" cy="${-P[k].p[1]}" r=".5" fill="#5b6b71"/>`).join('')}<g id="toi"><path d="M0 0L-2 -3.4A4 4 0 0 1 2 -3.4Z" fill="#e0a04a99"/><circle r=".85" fill="#c8791b" stroke="#fff" stroke-width=".3"/></g></svg>`;
 $('#map').onclick=e=>{const k=e.target.dataset.k;if(k&&k!==cur)di(k)};
 function huong(){$('#toi').setAttribute('transform',`translate(${P[cur].p[0]} ${-P[cur].p[1]}) rotate(${yaw/D})`)}

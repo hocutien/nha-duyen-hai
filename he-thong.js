@@ -6,15 +6,15 @@ const TM=[[8.05,15.3,2,.1],[8.05,15.4,.1,2.85],[8.05,18.25,2,.1],[9.95,15.4,.1,1
 const NHAPHU=[[8.05,7.75,.1,7.5],[8.05,7.75,2.5,.1],[11.5,7.75,2.5,.1]];
 // diem dien: [ma, mach, a, b, cao, noi, lap gi, so soi trong ong, day tuong cm]
 const D=[
-['K1','C1',14.2,6.1,1.25,'Phòng khách, cạnh cửa chính','Công tắc đôi: 2 đèn khách',4,20],
+['K1','C1',14.2,6.1,1.25,'Lab, cạnh cửa sắt trước','Công tắc đôi: 2 đèn lab',4,20],
 ['K2','C1',14.2,10.35,1.25,'Đầu hành lang','Công tắc 2 chiều đèn hành lang',4,20],
 ['K3','C1',14.2,17.9,1.25,'Cuối hành lang','Công tắc 2 chiều đèn hành lang',4,20],
 ['K4','C1',15.5,11.65,1.25,'Phòng ngủ 1, cạnh cửa','Công tắc đơn',3,10],
 ['K5','C1',15.5,15.75,1.25,'Phòng ngủ 2, cạnh cửa','Công tắc đơn',3,10],
 ['K6','C1',14.0,16.55,1.25,'Khu giặt, cạnh cửa hành lang','Công tắc đơn',3,20],
 ['K7','C1',10.05,17.65,1.75,'Khu giặt, ngoài cửa WC','Công tắc đôi: đèn WC, quạt hút',4,10],
-['O1','C2',17.8,8.2,1.2,'Phòng khách, tường phải','Ổ đôi: TV',3,20],
-['O2','C2',14.2,8.1,1.2,'Phòng khách, tường trái','Ổ đôi: quạt, sạc',3,20],
+['O1','C2',17.8,8.2,1.2,'Lab, tường phải','Ổ đôi: màn hình, sạc',3,20],
+['O2','C2',14.2,8.1,1.2,'Lab, tường trái','Ổ đôi: quạt, sạc',3,20],
 ['O3','C2',17.62,10,1.2,'Bàn làm việc, bên phải','2 ổ đôi: máy tính, màn hình, sạc',3,10],
 ['O5','C2',17.8,10.4,1.0,'Phòng ngủ 1, đầu giường','Ổ đôi',3,20],
 ['O6','C2',15.65,14.1,1.0,'Phòng ngủ 1, vách sau bên trái','Ổ đôi',3,10],
@@ -57,7 +57,7 @@ const TU=[15.72,9.75];
 const N=[
 ['W1',15.6,9.75,1.9,'Nóc tủ mạng, đầu hành lang','Xiaomi BE6500 số 1, dây nhảy vào router',0,1,[]],
 ['W2',15.35,17.1,2.2,'Cuối hành lang, đối diện cửa khu giặt','Xiaomi BE6500 số 2, nối dây về router',2,1,[TU,[15.3,9.65],[15.3,17.1]]],
-['N1',17.8,8.5,1.2,'Phòng khách, cạnh TV','Mặt mạng 2 cổng: TV + dự phòng',2,1,[TU,[15.72,8.5],[17.8,8.5]]],
+['N1',17.8,8.5,1.2,'Lab, tường phải','Mặt mạng 2 cổng: máy lab',2,1,[TU,[15.72,8.5],[17.8,8.5]]],
 ['N2',17.8,12.1,1.0,'Phòng ngủ 1','Mặt mạng 2 cổng',2,1,[TU,[15.3,9.65],[15.3,12.35],[17.8,12.35]]],
 ['N3',17.8,16.45,1.0,'Phòng ngủ 2','Mặt mạng 2 cổng',2,1,[TU,[15.3,9.65],[15.3,16.45],[17.8,16.45]]],
 ['W3',13.95,11.3,2.0,'Nhà phụ','Điểm chờ cho cục wifi thứ ba, TV bếp',2,2,[TU,[15.3,9.65],[15.3,11.3],[13.95,11.3]]],
