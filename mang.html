@@ -1,168 +1,91 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sơ đồ mạng chi tiết – nhà Duyên Hải</title><style>body{font-family:Arial,sans-serif;margin:0;padding:12px;color:#263238;max-width:1100px;margin:auto}h1{font-size:20px}h2{font-size:16px;margin-top:22px;border-bottom:2px solid #eceff1;padding-bottom:4px}
-svg{width:100%;height:auto;border:1px solid #eceff1;border-radius:6px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #cfd8dc;padding:4px 6px;text-align:left}th{background:#eceff1}
-.lg span{display:inline-block;margin:2px 10px 2px 0;font-size:13px}.lg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:4px}a{color:#1565c0}ul{font-size:14px;line-height:1.5}
-.d2{color:#78909c}@media print{a.back{display:none}}</style></head><body>
-<p><a class="back" href="./">← Mô hình 3D</a> · <a href="dien.html">⚡ Điện</a> · <a href="nuoc.html">💧 Nước</a> · <b>🌐 Mạng</b></p>
-<h1>Sơ đồ mạng chi tiết (phương án vừa đủ dọn vào ở)</h1>
-<p style="font-size:14px">Cùng toạ độ với lớp <b>Mạng</b> trong mô hình 3D. Nét đậm: trục ống Ø32; nét mảnh: nhánh Ø20; nét đứt xanh đậm: ống ngầm; <span class="d2">nét đứt xám: đợt 2</span>.</p>
-<div class="lg"><span><i style="background:#3949ab"></i>Cáp mạng đợt 1</span><span><i style="background:#ff7043"></i>Cáp quang</span><span><i style="background:#1a237e"></i>Ống ngầm ra cổng</span><span><i style="background:#b0bec5"></i>Đợt 2</span></div>
-<h2>1. Phản biện trước khi vẽ – phần cắt cho vừa đủ</h2>
-<ul>
-<li><b>Phòng cuối là phòng ngủ 2</b> nên tủ mạng không đặt ở đó (quạt + NAS chạy suốt đêm, nóng). Tủ dời ra <b>phòng khách, khe 0,5m giữa cửa hành lang và bàn làm việc</b> (bàn dời phải 10cm): ngay dưới trục ống, gần chỗ cáp quang vào, ổ C4 chỉ cách tủ điện ~8m.</li>
-<li>Bàn làm việc ngay cạnh tủ → máy tính cắm thẳng switch, <b>bỏ được 1 mặt ổ + 1 nhánh ống</b>.</li>
-<li><b>MikroTik hEX làm router chính (chủ nhà chốt 21/11).</b> Cáp quang (ONT) vào ether1, <b>CR8808 vào ether4 làm đường mạng dự phòng</b>: CR8808 để chế độ repeater/WISP bắt wifi hàng xóm, hEX kiểm tra internet qua ONT mỗi vài giây (netwatch hoặc check-gateway), mất cáp quang thì tự chuyển sang CR8808, có lại thì tự quay về. Không ai phải rút cắm dây. hEX cũng làm DHCP và AdGuard DNS chặn quảng cáo cho cả nhà.</li>
-<li><b>Wifi bằng 2 Xiaomi BE6500 chế độ AP</b>, nối dây về hEX: #1 trên nóc tủ mạng (giữa nhà chính, nhìn thẳng dọc hành lang tới phòng ngủ 2 và WC), #2 trên kệ cao 2m ở bếp nhà phụ (cáp 09). Cùng tên wifi + mật khẩu, kênh 5GHz khác nhau. Thử bật Mesh có dây giữa 2 BE6500 trong app Xiaomi; firmware ở chế độ AP có thể không cho, khi đó cùng tên wifi là đủ để điện thoại tự chuyển. Không dùng Aruba.</li>
-<li>Phòng ngủ 2, WC, khu giặt nhận sóng #1 đi thẳng dọc hành lang ~8m. Nếu đo thực tế còn yếu thì đợt 2 kéo trục Ø32 tới cuối hành lang và thêm 1 AP có dây.</li>
-<li>BE6500 ở chế độ AP không tách VLAN: đợt 1 chỉ có mạng chính; wifi khách và mạng riêng cho camera làm ở đợt 2 trên hEX cùng switch PoE.</li>
-<li>Việc phải làm ngay: <b>ống HDPE ra cổng</b> (chôn chung rãnh cáp nguồn đang đào).</li>
-<li>Mục Mạng đợt 1 còn <b>0.64tr</b>.</li>
-</ul>
-<h2>2. Mặt bằng đi cáp</h2>
-<svg viewBox="0 0 766 1038" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="10"><style>text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}</style><rect width="766" height="1038" fill="#fff"/><rect x="396.0" y="726.0" width="26.4" height="8.8" fill="#9e9e9e"/>
-<rect x="545.6" y="726.0" width="26.4" height="8.8" fill="#9e9e9e"/>
-<rect x="396.0" y="162.8" width="13.2" height="8.8" fill="#9e9e9e"/>
-<rect x="453.2" y="162.8" width="118.8" height="8.8" fill="#9e9e9e"/>
-<rect x="396.0" y="607.2" width="8.8" height="118.8" fill="#9e9e9e"/>
-<rect x="396.0" y="242.0" width="8.8" height="325.6" fill="#9e9e9e"/>
-<rect x="396.0" y="171.6" width="8.8" height="35.2" fill="#9e9e9e"/>
-<rect x="563.2" y="171.6" width="8.8" height="554.4" fill="#9e9e9e"/>
-<rect x="404.8" y="532.4" width="2.2" height="4.4" fill="#9e9e9e"/>
-<rect x="455.4" y="532.4" width="107.8" height="4.4" fill="#9e9e9e"/>
-<rect x="457.6" y="506.0" width="4.4" height="26.4" fill="#9e9e9e"/>
-<rect x="457.6" y="325.6" width="4.4" height="145.2" fill="#9e9e9e"/>
-<rect x="457.6" y="171.6" width="4.4" height="118.8" fill="#9e9e9e"/>
-<rect x="462.0" y="352.0" width="101.2" height="4.4" fill="#9e9e9e"/>
-<rect x="132.0" y="631.4" width="66.0" height="4.4" fill="#9e9e9e"/>
-<rect x="286.0" y="631.4" width="110.0" height="4.4" fill="#9e9e9e"/>
-<rect x="129.8" y="303.6" width="4.4" height="327.8" fill="#9e9e9e"/>
-<rect x="222.2" y="162.8" width="134.2" height="4.4" fill="#9e9e9e"/>
-<rect x="391.6" y="162.8" width="4.4" height="4.4" fill="#9e9e9e"/>
-<rect x="222.2" y="301.4" width="61.6" height="3.0" fill="#9e9e9e"/>
-<rect x="319.0" y="301.4" width="77.0" height="3.0" fill="#9e9e9e"/>
-<rect x="134.2" y="299.2" width="88.0" height="4.4" fill="#9e9e9e"/>
-<rect x="217.8" y="167.2" width="4.4" height="132.0" fill="#9e9e9e"/>
-<rect x="134.2" y="169.4" width="4.4" height="129.8" fill="#9e9e9e"/>
-<rect x="138.6" y="169.4" width="79.2" height="4.4" fill="#9e9e9e"/>
-<text x="493" y="695" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">PHÒNG KHÁCH</text>
-<text x="510" y="422" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">PHÒNG NGỦ 1</text>
-<text x="510" y="290" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">PHÒNG NGỦ 2</text>
-<text x="431" y="273" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">HÀNH LANG</text>
-<text x="246" y="554" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">BẾP – ĂN</text>
-<text x="352" y="290" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">KHU GIẶT</text>
-<text x="216" y="211" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">WC</text>
-<text x="264" y="779" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">SÂN TRƯỚC</text>
-<text x="308" y="1025" fill="#bdbdbd" font-size="11" font-weight="bold" text-anchor="middle">CỔNG</text>
-<polyline points="451.0,492.8 451.0,180.4" fill="none" stroke="#b0bec5" stroke-width="3" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<polyline points="451.0,598.4 407.0,598.4 136.4,598.4 136.4,644.2 129.8,644.2" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="118.8" y="641.5" width="13.2" height="5.3" fill="#eceff1" stroke="#b0bec5" stroke-dasharray="4 3"/>
-<text x="119" y="668" text-anchor="start" fill="#78909c" font-size="10">Đợt 2 · 13 hộp B sân xe (camera)</text>
-<polyline points="451.0,180.4 501.6,180.4 501.6,160.6" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="495.0" y="157.5" width="13.2" height="5.3" fill="#eceff1" stroke="#b0bec5" stroke-dasharray="4 3"/>
-<text x="493" y="141" text-anchor="middle" fill="#78909c" font-size="10">Đợt 2 · 14–15 hộp C hiên sau (camera, AP vườn)</text>
-<polyline points="501.6,160.2 501.6,17.6" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<text x="516" y="57" text-anchor="start" fill="#78909c" font-size="10">Đợt 2 · ống HDPE ra hộp D bờ sông</text>
-<polyline points="451.0,365.2 514.8,365.2 514.8,358.2" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="511.7" y="355.1" width="6.2" height="6.2" fill="#eceff1" stroke="#b0bec5" stroke-dasharray="4 3"/>
-<text x="529" y="376" text-anchor="start" fill="#78909c" font-size="10">Đợt 2 · ổ mạng P1</text>
-<polyline points="451.0,233.2 484.0,233.2" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<text x="498" y="237" text-anchor="start" fill="#78909c" font-size="10">Đợt 2 · ổ mạng P2</text>
-<polyline points="451.0,440.0 437.8,440.0" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<text x="426" y="445" text-anchor="end" fill="#78909c" font-size="10">02 Zigbee (đợt 2)</text>
-<circle cx="444.4" cy="250.8" r="4" fill="#eceff1" stroke="#b0bec5" stroke-dasharray="3 2"/>
-<text x="432" y="255" text-anchor="end" fill="#78909c" font-size="10">Ống lên mái (đợt 2)</text>
-<polyline points="371.8,1038.4 398.2,737.0 409.2,723.8 448.8,723.8 448.8,541.2 464.2,541.2" fill="none" stroke="#ff7043" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="388" y="933" text-anchor="start" fill="#ff7043" font-size="10">Cáp quang nhà mạng kéo treo từ cột vào góc nhà → ONT trong tủ mạng</text>
-<polyline points="451.0,719.4 451.0,492.8" fill="none" stroke="#3949ab" stroke-width="4" stroke-linejoin="round"/>
-<polyline points="466.4,539.0 451.0,539.0" fill="none" stroke="#3949ab" stroke-width="4" stroke-linejoin="round"/>
-<text x="438" y="602" text-anchor="end" fill="#3949ab" font-size="10" font-weight="bold">Trục Ø32 nổi sát trần đầu hành lang</text>
-<polyline points="451.0,653.4 561.4,653.4" fill="none" stroke="#3949ab" stroke-width="2" stroke-linejoin="round"/>
-<rect x="558.4" y="650.3" width="6.2" height="6.2" fill="#e8eaf6" stroke="#3949ab"/>
-<polyline points="451.0,492.8 407.0,492.8 394.2,492.8" fill="none" stroke="#3949ab" stroke-width="2" stroke-linejoin="round"/>
-<rect x="391.2" y="489.7" width="6.2" height="6.2" fill="#e8eaf6" stroke="#3949ab"/>
-<text x="544" y="647" text-anchor="end" fill="#3949ab" font-size="10">03–04 TV cắm LAN + dự phòng</text>
-<text x="377" y="497" text-anchor="end" fill="#3949ab" font-size="10">09–10 BE6500 #2 (AP, dây về hEX) + dự phòng</text>
-<text x="453" y="517" text-anchor="end" fill="#7e57c2" font-size="10" font-weight="bold">BE6500 #1 (AP) + CR8808 trên nóc tủ mạng</text>
-<text x="443" y="531" text-anchor="end" fill="#78909c" font-size="10">CR8808 bắt wifi hàng xóm → hEX ether4, tự chuyển khi mất cáp quang</text>
-<polyline points="469.0,539.0 469.0,193.6" fill="none" stroke="#7e57c2" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<text x="483" y="312" text-anchor="start" fill="#7e57c2" font-size="10">sóng #1 nhìn thẳng dọc hành lang tới P.ngủ 2, WC</text>
-<polyline points="451.0,719.4 407.0,719.4 389.4,719.4 299.2,985.6" fill="none" stroke="#1a237e" stroke-width="2.5" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="295.7" y="982.1" width="7.0" height="7.0" fill="#424242" stroke="#333"/>
-<text x="327" y="875" text-anchor="start" fill="#1a237e" font-size="10">11–12 ống HDPE Ø32 ngầm ra cổng (chung rãnh cáp nguồn, bịt nắp)</text>
-<rect x="458.5" y="536.8" width="21.4" height="21.6" fill="#8d6e63" stroke="#4e342e"/>
-<text x="469" y="575" text-anchor="middle" fill="#4e342e" font-size="10" font-weight="bold">TỦ MẠNG</text>
-<text x="469" y="588" text-anchor="middle" fill="#4e342e" font-size="10">cạnh bàn làm việc · UPS dưới sàn</text>
-<rect x="481.8" y="539.0" width="77.0" height="30.8" fill="none" stroke="#8d6e63"/>
-<text x="519" y="558" text-anchor="middle" fill="#5d4037" font-size="10">Bàn LV: cắm thẳng switch</text>
-<circle cx="469.0" cy="547.8" r="6" fill="#ede7f6" stroke="#7e57c2"/>
-<g transform="translate(20,1018)"><path d="M0,0H88" stroke="#333" stroke-width="2"/><path d="M0,-4V4M44,-3V3M88,-4V4" stroke="#333"/><text x="44" y="-7" text-anchor="middle">2 m</text></g>
-<g transform="translate(726,40)"><path d="M0,14L0,-14M0,-14L-5,-4M0,-14L5,-4" stroke="#333" stroke-width="2"/><text y="28" text-anchor="middle">Sau nhà</text></g></svg>
-<h2>3. Sơ đồ kết nối đợt 1</h2>
-<svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11"><rect width="900" height="430" fill="#fff"/>
-<rect x="20" y="20" width="130" height="38" rx="6" fill="#fbe9e7" stroke="#ff7043"/><text x="85.0" y="36" text-anchor="middle" font-weight="bold">Cáp quang nhà mạng</text><text x="85.0" y="50" text-anchor="middle" font-size="9.5">kéo treo, miễn phí</text>
-<path d="M150,39L190,39" stroke="#ff7043" stroke-width="2"/>
-<rect x="190" y="20" width="110" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="245.0" y="36" text-anchor="middle" font-weight="bold">ONT</text><text x="245.0" y="50" text-anchor="middle" font-size="9.5">đặt trong tủ mạng</text>
-<path d="M300,39L350,39" stroke="#3949ab" stroke-width="2"/>
-<rect x="350" y="20" width="190" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="445.0" y="36" text-anchor="middle" font-weight="bold">MikroTik hEX – router chính</text><text x="445.0" y="50" text-anchor="middle" font-size="9.5">DHCP · AdGuard DNS · tự chuyển WAN</text>
-<rect x="600" y="20" width="240" height="38" rx="6" fill="#ede7f6" stroke="#7e57c2"/><text x="720.0" y="36" text-anchor="middle" font-weight="bold">Xiaomi CR8808 – WAN dự phòng</text><text x="720.0" y="50" text-anchor="middle" font-size="9.5">bắt wifi hàng xóm (repeater/WISP), trên nóc tủ</text>
-<path d="M540,39L600,39" stroke="#7e57c2" stroke-width="2"/><text x="574.0" y="35.0" font-size="9.5" fill="#455a64">ether4</text>
-<text x="304" y="14" font-size="9.5" fill="#455a64">ether1</text>
-<path d="M380,58L180,120" stroke="#3949ab" stroke-width="2"/><text x="284.0" y="85.0" font-size="9.5" fill="#455a64">ether2</text>
-<path d="M435,58L425,120" stroke="#3949ab" stroke-width="2"/><text x="434.0" y="85.0" font-size="9.5" fill="#455a64">ether3</text>
-<path d="M490,58L690,120" stroke="#3949ab" stroke-width="2"/><text x="594.0" y="85.0" font-size="9.5" fill="#455a64">ether5 · cáp 09</text>
-<rect x="60" y="120" width="200" height="38" rx="6" fill="#ede7f6" stroke="#7e57c2"/><text x="160.0" y="136" text-anchor="middle" font-weight="bold">BE6500 #1 (AP)</text><text x="160.0" y="150" text-anchor="middle" font-size="9.5">trên nóc tủ · wifi nhà chính</text>
-<rect x="340" y="120" width="170" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="425.0" y="136" text-anchor="middle" font-weight="bold">Switch thường có sẵn</text><text x="425.0" y="150" text-anchor="middle" font-size="9.5">cắm bao nhiêu dùng bấy nhiêu</text>
-<rect x="610" y="120" width="170" height="38" rx="6" fill="#ede7f6" stroke="#7e57c2"/><text x="695.0" y="136" text-anchor="middle" font-weight="bold">BE6500 #2 (AP)</text><text x="695.0" y="150" text-anchor="middle" font-size="9.5">bếp nhà phụ, dây về hEX</text>
-<path d="M690,158L690,190" stroke="#3949ab" stroke-width="2"/>
-<rect x="620" y="190" width="150" height="38" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="4 3"/><text x="695.0" y="206" text-anchor="middle" font-weight="bold">10 dự phòng</text><text x="695.0" y="220" text-anchor="middle" font-size="9.5">cáp chờ ở bếp</text>
-<path d="M425,158L95,260" stroke="#3949ab" stroke-width="2"/>
-<rect x="20" y="260" width="150" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="95.0" y="276" text-anchor="middle" font-weight="bold">DS220j + WD</text><text x="95.0" y="290" text-anchor="middle" font-size="9.5">trong tủ</text>
-<path d="M425,158L265,260" stroke="#3949ab" stroke-width="2"/>
-<rect x="190" y="260" width="150" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="265.0" y="276" text-anchor="middle" font-weight="bold">PC i7-6700</text><text x="265.0" y="290" text-anchor="middle" font-size="9.5">bàn làm việc, cắm thẳng</text>
-<path d="M425,158L435,260" stroke="#3949ab" stroke-width="2"/>
-<rect x="360" y="260" width="150" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="435.0" y="276" text-anchor="middle" font-weight="bold">03 TV</text><text x="435.0" y="290" text-anchor="middle" font-size="9.5">cáp về phòng khách</text>
-<path d="M425,158L605,260" stroke="#3949ab" stroke-width="2"/>
-<rect x="530" y="260" width="150" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="605.0" y="276" text-anchor="middle" font-weight="bold">04 dự phòng</text><text x="605.0" y="290" text-anchor="middle" font-size="9.5">cáp chờ ở TV</text>
-<path d="M425,158L775,260" stroke="#3949ab" stroke-width="2"/>
-<rect x="700" y="260" width="150" height="38" rx="6" fill="#e8eaf6" stroke="#3949ab"/><text x="775.0" y="276" text-anchor="middle" font-weight="bold">Switch thường thêm</text><text x="775.0" y="290" text-anchor="middle" font-size="9.5">có sẵn, cắm khi cần</text>
-<rect x="20" y="330" width="260" height="38" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="4 3"/><text x="150.0" y="346" text-anchor="middle" font-weight="bold">Đợt 2: camera PoE</text><text x="150.0" y="360" text-anchor="middle" font-size="9.5">nguồn PoE rời + switch thường có sẵn</text>
-<rect x="300" y="330" width="260" height="38" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="4 3"/><text x="430.0" y="346" text-anchor="middle" font-weight="bold">Đợt 2: tủ gỗ 12U + patch panel 24 cổng</text><text x="430.0" y="360" text-anchor="middle" font-size="9.5">đợt 1 cáp cuộn chờ, đánh số 2 đầu</text>
-<rect x="580" y="330" width="300" height="38" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="4 3"/><text x="730.0" y="346" text-anchor="middle" font-weight="bold">Đợt 2: camera cổng (11–12), sân xe (13), hiên sau (14)</text><text x="730.0" y="360" text-anchor="middle" font-size="9.5">+ AP vườn (15), hộp D bờ sông (16)</text>
-</svg>
-<h2>4. Bảng cổng (dán nhãn số ở 2 đầu cáp)</h2>
-<table><tr><th>Số</th><th>Đầu kia</th><th>Cắm vào (đợt 1)</th><th>Ghi chú</th></tr><tr><td>02</td><td>Trần hành lang – Zigbee PoE</td><td>–</td><td>Đợt 2; đợt 1 dùng USB Zigbee cắm PC i7-6700</td></tr><tr><td>03</td><td>Phòng khách – TV</td><td>Switch thường</td><td>BE6500 #1 đặt trên nóc tủ, cắm hEX ether2 bằng dây nhảy</td></tr><tr><td>04</td><td>Phòng khách – dự phòng</td><td>–</td><td>Cáp có sẵn, chờ</td></tr><tr><td>–</td><td>Bàn làm việc</td><td>Switch thường (dây nhảy trực tiếp)</td><td>Tủ ngay cạnh bàn, không cần ổ tường</td></tr><tr><td>09</td><td>Bếp – BE6500 #2 (AP)</td><td>hEX ether5</td><td>Nguồn ổ R2 cạnh kệ</td></tr><tr><td>–</td><td>CR8808 (trên nóc tủ)</td><td>hEX ether4 (WAN 2)</td><td>Dây nhảy 1m; luôn bật để hEX tự chuyển</td></tr><tr><td>10</td><td>Bếp – dự phòng</td><td>–</td><td></td></tr><tr><td>11–12</td><td>Ống ngầm ra cổng</td><td>–</td><td>Chỉ ống + dây mồi, bịt nắp; camera đợt 2</td></tr><tr><td>Đợt 2</td><td>Ổ mạng phòng ngủ 1, 2</td><td>–</td><td>Đi nổi từ trục hành lang khi cần</td></tr></table>
-<h2>5. Vật tư</h2>
-<p><b>Đợt 1 – Mục 8</b></p><table><tr><th>Cấu thành</th><th>KL</th><th>ĐVT</th><th>Đơn giá (nghìn)</th><th>Thành tiền (nghìn)</th><th>Loại</th><th>Ghi chú</th></tr>
-<tr><td>Cáp mạng CAT6 có sẵn</td><td>80</td><td>m</td><td>0</td><td>0</td><td>Đồ cũ</td><td></td></tr>
-<tr><td>Hạt RJ45, thiết bị mạng có sẵn (tự lắp)</td><td>1</td><td>bộ</td><td>0</td><td>0</td><td>Đồ cũ</td><td></td></tr>
-<tr><td>Ống PVC Ø32 750N: trục mạng đi nổi sát trần đầu hành lang (tủ mạng → nhánh TV, bếp, cổng; ~7m)</td><td>3</td><td>cây</td><td>71</td><td>214</td><td>Vật tư</td><td></td></tr>
-<tr><td>Ống luồn PVC Ø20 nhánh: TV, bếp</td><td>3</td><td>cây</td><td>21</td><td>64</td><td>Vật tư</td><td>Không đi chung ống với dây điện</td></tr>
-<tr><td>Ống HDPE gân xoắn Ø32 chôn 0,5m ra hộp A (cổng), chung rãnh cáp nguồn</td><td>12</td><td>m</td><td>12</td><td>144</td><td>Vật tư</td><td>Hộp B, C đi nổi trên tường, không chôn</td></tr>
-<tr><td>Hộp + mặt ổ mạng 2 cổng + nhân CAT6 (TV, bếp; bàn làm việc cắm thẳng tủ)</td><td>2</td><td>bộ</td><td>50</td><td>100</td><td>Thiết bị</td><td></td></tr>
-<tr><td>Nắp bịt đầu ống chờ ở trụ cổng</td><td>1</td><td>cái</td><td>20</td><td>20</td><td>Vật tư</td><td>Hộp IP66 lắp khi có camera</td></tr>
-<tr><td>Dây mồi nylon trong mọi ống chờ</td><td>1</td><td>cuộn 200m</td><td>100</td><td>100</td><td>Vật tư</td><td></td></tr>
-<tr><td>Kéo cáp, đánh số, cuộn chờ ở kho (tự làm)</td><td>2</td><td>công</td><td>0</td><td>0</td><td>Tự làm</td><td>Tiết kiệm 0,6tr</td></tr>
-<tr><th colspan="4">Cộng (chưa VAT)</th><th>641</th><th colspan="2"></th></tr></table>
-<p><b>Đợt 2 – tủ mạng gỗ + thiết bị</b></p><table><tr><th>Cấu thành</th><th>KL</th><th>ĐVT</th><th>Đơn giá (nghìn)</th><th>Thành tiền (nghìn)</th><th>Loại</th><th>Ghi chú</th></tr>
-<tr><td>Ống mạng bổ sung đi nổi: trục tới hộp C, nhánh hộp B, ống lên mái, ổ mạng 2 phòng ngủ</td><td>8</td><td>cây</td><td>71</td><td>570</td><td>Vật tư</td><td></td></tr>
-<tr><td>Hộp kỹ thuật nhựa IP66 ngoài trời A, B, C</td><td>3</td><td>cái</td><td>100</td><td>300</td><td>Vật tư</td><td></td></tr>
-<tr><td>Hộp + mặt ổ mạng 2 cổng cho 2 phòng ngủ</td><td>2</td><td>bộ</td><td>50</td><td>100</td><td>Thiết bị</td><td></td></tr>
-<tr><td>Dây đồng bọc 6mm² nối đất tủ điện → tủ mạng (khi lắp chống sét mạng)</td><td>10</td><td>m</td><td>20</td><td>200</td><td>Vật tư</td><td></td></tr>
-<tr><td>Ván plywood 18mm 1220×2440 (lòng tủ 450×620×450)</td><td>1</td><td>tấm</td><td>650</td><td>650</td><td>Vật tư</td><td>Không dùng MDF</td></tr>
-<tr><td>Cặp thanh tai rack 12U khổ 19"</td><td>1</td><td>cặp</td><td>150</td><td>150</td><td>Vật tư</td><td></td></tr>
-<tr><td>Quạt 120mm, lưới, bản lề, sơn chống ẩm + chống mối</td><td>1</td><td>bộ</td><td>250</td><td>250</td><td>Vật tư</td><td></td></tr>
-<tr><td>Đóng tủ gỗ (tự làm)</td><td>1</td><td>công</td><td>0</td><td>0</td><td>Tự làm</td><td></td></tr>
-<tr><td>Patch panel CAT6 24 cổng</td><td>1</td><td>cái</td><td>450</td><td>450</td><td>Thiết bị</td><td></td></tr>
-<tr><td>Thanh quản lý cáp 1U</td><td>1</td><td>cái</td><td>100</td><td>100</td><td>Thiết bị</td><td></td></tr>
-<tr><td>PDU 6 ổ có CB</td><td>1</td><td>cái</td><td>250</td><td>250</td><td>Thiết bị</td><td></td></tr>
-<tr><td>Cáp CAT6 ngoài trời vỏ PE (A, B, C)</td><td>100</td><td>m</td><td>8</td><td>800</td><td>Vật tư</td><td></td></tr>
-<tr><td>Chống sét mạng Ubiquiti ETH-SP-G2 (2 đầu × 2 nhánh có camera)</td><td>4</td><td>cái</td><td>300</td><td>1.200</td><td>Thiết bị</td><td>Giá VN chưa kiểm chứng</td></tr>
-<tr><td>Nguồn PoE rời 802.3af cho camera PoE (cắm vào switch thường có sẵn)</td><td>3</td><td>cái</td><td>200</td><td>600</td><td>Thiết bị</td><td>Không mua switch PoE; chủ nhà có sẵn switch thường</td></tr>
-<tr><th colspan="4">Cộng (chưa VAT)</th><th>5.620</th><th colspan="2"></th></tr></table>
-<h2>6. Quy cách thi công</h2>
-<ul>
-<li>Ống mạng cách dây điện ≥30cm, không đi chung ống; chỗ cắt ngang dây điện thì cắt vuông góc.</li>
-<li>Bấm đầu T568B cả hai đầu; test từng đường bằng máy test cáp, đạt 1Gbps mới đóng mặt ổ.</li>
-<li>Thiết bị: 2 Xiaomi BE6500, Xiaomi CR8808 (WAN dự phòng), MikroTik hEX (RB750), switch thường có sẵn (cần bao nhiêu cắm bấy nhiêu), NAS DS220j + WD, PC i7-6700. Không dùng Aruba, không dùng Lenovo M720q.</li>
-<li>Đợt 1 chưa có tủ: ONT, hEX, switch, NAS đặt trên kệ nhỏ đúng vị trí tủ (phòng khách cạnh bàn), UPS dưới sàn cắm ổ C4.</li>
-<li>Cài đặt: ONT để chế độ bridge cho hEX quay PPPoE (hoặc giữ ONT làm router, hEX nhận IP động); ether4 nhận IP từ CR8808, route mặc định qua ether1 distance 1, qua ether4 distance 2, bật check-gateway. 2 BE6500 chế độ AP, cùng tên wifi + mật khẩu.</li>
-</ul></body></html>
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mạng và wifi – Nhà Duyên Hải</title>
+<style>
+:root{--ink:#1c2b31;--mut:#5b6b71;--line:#d8dedd;--bg:#f3f5f3;--net:#3949ab;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html{scroll-padding-top:60px}
+main{max-width:1080px;margin:auto;padding:0 14px 60px}a{color:#14566f}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{color:#dfe8e8;text-decoration:none;padding:13px 14px;white-space:nowrap;font-size:14px}nav a.on{color:#fff;font-weight:650;box-shadow:inset 0 -3px #e0a04a}
+h1{font-size:25px;line-height:1.2;margin:20px 0 6px}h2{font-size:20px;margin:34px 0 8px}p{margin:6px 0}.mut{color:var(--mut);font-size:14px}ul,ol{padding-left:22px;margin:6px 0}li{margin:5px 0}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.seg button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-height:44px;padding:9px 13px;font:inherit;font-size:14px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sheet,.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}.box{padding:12px 14px}svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.two>*{min-width:0}@media(min-width:900px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}h1{font-size:31px}}
+.sc{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid #e6ebea;padding:8px 10px;text-align:left;vertical-align:top}th{background:#e9eeec}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:8px 0}.lg i{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid #0002}
+@media print{nav,.seg{display:none}}
+</style></head><body>
+<nav><a href="index.html">Mô hình 3D</a><a href="toi-thieu.html">Gói tối thiểu</a><a href="dien-tu-lam.html">Tự làm điện</a><a href="nuoc.html">Nước</a><a class="on" href="mang.html">Mạng</a><a href="ban-ve/index.html">Bản vẽ</a></nav>
+<main>
+<h1>Mạng và wifi cho từng phòng</h1>
+<p>Hai cục Xiaomi BE6500 đang có đủ phủ cả nhà nếu đặt đúng hai đầu hành lang và nối dây về router.</p>
+<p class="mut">Lập 22/12/2026. Mức sóng là ước tính theo khoảng cách và số lớp tường, chưa đo thật. Cửa tính là cửa nhựa hoặc gỗ; nếu cửa ra khu giặt là cửa sắt và đóng kín, khu giặt và WC sẽ yếu đi rõ.</p>
+
+<h2>Mặt bằng và vùng phủ sóng 5GHz</h2>
+<div class="seg" id="seg"></div>
+<div class="two"><div><div class="sheet" id="plan"></div><div class="lg"><span><i style="background:#8fcf9f"></i>Rất tốt</span><span><i style="background:#d3e8a4"></i>Tốt</span><span><i style="background:#ffd98a"></i>Yếu, còn dùng được</span><span><i style="background:#f2a8a0"></i>Kém</span></div></div>
+<div><div class="sc" id="cov"></div><p class="mut">Số là dBm ở chỗ trung bình của phòng, càng gần 0 càng mạnh. Từ −67 trở lên là đủ xem phim, gọi video. Sóng 2,4GHz đi xa hơn nên chỗ yếu 5GHz vẫn lướt web được.</p></div></div>
+
+<h2>Vì sao đổi so với bản cũ</h2>
+<div class="box"><ul>
+<li><b>Bản cũ để cục số 2 ở bếp nhà phụ.</b> Nhà phụ thuộc giai đoạn 2, nên lúc dọn vào thì WC và khu giặt chỉ trông vào một cục ở phòng khách.</li>
+<li><b>Chỗ mới: cuối hành lang, cao 2,2m, đối diện cửa khu giặt.</b> Sóng đi qua cửa khu giặt và cửa WC, đồng thời phủ phòng ngủ 2 và hiên sau.</li>
+<li><b>Dây chuyển sang ống âm,</b> đục cùng đợt với điện. Hai phòng ngủ có ổ mạng ngay giai đoạn 1.</li>
+<li><b>Nhà phụ:</b> hai cục hiện có vẫn phủ tới. Kéo sẵn 2 sợi tới điểm W3, khi nào yếu thật mới mua cục thứ ba.</li></ul></div>
+
+<h2>Bảng điểm mạng</h2>
+<div class="sc" id="tab"></div>
+
+<h2>Cắm vào đâu</h2>
+<div class="sc"><table><tr><th>Cổng</th><th>Nối với</th></tr>
+<tr><td><b>hEX ether1</b></td><td>Modem cáp quang (ONT)</td></tr>
+<tr><td><b>hEX ether2</b></td><td>BE6500 số 1 (W1), dây nhảy trong tủ</td></tr>
+<tr><td><b>hEX ether3</b></td><td>Switch có sẵn</td></tr>
+<tr><td><b>hEX ether4</b></td><td>Để trống, dành cho đường mạng dự phòng sau này</td></tr>
+<tr><td><b>hEX ether5</b></td><td>BE6500 số 2 (W2), dây âm tường</td></tr>
+<tr><td><b>Switch</b></td><td>Máy tính, NAS, TV (N1), phòng ngủ 1 (N2), phòng ngủ 2 (N3), camera sau này</td></tr></table></div>
+<ul><li>Hai cục BE6500 để chế độ điểm truy cập (AP), cùng tên wifi và mật khẩu. Kênh 5GHz khác nhau: 36 và 149. Kênh 2,4GHz: 1 và 11.</li>
+<li>Nếu sau này có đường mạng thứ hai cắm ether4: đường chính distance 1, đường phụ distance 2, bật check-gateway để hEX tự chuyển.</li>
+<li>hEX RB750Gr3 mới có cổng 1Gbps. Bản RB750 đời đầu chỉ 100Mbps, xem tem dưới đáy trước khi thuê gói mạng nhanh.</li></ul>
+
+<h2>Nguồn điện cho mạng</h2>
+<div class="box"><ul><li><b>Tủ mạng dùng mạch riêng C4,</b> có điện ngay giai đoạn 1. Ổ O11 cấp cho UPS, từ UPS ra modem, router, switch, wifi số 1, NAS.</li><li><b>Wifi số 2 lấy điện ở ổ O17</b> cạnh nó. Mất điện thì cục này tắt, cục số 1 vẫn chạy nhờ UPS.</li><li>Tủ gỗ làm sau. Lúc đầu đặt thiết bị trên kệ nhỏ đúng chỗ đó, UPS để dưới, cách sàn 10cm.</li></ul></div>
+
+<h2>Vật tư giai đoạn 1</h2>
+<p>Đã nằm chung danh sách mua ở trang <a href="dien-tu-lam.html#vt">Tự làm điện</a>, nhóm “Mạng”. Phần tính dưới đây lấy từ cùng tuyến trên mặt bằng.</p>
+<div class="sc" id="mat"></div>
+
+<h2>Cách làm</h2>
+<div class="box"><ol>
+<li>Đánh dấu ống mạng cùng lúc với ống điện. Chạy song song thì cách từ 20cm, cắt nhau thì cắt vuông góc. Không chung ống, chung hộp với dây điện.</li>
+<li>Mỗi điểm một ống Ø20 đi thẳng về tủ mạng, không nối giữa đường. Uốn bằng lò xo, tối đa 3 chỗ uốn.</li>
+<li><b>Kéo W2 và N1 trước,</b> rồi tới N3, N2. Cuộn 80m đang có chỉ vừa đủ, đo lại cuộn trước khi cắt.</li>
+<li>Chừa 1m trong tủ, 20cm ở mỗi đế. Không gập cáp gắt hơn bán kính 3cm. Ghi mã hai đầu.</li>
+<li>Bấm chuẩn B (T568B) cả hai đầu, thử đủ 8 lõi, cắm vào thấy đèn báo 1Gbps rồi mới đóng mặt.</li>
+<li>Dây ra cổng: ống HDPE Ø32 chôn cùng rãnh cáp nguồn, cách ống điện 30cm, luồn dây mồi, bịt hai đầu.</li>
+<li>Dọn vào rồi thì đo thật bằng điện thoại ở từng phòng. Chỗ nào dưới −70 mới tính thêm thiết bị.</li></ol></div>
+</main>
+<script src="he-thong.js"></script>
+<script>
+const {TC,TM,NHAPHU,N,TU,seg,capDai,song}=HT,$=q=>document.querySelector(q),K=42,A0=7.4,B1=20.6,X=a=>+((a-A0)*K).toFixed(1),Y=b=>+((B1-b)*K).toFixed(1),R=(a,b,w,h,s)=>`<rect x="${X(a)}" y="${Y(b+h)}" width="${(w*K).toFixed(1)}" height="${(h*K).toFixed(1)}" ${s}/>`,T=(a,b,t,s=13)=>`<text x="${X(a)}" y="${Y(b)}" text-anchor="middle" font-size="${s}" font-weight="600" fill="#1c2b31" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text>`;
+const W1=[15.6,9.75],W2=N.find(n=>n[0]==='W2').slice(1,3),V={mot:['Chỉ cục số 1',[W1],false],g1:['Giai đoạn 1',[W1,W2],false],g2:['Giai đoạn 2',[W1,W2],true]};
+const RM=[['Phòng khách',14.3,5.8,17.7,9.9],['Hành lang',14.3,10.2,15.3,18.2],['Phòng ngủ 1',15.6,10.2,17.7,14],['Phòng ngủ 2',15.6,14.3,17.7,18.2],['Khu giặt, bếp tạm',10.2,15.5,13.9,18.3],['WC',8.2,15.5,9.9,18.2],['Hiên sau',13,18.8,18,20.5],['Nhà phụ',8.2,7.9,13.9,15.1]];
+const col=v=>v>=-55?'#8fcf9f':v>=-67?'#d3e8a4':v>=-75?'#ffd98a':'#f2a8a0',best=(ap,q,np)=>Math.max(...ap.map(a=>song(a,q,np)));
+const med=(k,r)=>{const v=[];for(let i=0;i<12;i++)for(let j=0;j<12;j++)v.push(best(V[k][1],[r[1]+(r[3]-r[1])*i/11,r[2]+(r[4]-r[2])*j/11],V[k][2]));v.sort((a,b)=>a-b);return Math.round(v[72])};
+function plan(k){const[,ap,np]=V[k];let s=`<svg viewBox="0 0 ${11.2*K} ${15.7*K}" role="img" aria-label="Mặt bằng dây mạng và vùng phủ sóng">`;const st=.25;
+for(let a=8;a<18;a+=st)for(let b=5.5;b<20.4;b+=st){s+=`<rect x="${X(a)}" y="${Y(b+st)}" width="${st*K+.4}" height="${st*K+.4}" fill="${col(best(ap,[a+st/2,b+st/2],np))}"/>`}
+TC.forEach(r=>s+=R(...r,'fill="#59666b"'));TM.forEach(r=>s+=R(...r,'fill="#a96f5e"'));if(np)NHAPHU.forEach(r=>s+=R(...r,'fill="#a96f5e"'));
+s+=T(16.9,7,'Phòng khách')+T(16.7,13.2,'Phòng ngủ 1')+T(16.7,15.4,'Phòng ngủ 2')+T(9.05,16.6,'WC')+T(12,16.9,'Khu giặt')+T(11,11.4,np?'Nhà phụ':'Sân (nhà phụ sau này)')+T(16.6,19.6,'Hiên sau');
+const g=k==='g2'?2:1;N.forEach(n=>{if(k==='mot'&&n[0]!=='W1')return;if(n[7]>g||!n[8].length)return;s+=`<polyline points="${n[8].map(q=>X(q[0])+','+Y(Math.max(q[1],5))).join(' ')}" fill="none" stroke="#3949ab" stroke-width="2.4" stroke-linejoin="round"/>`});
+s+=R(15.45,9.55,.42,.4,'fill="#1c2b31"');
+N.forEach(n=>{if(k==='mot'&&n[0]!=='W1'||n[7]>g)return;const w=/^W/.test(n[0]),o={W1:[0,24],W2:[-20,0],N1:[14,-2],N2:[14,0],N3:[14,0],W3:[-16,0],M1:[-6,6],M2:[8,-6],M4:[0,8],M3:[0,-10]}[n[0]],x=X(n[1])+o[0],y=Y(Math.max(n[2],5.2))+o[1];s+=w?`<circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="#3949ab" stroke-width="${n[0]==='W3'?1.5:4}"${n[0]==='W3'?' stroke-dasharray="4 3"':''}/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#3949ab">${n[0]}</text>`:`<rect x="${x-15}" y="${y-11}" width="30" height="22" rx="4" fill="#3949ab"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">${n[0]}</text>`});
+return s+'</svg>'}
+const xep=v=>v>=-55?'Rất tốt':v>=-67?'Tốt':v>=-75?'Yếu, dùng được':'Kém';
+function show(k){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#plan').innerHTML=plan(k);$('#cov').innerHTML='<table><tr><th>Không gian</th><th>Mức sóng</th><th></th></tr>'+RM.filter(r=>r[0]!=='Nhà phụ'||k==='g2').map(r=>{const v=med(k,r);return`<tr><td>${r[0]}</td><td><b>${xep(v)}</b></td><td class="n">${String(v).replace('-','−')}</td></tr>`}).join('')+'</table>'}
+$('#seg').innerHTML=Object.entries(V).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$('#seg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
+const so=n=>/^N[23]/.test(n[0])?1:n[6];
+$('#tab').innerHTML='<table><tr><th>Mã</th><th>Ở đâu, để làm gì</th><th>Cao</th><th>Dây về tủ</th></tr>'+[1,2].map(g=>`<tr><th colspan="4">Giai đoạn ${g}</th></tr>`+N.filter(n=>n[7]===g).map(n=>`<tr><td><b style="color:var(--net)">${n[0]}</b></td><td><b>${n[4]}</b><br>${n[5]}</td><td class="n">${n[3].toLocaleString('vi-VN')}m</td><td>${n[6]?so(n)+' × '+Math.ceil(capDai(n))+'m':'Trong tủ'}</td></tr>`).join('')).join('')+'</table>';
+const l1=N.filter(n=>n[7]===1&&n[6]),cap=Math.ceil(l1.reduce((t,n)=>t+capDai(n)*so(n),0)*1.05),ong=Math.ceil(l1.reduce((t,n)=>t+seg(n[8])+Math.max(0,3.45-n[3])+1,0)*1.1/2.92);
+$('#mat').innerHTML='<table>'+[['Cáp CAT6',cap+'m, đang có 80m'],['Ống Ø20 riêng cho mạng',ong+' cây'],['Mặt mạng 2 cổng','1 (TV)'],['Mặt mạng 1 cổng','3 (2 phòng ngủ, cục wifi 2)'],['Ống HDPE Ø32 ra cổng','14m']].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')+'</table>';
+show('g1');
+</script></body></html>

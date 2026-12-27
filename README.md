@@ -8,7 +8,7 @@ Bản đồ thực địa (chồng lên ảnh vệ tinh, GPS, tải KML cho Goog
 
 Bộ bản vẽ thiết kế cải tạo (16 tờ A3 PDF + DXF, cửa sổ rộng kính trơn, cao độ + thoát nước mặt, mặt cắt toàn phần, chi tiết WC – bếp, 14 điểm tối ưu công năng, lập 19/11/2026): https://hocutien.github.io/nha-duyen-hai/ban-ve/ · mã nguồn ở `tools/ban_ve/`.
 
-**Gói tối thiểu dọn vào ở** (22/12/2026: điện, WC + chỗ máy giặt, sơn phòng ngủ; mặt bằng bấm được, dự toán sửa giá tại chỗ, ~105tr gồm dự phòng): https://hocutien.github.io/nha-duyen-hai/toi-thieu.html. Trang 3D mở sẵn ở chế độ **Tối thiểu**, bấm **Hoàn thiện** để xem phương án đầy đủ.
+**Gói tối thiểu dọn vào ở** (rà lại 27/12/2026: điện, WC + chỗ máy giặt, bếp tạm, sơn các phòng và hành lang, dời máy lạnh cũ; mặt bằng bấm được, dự toán sửa giá tại chỗ, ~129,4tr gồm dự phòng): https://hocutien.github.io/nha-duyen-hai/toi-thieu.html. Trang chi tiết: `dien-tu-lam.html` (tự làm điện), `nuoc.html`, `mang.html`. Trang 3D mở sẵn ở chế độ **Tối thiểu**, bấm **Hoàn thiện** để xem phương án đầy đủ.
 
 Mở bằng trình duyệt điện thoại hoặc máy tính, không cần cài app.
 - Kéo 1 ngón: xoay · 2 ngón: phóng to / di chuyển
