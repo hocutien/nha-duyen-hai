@@ -81,10 +81,9 @@ f1 = lambda x: f'{x:.1f}'.replace('.', ',')
 def sheet_vent(sh):
     v = View(sh, 22, 40, 100, 2.0, 2.0)
     plan_walls(v, tags=True)
-    for a, b, n in TREES_L:
-        v.circle(a, b, 3.0, edge=GRN, lw=.25, dash=[1.5, 1]); v.circle(a, b, .15, fill=GRN, edge=GRN); v.text(a, b - .7, n, 1.4, anc='c', col=GRN)
+    a0, a1, b0, b1 = CARPORT; v.rect(a0, b0, a1, b1, edge=(.45, .3, .2), lw=.25, dash=[2, 1]); v.text((a0 + a1) / 2, (b0 + b1) / 2, 'Nhà xe (mái che nắng sáng)', 1.4, anc='c', rot=90, col=(.45, .3, .2))
     v.line([(0.5, 2.0), (5.44, 22.0)], .2, RED, [4, 1, 1, 1]); v.text(1.3, 4.5, 'ranh trái', 1.4, col=RED, rot=76)
-    v.line([(2.0, -0.3), (20.5, -0.3)], .35); v.text(11, -1.2, 'LỘ (mặt tiền nhìn 49,7° – Đông Bắc)', 1.8, anc='c', bold=True)
+    v.line([(2.0, -0.3), (20.5, -0.3)], .35); v.text(6.0, -0.15, 'LỘ (mặt tiền nhìn 49,7° – Đông Bắc)', 1.8, anc='c', bold=True)
     # gio mua: mui ten lon theo dung goc phuong vi (gio thoi TOI huong nguoc)
     C_NE, C_SW, C_SE = (.1, .35, .75), (.75, .3, .1), (.35, .55, .25)
     for (brg, col, lab, c0) in [(45, C_NE, 'GIÓ ĐÔNG BẮC 45° (T12–T4)', (19.0, 4.2)), (225, C_SW, 'GIÓ TÂY NAM 225° (T5–T11)', (19.3, 20.5)), (135, C_SE, 'GIÓ ĐÔNG NAM* 135°', (6.6, 7.0))]:
@@ -120,7 +119,7 @@ def sheet_vent(sh):
     for zone, sc, ai, ao, ae, cv, q, ach in calc():
         rows.append([zone, sc, f2(ai), f2(ao), f2(ae), f2(cv).rstrip('0'), f2(q), f'{ach:.0f}'])
     y = table(sh, X, y - 5, [('Khu', 40), ('Kịch bản', 27), ('A vào m²', 17), ('A ra m²', 17), ('A hiệu dụng', 19), ('Cv', 10), ('Q m³/s', 16), ('Lần/giờ', 16)], rows, 1.5, 3.8)
-    y = notes(sh, X, y - 3, 'CÁCH TÍNH', [
+    y = notes(sh, X, y - 7, 'CÁCH TÍNH', [
         'Q = Cv · A · v (ASHRAE Fundamentals, thông gió do gió). Cv = 0,5 khi gió vuông góc cửa vào, 0,3 khi gió chạy song song mặt có cửa (S1 hông phải).',
         'A hiệu dụng cửa vào – cửa ra nối tiếp: 1/A² = 1/A vào² + 1/A ra². Diện tích lấy tự động từ mô hình bản vẽ (KT-03, KT-13) nhân hệ số thoáng: cửa đi mở 1,0 · cửa sổ mở quay 0,9 · cửa lùa 0,5 · chớp/ô thoáng có lưới 0,5 · bông gió có lưới 0,4.',
         'v = 1 m/s là giả định gió nhẹ ở độ cao cửa (chưa có số liệu trạm gần nhất). Gió 2 m/s thì Q và số lần/giờ gấp đôi. Đêm: D1, D2, D7, D10 đóng; cửa phòng ngủ đóng, gió đi qua ô thoáng O3, O6, O1.',
@@ -131,8 +130,10 @@ def sheet_vent(sh):
         'W3 (1.200×1.200) mới ở vách sau P.ngủ 2 lệch khỏi bóng bồn nước 1.000L (a 15,35–16,45) + O6 vách giữa 2 phòng ngủ + O3 trên cửa D5, D6: phòng ngủ đóng cửa ban đêm vẫn có gió qua (dòng 3–4 bảng 2).',
         'O5 áp mái nhà chính: để đợt 2 (đục tường 200 cũ phải đổ lanh tô). Khảo sát mái trước; có thể thay bằng vài lỗ bông gió 200×200 xả nhiệt khoang mái.',
         'O7 ở đầu cao mái nhà phụ (trước + sau): khí nóng bếp dồn lên đầu cao rồi thoát ra, cả khi lặng gió. WC có 1 ô chớp O4 + quạt hút (đủ cho 5,2m²); WC 2 (đợt 2) không có tường ngoài nên sẽ cần quạt + ống Ø100 lên mái.',
-        'Máy sấy thông hơi xả ra vách sau khu giặt (a 11,5), chụp lật hướng xuống, cách ô chớp O4 của WC ~4,3m.',
-        'Cây bên trái nhà phụ: tán cao, tỉa nhánh dưới ≥2,5m để gió Đông Nam lùa dưới tán vào W2, tán che nắng sáng.',
+        'Máy sấy thông hơi xả ra vách sau khu giặt (a 12,64, cao +1,5), chụp lật miệng quay xuống, cách ô chớp O4 của WC ~4,5m.',
+        'Chủ nhà muốn kín (01/2027): bỏ mọi bông gió, khe thoáng hở; khu giặt thoát nóng bằng quạt hút trên bếp gas (có lá chặn gió ngược) + ô chớp nhôm có song trên chậu.',
+        'Nắng (tính 01/01/2027, NOAA): mặt sau Tây Nam 7–7,7 giờ/ngày và hông trái Đông Nam 7,4–8,4 giờ/ngày vào T10–T2; mặt trước, hông phải nhiều nhất T4–T8 (6,2–7,5 giờ). Mái nhận 5,0–6,6 kWh/m²/ngày, gần gấp đôi mặt tường nắng nhất → túi khí cách nhiệt dưới tôn.',
+        'Mưa tạt: T5–T10 mưa 1.594mm = 95% năm (Càng Long), theo gió Tây Nam đập mặt sau → mái hắt 1,2m trên D10, D2; hông trái đón gió chướng → mép mái, máng vít dày. Mái nhà xe che nắng sáng vách bếp (thay 3 cây).',
     ], 95, 1.45, 1.35, 2.2)
     sh.text(X, y - 2, '* Gió mùa Đông Bắc T12–đầu T4 và Tây Nam T5–T11: Tạp chí KTTV số 717 (09/2020), "Nghiên cứu đặc điểm khí hậu tỉnh Trà Vinh".', 1.4, col=GRY)
-    sh.text(X, y - 4.6, '  Gió chướng Đông – Đông Nam mùa khô là kinh nghiệm ven biển miền Tây, chưa có số liệu trạm: kiểm chứng tại chỗ (cờ gió / cảm nhận) trước khi chốt.', 1.4, col=GRY)
+    sh.text(X, y - 4.6, '  Gió chướng Đông – Đông Nam T1–T3, thường 6–10 m/s: Lâm Vĩnh Thế (2020), nguồn thứ cấp, chưa có số đo trạm. Mưa: Trịnh Phi Hoành, Tạp chí KH ĐHSP TP.HCM số 43 (2013).', 1.4, col=GRY)

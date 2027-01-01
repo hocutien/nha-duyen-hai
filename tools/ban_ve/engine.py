@@ -11,7 +11,7 @@ pdfmetrics.registerFont(TTFont('FB', '/usr/share/fonts/truetype/dejavu/DejaVuSan
 PW, PH = 420, 297  # A3 ngang
 
 BLK = (0, 0, 0); GRY = (.45, .45, .45); LGR = (.75, .75, .75); RED = (.75, .12, .12); BLU = (0, .33, .78); GRN = (.1, .5, .2)
-LAYER_COL = {'KHUNG': 7, 'TUONG': 7, 'TUONG_MOI': 1, 'HATCH': 8, 'CUA': 4, 'NOITHAT': 8, 'KICHTHUOC': 3, 'CHU': 7, 'TRUC': 6, 'DEXUAT': 5, 'MAI': 30, 'NEN': 8, 'COTE': 2, 'THIETBI': 9, 'DOT2': 9}
+LAYER_COL = {'KHUNG': 7, 'TUONG': 7, 'TUONG_MOI': 1, 'HATCH': 8, 'CUA': 4, 'NOITHAT': 8, 'KICHTHUOC': 3, 'CHU': 7, 'TRUC': 6, 'DEXUAT': 5, 'MAI': 30, 'NEN': 8, 'COTE': 2, 'THIETBI': 9, 'DOT2': 9, 'HAM': 8, 'ONG': 30, 'NUOC': 5, 'DIEN': 1, 'MANG': 5}
 
 
 def fs(h):  # chieu cao chu (mm) -> co chu (pt)
