@@ -25,7 +25,7 @@ const D=[
 ['O10','C3',17.8,10.25,2.4,'Phòng ngủ 1, cạnh dàn lạnh','Ổ đơn 16A: máy lạnh 1',3,20],
 ['O18','C5',17.8,16.05,2.4,'Phòng ngủ 2, cạnh dàn lạnh','Ổ đơn 16A: máy lạnh 2',3,20],
 ['O11','C4',15.45,10,1.0,'Tủ mạng, cạnh bàn làm việc','Ổ đôi qua UPS: modem, router, wifi, NAS',3,10],
-['O12','R2',14,16.2,1.2,'Khu giặt, cạnh bếp tạm','2 ổ đôi. Cách bếp gas 0,6m, cách chậu hơn 1m',3,20],
+['O12','R2',14,16.2,1.2,'Khu giặt, cuối bếp tạm','2 ổ đôi ở chỗ đặt nồi: nồi cơm, ấm đặt ngay dưới ổ, dây không vắt qua bếp gas. Cách mép bếp gas 0,45m, cách chậu 2,4m',3,20],
 ['O13','R3',12.25,18.4,1.6,'Trên khe giữa lavabo và máy giặt','2 ổ đơn 16A có nắp che',3,10],
 ['O19','R2',10.05,15.75,1.2,'Khu giặt, góc trái phía trước','Ổ đơn: tủ lạnh',3,10],
 ['K8','R4',10.05,17.88,1.75,'Khu giặt, ngoài cửa WC','Công tắc 2 cực 32A có đèn',6,10],

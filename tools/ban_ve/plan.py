@@ -155,16 +155,18 @@ def furn_plan(v, items=FURN, skip=(), col=GRY):
 def steps_plan(v):
     # dot 1: chieu nghi 0,9x1,6 (+0,5) truoc cua lua D9 + 2 bac cao 170 rong 300; tay vin 2 ben
     # 21/11 ra soat: chieu nghi 0,9x0,9 (cua lua khong can cho quet), 2 bac xuong ve phia bep -> trong mat truoc may giat
+    # 27/12: 2 bac quay ra cua hanh lang D4 (a 10,95-11,55; b 16,7-17,6), lam tam, nang nen thi bo
     v.rect(10.05, 16.7, 10.95, 17.6, fill=(1, 1, 1), edge=BLK, lw=.3, layer='NOITHAT')
-    v.rect(10.05, 16.4, 10.95, 16.7, fill=(1, 1, 1), edge=BLK, lw=.3, layer='NOITHAT'); v.rect(10.05, 16.1, 10.95, 16.4, fill=(1, 1, 1), edge=BLK, lw=.3, layer='NOITHAT')
-    v.line([(10.5, 16.15), (10.5, 17.2)], .2, BLK); v.line([(10.4, 17.05), (10.5, 17.2), (10.6, 17.05)], .2, BLK); v.text(10.5, 15.85, 'LÊN', 1.4, anc='c', va='m')
-    v.line([(10.99, 16.1), (10.99, 16.7), (10.99, 17.6)], .35, BLU, None, 'DEXUAT')
+    v.rect(10.95, 16.7, 11.25, 17.6, fill=(1, 1, 1), edge=BLK, lw=.3, layer='NOITHAT'); v.rect(11.25, 16.7, 11.55, 17.6, fill=(1, 1, 1), edge=BLK, lw=.3, layer='NOITHAT')
+    v.line([(11.5, 17.15), (10.45, 17.15)], .2, BLK); v.line([(10.6, 17.05), (10.45, 17.15), (10.6, 17.25)], .2, BLK); v.text(11.85, 17.15, 'LÊN', 1.4, anc='c', va='m')
+    v.line([(10.05, 16.66), (10.95, 16.66), (11.55, 16.66)], .35, BLU, None, 'DEXUAT')
 
 
-def future_wc2(v):
+def future_wc2(v, lab_b=None):
     a0, a1, b0, b1 = FUTURE_WC2
-    v.rect(a0, b0, a1, b1, edge=BLU, lw=.3, dash=[2, 1], layer='DEXUAT'); v.text((a0 + a1) / 2, (b0 + b1) / 2 + .1, 'WC 2 – đợt 2', 1.5, anc='c', col=BLU)
-    v.text((a0 + a1) / 2, (b0 + b1) / 2 - .25, '(chừa chỗ)', 1.3, anc='c', col=BLU)
+    bm = lab_b if lab_b is not None else (b0 + b1) / 2
+    v.rect(a0, b0, a1, b1, edge=BLU, lw=.3, dash=[2, 1], layer='DEXUAT'); v.text((a0 + a1) / 2, bm + .02, 'WC 2 – đợt 2', 1.5, anc='c', col=BLU)
+    v.text((a0 + a1) / 2, bm - .22, '(đợt 1: bếp tạm)', 1.3, anc='c', col=BLU)
 
 
 def grid(v, a_lines, b_lines, a_rng, b_rng, r=3.2):

@@ -2,11 +2,11 @@ from engine import *
 from model import *
 
 PROJECT = 'CẢI TẠO NHÀ Ở – NHÀ DUYÊN HẢI'
-SUB = 'Gói đợt 1 "dọn vào ở" + chừa sẵn đợt 2'
+SUB = 'Gói tối thiểu dọn vào ở + phương án hoàn thiện'
 SITE = 'Thửa 320, tờ bản đồ 51 – Duyên Hải, tỉnh Vĩnh Long'
 OWNER = 'Nguyễn Mạnh Tiến'
-DATE = '21/11/2026'
-VER = 'v1.2'
+DATE = '02/01/2027'
+VER = 'v2.0'
 FX0, FY0, FX1, FY1 = 25, 10, 410, 287
 TBX = 250  # mep trai khung ten
 TBY = 62   # mep tren khung ten
@@ -35,7 +35,7 @@ def frame(sh, total):
     t(332, 18, 'LẬP BẢN VẼ', 1.6, col=GRY); t(332, 12.8, 'Claude (AI) cho chủ nhà', 1.7)
     t(372, 18, 'KS KIỂM TRA / KÝ', 1.6, col=GRY); t(372, 12.5, '..............................', 1.8, col=GRY)
     # dong canh bao
-    sh.text(FX0 + 2, 6.6, 'Bản vẽ lập từ mô hình 3D + thuyết minh 17/11/2026 và ảnh hiện trạng. Kích thước hiện trạng là ước tính – đo kiểm tại chỗ trước khi thi công. Phần kết cấu cần kỹ sư có chứng chỉ kiểm tra, ký.', 1.7, col=GRY, layer='KHUNG')
+    sh.text(FX0 + 2, 6.6, 'Bản vẽ lập từ các trang của dự án (mô hình 3D, Gói tối thiểu, Tổng thể, Điện, Nước, Mạng) và ảnh hiện trạng. Kích thước hiện trạng là ước tính – đo kiểm tại chỗ trước khi thi công. Phần kết cấu cần kỹ sư có chứng chỉ kiểm tra, ký.', 1.7, col=GRY, layer='KHUNG')
 
 
 def view_title(sh, x, y, t, scale, h=3.2):

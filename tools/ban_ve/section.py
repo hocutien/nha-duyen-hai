@@ -73,6 +73,10 @@ class Sec:
         if typ == 'win' and ex == 'clear':  # cua so rong kinh tron, khong chia o, khong song
             v.rect(s0 + .05, zb + .05, s1 - .05, zt - .05, edge=BLK, lw=.15, layer='CUA'); m = (s0 + s1) / 2
             L([(m, zb + .05), (m, zt - .05)], .12); L([(s0 - .1, zb - .03), (s1 + .1, zb - .03)], .5)
+        elif typ == 'win' and ex == 'mo':  # 01/2027: kinh mo + song sat trong a120 (chu nha muon kin)
+            v.rect(s0 + .05, zb + .05, s1 - .05, zt - .05, fill=(.88, .89, .9), edge=BLK, lw=.15, layer='CUA'); m = (s0 + s1) / 2
+            L([(m, zb + .05), (m, zt - .05)], .12); L([(s0 - .1, zb - .03), (s1 + .1, zb - .03)], .5)
+            for k in range(1, int((s1 - s0) / .12)): L([(s0 + k * .12, zb + .05), (s0 + k * .12, zt - .05)], .08)
         elif typ == 'win':
             m = (s0 + s1) / 2
             L([(m, zb), (m, zt)], .2); v.rect(s0 + .05, zb + .05, s1 - .05, zt - .05, edge=BLK, lw=.15, layer='CUA')
@@ -170,7 +174,7 @@ def building(S, furn=True, outside=True):
                     S.cuts.append(lambda x0=x0, x1=x1, z=z, t=t: (S.v.rect(x0, 0, x1, z - t, fill=(.97, .94, .85), edge=BLK, lw=.2, layer='NEN'),
                                                                   S.v.text((x0 + x1) / 2, (z - t) / 2, 'cát đầm chặt', 1.4, anc='c', va='m', col=GRY)))
         # tran tha nha chinh +3,3; tran WC +2,9
-        for a0, a1, b0, b1, z, lab in [(14.2, 17.8, 5.7, 18.3, 3.3, 'Trần thả +3.300'), (8.15, 11.35, 15.4, 18.25, 2.9, 'Trần nhựa WC')]:
+        for a0, a1, b0, b1, z, lab in [(14.2, 17.8, 5.7, 18.3, 3.3, 'Trần thả +3.300'), (8.15, 9.95, 15.4, 18.25, 2.9, 'Trần nhựa WC')]:
             n0, n1, x0, x1 = (a0, a1, b0, b1) if S.plane == 'a' else (b0, b1, a0, a1)
             if n0 <= S.c <= n1:
                 S.cuts.append(lambda x0=x0, x1=x1, z=z: (S.v.rect(x0, z, x1, z + .02, fill=(1, 1, 1), edge=BLK, lw=.25, layer='NEN')))
@@ -190,8 +194,8 @@ def roofs(S):
             lambda: v.rect(2.5, 4.5, 18.5, 4.62, fill=(1, 1, 1), edge=BLK, lw=.35, layer='MAI'), 14.0, 18.0)
         add(lambda: v.poly([(2.0, 4.2), (2.5, 4.45), (2.5, 4.5), (2.0, 4.25)], fill=(.6, .3, .25), edge=BLK, lw=.3, layer='MAI'),
             lambda: v.poly([(2.0, 4.2), (2.5, 4.45), (2.5, 4.5), (2.0, 4.25)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI'), 13.8, 18.2)
-        add(lambda: v.poly([(18.5, 2.85), (19.7, 2.62), (19.7, 2.66), (18.5, 2.89)], fill=BLK, edge=BLK, lw=.3, layer='MAI'),
-            lambda: v.poly([(18.5, 2.85), (19.7, 2.62), (19.7, 2.66), (18.5, 2.89)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI'), 14.0, 18.0)
+        add(lambda: v.poly([(18.5, 2.95), (19.7, 2.72), (19.7, 2.76), (18.5, 2.99)], fill=BLK, edge=BLK, lw=.3, layer='MAI'),
+            lambda: v.poly([(18.5, 2.95), (19.7, 2.72), (19.7, 2.76), (18.5, 2.99)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI'), 14.0, 15.4)
         # nha phu
         zr = zroof_annex(min(max(c, 7.75), 14.0)) if S.cut else 3.0
         def ann_cut():
@@ -199,11 +203,11 @@ def roofs(S):
             zc = zceil_annex(min(max(c, 7.95), 14))
             v.rect(7.85, zc, 18.45, zc + .02, fill=(1, 1, 1), edge=BLK, lw=.2, layer='MAI')
             for y in [7.7, 9.8, 11.9, 14.0, 16.1, 18.4]: v.rect(y, zr - .12, y + .06, zr, fill=(.6, .45, .3), edge=BLK, lw=.2, layer='MAI')
-            v.poly([(18.7, 2.95), (19.9, 2.72), (19.9, 2.75), (18.7, 2.98)], fill=BLK, edge=BLK, lw=.3, layer='MAI')
+            if 12.9 <= c <= 15.4: v.poly([(18.5, 2.95), (19.7, 2.72), (19.7, 2.76), (18.5, 2.99)], fill=BLK, edge=BLK, lw=.3, layer='MAI')
         def ann_face():
             v.rect(7.6, 3.0, 18.7, 3.06, fill=(1, 1, 1), edge=BLK, lw=.35, layer='MAI')
             v.rect(7.7, 2.73, 18.6, 2.88, fill=(.95, .93, .9), edge=BLK, lw=.2, layer='MAI')
-            v.poly([(18.7, 2.95), (19.9, 2.72), (19.9, 2.76), (18.7, 2.99)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI')
+            v.poly([(18.5, 2.95), (19.7, 2.72), (19.7, 2.76), (18.5, 2.99)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI')
         add(ann_cut, ann_face, 7.75, 14.0)
     else:
         if 2.5 <= c <= 18.5 and S.cut:
@@ -213,7 +217,7 @@ def roofs(S):
             if d is not None:
                 S.faces.append((d - .0005, lambda: v.rect(14.0, 4.5, 18.0, 4.62, fill=(1, 1, 1), edge=BLK, lw=.35, layer='MAI')))
                 if S.look > 0: S.faces.append((max(0, 2.0 - S.c) if S.look > 0 else 0, lambda: v.rect(13.8, 4.2, 18.2, 4.45, fill=(.85, .55, .45), edge=BLK, lw=.3, layer='MAI')))
-                else: S.faces.append((0, lambda: v.poly([(14, 2.62), (18, 2.62), (18, 2.85), (14, 2.85)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI')))
+                else: S.faces.append((0, lambda: v.poly([(12.9, 2.72), (15.4, 2.72), (15.4, 2.95), (12.9, 2.95)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI')))
         if 7.6 <= c <= 18.7 and S.cut:
             def ac():
                 v.poly([(7.75, 3.0), (14.0, 3.6), (14.0, 3.63), (7.75, 3.03)], fill=BLK, edge=BLK, lw=.3, layer='MAI')
@@ -226,7 +230,6 @@ def roofs(S):
                 def af():
                     v.poly([(8.0, 2.9), (14.0, 2.9), (14.0, 3.58), (8.0, 3.02)], fill=(.92, .92, .92), edge=BLK, lw=.25, layer='MAI')
                     v.poly([(7.75, 3.0), (14.0, 3.6), (14.0, 3.65), (7.75, 3.05)], fill=(1, 1, 1), edge=BLK, lw=.35, layer='MAI')
-                    if S.look < 0: v.poly([(7.75, 2.72), (14, 2.72), (14, 2.95), (7.75, 2.95)], fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI')
                 S.faces.append((d - .0004, af))
 
 

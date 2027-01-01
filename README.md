@@ -31,8 +31,8 @@ Mở bằng trình duyệt điện thoại hoặc máy tính, không cần cài 
 - Nhà xe ở góc trái 5,7×7,1m, vào bằng cổng phụ: khung gỗ bắt bulông trên đế bê tông rời, tôn cũ, nền đá mi (tháo dời được). Sedan lùi vào, 4 xe máy so le sát rào. Sân trước bếp để trống làm lối đi và chỗ xe khách; bể tự hoại nằm dưới sân này.
 - Cây kiểu vườn rừng nhiệt đới 3 tầng: mù u ×3 + còng ×2 (trồng trên ụ đất, cách nhà ≥6,5–12m), cau ×4, chuối ×4 bụi, môn ráy dưới tán; phi lao chắn gió bờ sông; bông giấy rào mặt tiền. Không trồng trúc đào (độc).
 - Hình 3D vẽ chân thật: nắng và bóng đổ theo hướng thật (~15h), vân tôn, gỗ, gạch, đá mi, cỏ, nhựa đường; cổng song sắt; la bàn góc phải. Chữ chú thích ẩn sẵn, bấm **Hiện chữ** để xem.
-- Mặt tiền kín đáo: đợt 1 nâng nền mí lộ + rào kẽm gai tạm, không trồng cây; đợt sau xây tường kín 2,6m có 5 ô bông gió, cổng gỗ kín (nút **Tương lai: tường, nền**).
-- Nhà phụ: vách kín lên mái + dải bông gió + cách nhiệt dưới tôn + 2 quạt trần. Cửa sau nhà chính làm ngay đợt 1, có mái hắt 1,2m.
+- Mặt tiền kín đáo: đợt 1 nâng nền mí lộ + rào kẽm gai tạm, không trồng cây; đợt sau xây tường kín, không bông gió (01/2027), cổng gỗ kín (nút **Tương lai: tường, nền**).
+- Nhà phụ: vách gạch kín lên mái (bỏ bông gió 01/2027; chớp hồi có song + quạt hút bếp) + cách nhiệt dưới tôn + 2 quạt trần. Cửa sau nhà chính làm ngay đợt 1, có mái hắt 1,2m.
 - Lối đi ra sau bên trái, cổng chính + cổng phụ (cửa sắt cũ), rào kẽm gai + cây gai/bông giấy.
 - Hướng nắng: chiều chiếu mạnh vào tường sau (Tây Nam) tháng 9–3, tường hông phải (Tây Bắc) tháng 5–8 → cây che phía sau và bên phải.
 
