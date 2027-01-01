@@ -98,7 +98,7 @@ def sheet_roof(sh):
     view_title(sh, 34, 282.5, 'MẶT BẰNG MÁI', '1:75')
     notes(sh, 255, 280, 'GHI CHÚ MÁI', [
         'Mái nhà phụ: tận dụng tôn + xà gồ gỗ cũ, THAY TOÀN BỘ VÍT bằng vít có long đền cao su, tôn thủng thay tấm mới cùng sóng.',
-        'Chống nóng: túi khí cách nhiệt dưới tôn (2 mặt bạc) + dải bông gió thông gió vách trước và trái; 1–2 quạt trần.',
+        'Chống nóng: túi khí cách nhiệt dưới tôn (2 mặt bạc) ; vách xây kín tới mái, không bông gió (chủ nhà muốn kín); thoát nóng qua O7 chớp hồi có song + quạt hút; 1–2 quạt trần.',
         'Giáp tường nhà chính: diềm tôn chụp + keo Silicon/ Sika; kiểm tra sau mưa đầu tiên.',
         'Máng xối mép trái nhà phụ → ống xuống Ø90 → đợt 2 dẫn về bồn nước mưa / rãnh ra ao (không vào bể tự hoại).',
         'Mái nhà chính: chưa khảo sát kết cấu. Phương án sân thượng (PA A) hoặc lầu gỗ (PA B) chỉ làm khi có kỹ sư kiểm tra dầm, cột.',
@@ -141,11 +141,11 @@ def elev(sh, plane, c, look, oy, x0, title, ox=40, extra=None, lv_x=None, dimx=N
 def sheet_elev_fb(sh):
     def fr(S):
         carport_front(S); v = S.v
-        callout(v, 9.0, 2.65, ['Dải bông gió xi măng tận dụng', '+2.400→+2.900, lưới inox mặt trong'], 6.5, 4.6)
+        callout(v, 9.0, 2.65, ['Tường gạch xây kín tới mái', '(bỏ bông gió, 01/2027)'], 6.5, 4.6)
         callout(v, 10.2, 1.8, ['D7 cửa nhôm 2 cánh sơn xanh cổ vịt, nửa trên kính', 'trơn, ô kính phía trên tới lanh tô +2.650 [10]'], 6.5, 3.85)
         callout(v, 9.8, 2.7, 'Mái hiên tôn 1,2m × 4,6m [5] (đợt 2)', 6.5, 3.15)
         callout(v, 16.0, 1.5, 'Cửa xếp/cuốn D1 hiện trạng', 18.8, 3.2)
-        callout(v, 12.9, 1.5, 'Cửa sổ rộng W1 2.050×1.350 kính trơn, nhôm lùa (hộp gỗ đợt 2)', 13.0, 5.1)
+        callout(v, 12.9, 1.5, 'Cửa sổ rộng W1 2.050×1.350 kính mờ + song trong, nhôm lùa (hộp gỗ đợt 2)', 13.0, 5.1)
         louver(v, 12.6, 13.8, 2.95, 3.35); callout(v, 13.2, 3.3, 'O7 chớp hồi đầu cao mái 1.200×400 [17]', 15.0, 5.6)
         v.poly([(9.4, 2.8), (13.95, 2.8), (13.95, 2.6), (9.4, 2.6)], fill=None, edge=BLU, lw=.35, layer='DEXUAT')
         v.text(5.6, -0.6, 'Tường trắng ngà · gỗ nâu · mái xám đậm · cổng song sắt nâu (bỏ qua cổng rào khi vẽ)', 1.6, col=GRY)
@@ -170,7 +170,7 @@ def sheet_elev_side(sh):
         v.line([(6.7, 0.7), (18.6, 0.7)], .35, BLU); v.text(14.0, 0.85, 'Ống cấp Ø27 cao 0,7m', 1.5, col=BLU)
         v.line([(17.7, 0), (17.7, 3.6)], .4, GRY); v.text(17.85, 3.65, 'Thông hơi Ø60', 1.5)
         callout(v, 11.0, 1.7, ['Cửa sổ W2 trên mặt bếp 2.000×900, đáy +1.350', 'nhôm thường, 2 cánh lùa, không bệ'], 6.0, 5.0)
-        callout(v, 12.0, 2.7, 'Dải bông gió + lưới inox', 9.0, 4.2)
+        callout(v, 12.0, 2.7, 'Xây kín tới mái', 9.0, 4.2)
     elev(sh, 'a', 0.5, +1, 85, 23.0, 'MẶT ĐỨNG HÔNG TRÁI (phía lối đi ra sau – hướng Đông Nam)', extra=lf, dimx=-0.8)
     def rt(S):
         v = S.v
@@ -288,7 +288,7 @@ def sheet_kitchen(sh):
         'Thứ tự: tủ lạnh → mặt để đồ 450 → chậu đôi 800 → sơ chế 900 → bếp từ đôi 730 → bếp gas đơn 520 (tổng 3.400).',
         'CHỪA CHỖ MÁY RỬA CHÉN 600 (mua đợt 2) ngay dưới phần sơ chế, sát chậu: để trống không đặt tủ, khung thép V đỡ đá mặt bếp trên khoảng trống. Đợt 1 làm sẵn: van chia T + van khoá Ø21 trên ống cấp chậu, xi phông chậu có nhánh chờ cho ống xả máy, ổ đơn 16A riêng (mạch R2) cao +700 trong hộc tủ bên cạnh. Máy cao 820–870 chỉnh chân, vừa mặt bếp 850; khi nâng nền đợt 2 máy đặt theo nền mới.',
         'Bếp từ đôi: mạch R1 riêng RCBO 25A, dây 4mm² (đợt 2), ổ/hộp đấu dưới mặt bếp cao +900 (lắp sau khi nâng nền).',
-        'Máy hút mùi mua ở đợt 2 cùng bếp từ, lắp sau khi nâng nền: đáy máy +2.000 (cách mặt bếp mới 700). Đợt 1 khoan sẵn lỗ Ø150 xuyên tường trái tâm +2.300 (dưới dải bông gió), bịt nắp.',
+        'Máy hút mùi mua ở đợt 2 cùng bếp từ, lắp sau khi nâng nền: đáy máy +2.000 (cách mặt bếp mới 700). Đợt 1 khoan sẵn lỗ Ø150 xuyên tường trái tâm +2.300, bịt nắp.',
         'Đợt 2 nâng nền +0,45: kê khung tủ mặt bếp lên 450 (mặt bếp mới +1.300), dùng lại đá mặt, chậu, bẫy mỡ; nối dài ống thoát. Vì vậy đợt 1 không lát gạch nền bếp, chỉ láng.',
         'Bỏ kệ treo trên chậu: thay bằng cửa sổ rộng W2 (đồ khô cất tủ, kệ có sẵn [3]). Không đặt kệ trên bếp.',
         'Bình gas 12kg trong lồng thép thoáng NGOÀI tường [6], dây dẫn ≤1,5m, van điều áp ngắt tự động; báo rò gas đặt cao 300.',
@@ -310,7 +310,7 @@ def sheet_schedule(sh):
         ['D4', 'Hành lang → khu giặt', '800×2.200', '1', 'Gỗ hiện trạng, mở về khu giặt', 'Đèn cảm biến 2 bên', 'Hiện trạng'],
         ['D5', 'Phòng ngủ 1', '800×2.200', '1', 'Gỗ đỏ ô kính mờ', 'Giữ, thay bản lề, khoá', 'Hiện trạng'],
         ['D6', 'Phòng ngủ 2/kho', '800×2.200', '1', 'Gỗ đỏ ô kính mờ', 'Giữ', 'Hiện trạng'],
-        ['D7', 'Cửa nhà phụ (lối vào hằng ngày)', '2.000×2.650', '1', '2 cánh cao 2.200 nhôm hệ thường sơn tĩnh điện xanh cổ vịt, nửa trên kính trơn 5mm + ô kính trên (rẻ hơn khung sắt hộp; cửa sắt cũ duy nhất đã dùng cho D2)', 'Lanh tô +2.650 [10]', 'Đợt 1'],
+        ['D7', 'Cửa nhà phụ (lối vào hằng ngày)', '2.000×2.650', '1', '2 cánh cao 2.200 nhôm hệ thường sơn tĩnh điện xanh cổ vịt, nửa trên kính mờ 5mm + ô kính trên (rẻ hơn khung sắt hộp; cửa sắt cũ duy nhất đã dùng cho D2)', 'Lanh tô +2.650 [10]', 'Đợt 1'],
         ['D8', 'Bếp → khu giặt', '800×2.100', '1', 'Cửa gỗ/nhựa, mở về phía bếp. Đợt 1 để ô trống treo rèm', 'Dời ra a 11,45–12,25 (ngoài dãy tủ) [2]; làm cùng vách mới khi nâng nền', 'Đợt 2'],
         ['D9', 'Cửa WC 1 (tắm + bồn cầu)', '700×2.080', '1', 'Cửa lùa nhựa lõi thép, ray treo mặt ngoài, lùa về phía bếp', 'Khoá mở được từ ngoài; chiếu nghỉ 0,9×0,9 trước cửa', 'Đợt 1'],
         ['D11', 'Cửa WC 2 (bồn cầu)', '700×2.080', '1', 'Cửa lùa nhựa lõi thép', 'WC 2 chừa chỗ', 'Đợt 2'],
@@ -318,8 +318,8 @@ def sheet_schedule(sh):
         ['V1', 'Vòm khách → hành lang', '1.100×2.500', '1', 'Ô trống', '', 'Hiện trạng'],
         ['S1', 'Cửa sổ hông phải', '1.200×1.400, đáy +1.000', '3', 'Sắt kính hiện trạng', 'Thêm lưới; nếu là cánh lùa thì đổi 2 cánh mở quay ra ngoài 90° làm cánh đón gió (KT-16)', 'Hiện trạng'],
         ['W3', 'Cửa sổ sau P.ngủ 2 (đón gió Tây Nam)', '1.200×1.200, đáy +1.000', '1', 'Khung nhôm/gỗ, kính trơn, 2 cánh mở quay + lưới', 'Đục mới, lanh tô BTCT; dưới mái hắt 1,2m', 'Đợt 2 – mới'],
-        ['W1', 'Cửa sổ rộng trước nhà phụ', '2.050×1.350, đáy +0.900', '1', 'Đợt 1: nhôm thường 2 cánh lùa như W2, kính trơn 5mm, lưới lùa, không ô chia, không song. Đợt 2: gắn thêm hộp ốp viền + bệ nhô 150 bằng gỗ thông sơn PU theo ảnh mẫu', 'Thay S2 (theo ảnh mẫu)', 'Đợt 1'],
-        ['W2', 'Cửa sổ rộng hông bếp', '2.000×900, đáy +1.350', '1', 'Đáy +1.350 để cao hơn mặt bếp +1.300 sau khi nâng nền đợt 2; đỉnh +2.250 dưới dải bông gió. Làm đơn giản cho đỡ vật liệu: nhôm hệ thường màu xám, kính trơn 5mm, 2 cánh lùa + lưới chống muỗi lùa; không hộp gỗ, không ốp viền, không bệ (bậu vữa láng dốc ra ngoài)', 'Thay S3; chỉ W1 mặt trước làm theo mẫu có bệ', 'Đợt 1'],
+        ['W1', 'Cửa sổ rộng trước nhà phụ', '2.050×1.350, đáy +0.900', '1', 'Đợt 1: nhôm thường 2 cánh lùa như W2, kính mờ 5mm, lưới lùa, không ô chia; song sắt hộp 14 a120 phía trong (01/2027, chủ nhà muốn kín). Đợt 2: gắn thêm hộp ốp viền + bệ nhô 150 bằng gỗ thông sơn PU theo ảnh mẫu', 'Thay S2 (theo ảnh mẫu)', 'Đợt 1'],
+        ['W2', 'Cửa sổ rộng hông bếp', '2.000×900, đáy +1.350', '1', 'Đáy +1.350 để cao hơn mặt bếp +1.300 sau khi nâng nền đợt 2; đỉnh +2.250. Kính mờ + song sắt trong a120 (chủ nhà muốn kín). Làm đơn giản cho đỡ vật liệu: nhôm hệ thường màu xám, kính mờ 5mm, 2 cánh lùa + lưới chống muỗi lùa; không hộp gỗ, không ốp viền, không bệ (bậu vữa láng dốc ra ngoài)', 'Thay S3; chỉ W1 mặt trước làm theo mẫu có bệ', 'Đợt 1'],
         ['O1', 'Ô thoáng vách khách–ngủ', '1.700×400, đáy +2.600', '1', 'Hiện trạng', '', 'Hiện trạng'],
         ['O3', 'Ô thoáng trên cửa D5, D6', '800×500, đáy +2.350', '2', 'Nan gỗ/nhôm chớp cố định + lưới', 'Gió phòng ngủ ra hành lang khi đóng cửa', 'Đợt 2 – mới'],
         ['O4', 'Cửa chớp lật WC 1 (vách trái)', '600×400, đáy +2.200', '1', 'Nhôm chớp lật + lưới + quạt hút', 'Trên khu tắm; ô chớp duy nhất của WC [9]', 'Đợt 1 – mới'],

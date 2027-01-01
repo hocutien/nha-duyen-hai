@@ -73,6 +73,10 @@ class Sec:
         if typ == 'win' and ex == 'clear':  # cua so rong kinh tron, khong chia o, khong song
             v.rect(s0 + .05, zb + .05, s1 - .05, zt - .05, edge=BLK, lw=.15, layer='CUA'); m = (s0 + s1) / 2
             L([(m, zb + .05), (m, zt - .05)], .12); L([(s0 - .1, zb - .03), (s1 + .1, zb - .03)], .5)
+        elif typ == 'win' and ex == 'mo':  # 01/2027: kinh mo + song sat trong a120 (chu nha muon kin)
+            v.rect(s0 + .05, zb + .05, s1 - .05, zt - .05, fill=(.88, .89, .9), edge=BLK, lw=.15, layer='CUA'); m = (s0 + s1) / 2
+            L([(m, zb + .05), (m, zt - .05)], .12); L([(s0 - .1, zb - .03), (s1 + .1, zb - .03)], .5)
+            for k in range(1, int((s1 - s0) / .12)): L([(s0 + k * .12, zb + .05), (s0 + k * .12, zt - .05)], .08)
         elif typ == 'win':
             m = (s0 + s1) / 2
             L([(m, zb), (m, zt)], .2); v.rect(s0 + .05, zb + .05, s1 - .05, zt - .05, edge=BLK, lw=.15, layer='CUA')

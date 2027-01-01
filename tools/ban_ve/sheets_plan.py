@@ -4,7 +4,7 @@ PROPOSALS = [
     ('1', 11.5, 18.0, 'Bậc lên WC: chiếu nghỉ 0,9×0,9m (+0,5) trước cửa lùa + 2 bậc cao 170, rộng 300 đi xuống về phía bếp (để trống mặt trước máy giặt) + tay vịn. Thai phụ đứng mở cửa an toàn.'),
     ('16', 13.1, 16.95, 'Đợt 1 làm 1 WC (tắm + bồn cầu) bên trái, khu giặt giữ nền ±0. Chừa chỗ WC 2 (bồn cầu) sát tường nhà chính cho đợt 2: 2 WC không chung vách, giữa là lối giặt sấy.'),
     ('17', 16.6, 18.95, 'Thông gió theo hướng thửa (mặt tiền 49,7° Đông Bắc – sau 229,7° Tây Nam): thêm W3 sau P.ngủ 2, ô thoáng trên cửa D5, D6 (O3), vách 2 phòng ngủ (O6), hồi mái nhà phụ (O7); O5 áp mái để đợt 2. Xem KT-16.'),
-    ('18', 6.9, 10.0, '3 cây tán cao bên trái nhà phụ, cách rào 1,2m: che nắng sáng hướng Đông Nam, gió vẫn lùa dưới tán vào W2 và dải bông gió.'),
+    ('18', 6.9, 10.0, '3 cây tán cao bên trái nhà phụ, cách rào 1,2m: che nắng sáng hướng Đông Nam, gió vẫn lùa dưới tán vào W2.'),
     ('2', 11.85, 14.55, 'Cửa D8 (bếp → khu giặt) dời ra a 11,45–12,25, ngoài dãy tủ, mở về phía bếp; đợt 2 vẫn vừa lối vào giữa 2 WC.'),
     ('3', 9.7, 14.25, 'Chỗ chứa đồ dọc vách WC phía bếp: dùng tủ gỗ thấp 3 cánh + 4 tủ nhựa có sẵn; kệ sắt lớn có sẵn ở vách phải. Không đóng tủ mới.'),
     ('4', 12.6, 8.55, 'Cửa nhà phụ là lối vào hằng ngày (sân xe): kệ giày nhựa có sẵn + ghế đẩu + móc chìa khoá/áo mưa, dưới cửa sổ rộng W1. Không đóng tủ mới.'),

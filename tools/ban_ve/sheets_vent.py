@@ -6,7 +6,7 @@ from sheets_level import arrow
 BRG_A = 319.67          # phuong +a (doc lo, moc 2 -> moc 1) theo so do GCN (map.html BRG0)
 BRG_B = BRG_A - 90      # phuong +b (vao trong dat, ve phia song) = 229,67
 FACES = [('Mặt tiền (lộ, nhà phụ D7/W1, nhà chính D1)', (BRG_B + 180) % 360), ('Mặt sau (sông: W3, D2, D10)', BRG_B),
-         ('Hông trái (W2, dải bông gió, O4)', (BRG_A + 180) % 360), ('Hông phải (S1 ×3)', BRG_A)]
+         ('Hông trái (W2, O4)', (BRG_A + 180) % 360), ('Hông phải (S1 ×3)', BRG_A)]
 WINDS = [('Đông Bắc (T12–T4)', 45.0), ('Tây Nam (T5–T11)', 225.0), ('Đông Nam – gió chướng*', 135.0)]
 
 
@@ -33,7 +33,7 @@ def op(code, nth=0):
 
 
 K = {'cua': 1.0, 'quay': 0.9, 'lua': 0.5, 'chop': 0.5, 'bong': 0.4}  # he so dien tich thoang (gia dinh)
-BAND = {'front': sum(s1 - s0 for ax, s0, s1, t, z0, z1 in BANDS if ax == 'x') * 0.5, 'left': sum(s1 - s0 for ax, s0, s1, t, z0, z1 in BANDS if ax == 'y') * 0.55}
+
 
 
 def A(items):
@@ -51,9 +51,9 @@ SCEN = [  # (khu, kich ban, cua vao, cua ra, Cv, the tich)
     ('Khách + hành lang', 'Ngày · Tây Nam', [('D2', 'cua', 1)], [('D1', 'cua', 1)], .5, 'kh'),
     ('P.ngủ 1 + 2 (cửa đóng)', 'Đêm · Đông Bắc', [('S1', 'quay', 2)], [('W3', 'quay', 1), ('O3', 'chop', 2)], .3, 'ng'),
     ('P.ngủ 1 + 2 (cửa đóng)', 'Đêm · Tây Nam', [('W3', 'quay', 1)], [('S1', 'quay', 2), ('O3', 'chop', 2)], .5, 'ng'),
-    ('Bếp + ăn (nhà phụ)', 'Ngày · Đông Bắc', [('D7', 'cua', 1), ('W1', 'quay', 1), (BAND['front'], 'bong', 1)], [('W2', 'lua', 1), (BAND['left'], 'bong', 1), (O7, 'chop', 1), (series(op('D8'), op('D10')), 'cua', 1)], .5, 'bep'),
-    ('Bếp + ăn (nhà phụ)', 'Ngày · Tây Nam', [(series(op('D8'), op('D10')), 'cua', 1), (O7, 'chop', 1)], [('D7', 'cua', 1), ('W1', 'quay', 1), (BAND['front'], 'bong', 1), ('W2', 'lua', 1), (BAND['left'], 'bong', 1)], .5, 'bep'),
-    ('Bếp + ăn (nhà phụ)', 'Ngày · Đông Nam*', [('W2', 'lua', 1), (BAND['left'], 'bong', 1)], [('D7', 'cua', 1), ('W1', 'quay', 1), (BAND['front'], 'bong', 1), (O7, 'chop', 1)], .5, 'bep'),
+    ('Bếp + ăn (nhà phụ)', 'Ngày · Đông Bắc', [('D7', 'cua', 1), ('W1', 'quay', 1)], [('W2', 'lua', 1), (O7, 'chop', 1), (series(op('D8'), op('D10')), 'cua', 1)], .5, 'bep'),
+    ('Bếp + ăn (nhà phụ)', 'Ngày · Tây Nam', [(series(op('D8'), op('D10')), 'cua', 1), (O7, 'chop', 1)], [('D7', 'cua', 1), ('W1', 'quay', 1), ('W2', 'lua', 1)], .5, 'bep'),
+    ('Bếp + ăn (nhà phụ)', 'Ngày · Đông Nam*', [('W2', 'lua', 1)], [('D7', 'cua', 1), ('W1', 'quay', 1), (O7, 'chop', 1)], .5, 'bep'),
 ]
 
 
@@ -132,7 +132,7 @@ def sheet_vent(sh):
         'O5 áp mái nhà chính: để đợt 2 (đục tường 200 cũ phải đổ lanh tô). Khảo sát mái trước; có thể thay bằng vài lỗ bông gió 200×200 xả nhiệt khoang mái.',
         'O7 ở đầu cao mái nhà phụ (trước + sau): khí nóng bếp dồn lên đầu cao rồi thoát ra, cả khi lặng gió. WC có 1 ô chớp O4 + quạt hút (đủ cho 5,2m²); WC 2 (đợt 2) không có tường ngoài nên sẽ cần quạt + ống Ø100 lên mái.',
         'Máy sấy thông hơi xả ra vách sau khu giặt (a 11,5), chụp lật hướng xuống, cách ô chớp O4 của WC ~4,3m.',
-        'Cây bên trái nhà phụ: tán cao, tỉa nhánh dưới ≥2,5m để gió Đông Nam lùa dưới tán vào W2 và dải bông gió, tán che nắng sáng.',
+        'Cây bên trái nhà phụ: tán cao, tỉa nhánh dưới ≥2,5m để gió Đông Nam lùa dưới tán vào W2, tán che nắng sáng.',
     ], 95, 1.45, 1.35, 2.2)
     sh.text(X, y - 2, '* Gió mùa Đông Bắc T12–đầu T4 và Tây Nam T5–T11: Tạp chí KTTV số 717 (09/2020), "Nghiên cứu đặc điểm khí hậu tỉnh Trà Vinh".', 1.4, col=GRY)
     sh.text(X, y - 4.6, '  Gió chướng Đông – Đông Nam mùa khô là kinh nghiệm ven biển miền Tây, chưa có số liệu trạm: kiểm chứng tại chỗ (cờ gió / cảm nhận) trước khi chốt.', 1.4, col=GRY)
