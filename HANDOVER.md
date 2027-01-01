@@ -56,8 +56,8 @@ Tài liệu này giúp người khác hoặc một tài khoản Claude khác ti�
   - Tầng giữa: cau ×4 hông phải, chuối ×4 bụi phía sau cạnh hố ga nước xám.
   - Tầng dưới: môn, ráy.
   - Thêm phi lao bờ sông, bông giấy rào mặt tiền. Không trồng trúc đào.
-- **Mặt tiền (chốt 15/11):** không trồng cây giáp lộ (chủ nhà không thích rào bông giấy). Đợt 1: nâng nền mí lộ + rào kẽm gai tạm. Đợt sau: tường xây kín 2,6m, 5 ô bông gió, cổng gỗ kín (nhóm `fut`).
-- **Nhà phụ:** vách kín lên mái, dải bông gió 0,5m (vách trước + trái; vách sau Tây Nam kín), cách nhiệt dưới tôn, 2 quạt trần (bàn ăn; khu bếp gần cửa, cách bếp gas >3m).
+- **Mặt tiền (chốt 15/11):** không trồng cây giáp lộ (chủ nhà không thích rào bông giấy). Đợt 1: nâng nền mí lộ + rào kẽm gai tạm. Đợt sau: tường xây kín, bỏ 5 ô bông gió (01/2027: chủ nhà muốn kín, không nhìn vào, không đột nhập), cổng gỗ kín (nhóm `fut`).
+- **Nhà phụ:** vách kín lên mái, **không bông gió** (01/2027, chủ nhà muốn kín; thoát nóng bằng 2 chớp hồi nhôm có song + quạt hút bếp), cách nhiệt dưới tôn, 2 quạt trần (bàn ăn; khu bếp gần cửa, cách bếp gas >3m).
 - **Gió:** mặt tiền hướng Đông Bắc, phía sông Tây Nam. Gió mùa mưa Tây Nam thổi qua vườn sau vào nhà; cửa sau nhà chính làm đợt 1, mái hắt 1,2m cho cả 2 cửa sau. Không làm giàn leo.
 - **Thẩm mỹ:** tường trắng ngà, gỗ nâu (nhà xe, lam gỗ mặt bếp), mái xám đậm, cổng song sắt nâu.
 - **Ban công trên cao:** hai phương án, chưa chọn.
@@ -149,3 +149,4 @@ python3 sodo_dien.py && python3 sodo_nuoc.py && python3 sodo_mang.py   # sinh l�
 - 27/12 (tối, 2): chủ nhà báo **triều cường lên gần mé nền nhà**, dự định đắp đất phía sau làm bờ đê. Trang Nước, Gói tối thiểu có cảnh báo tạm dừng hầm, bãi thấm tới khi đo lại. Vườn sau nhiệt đới rậm, xưởng gỗ 5,4×3,6m (a 6,0–11,4; b 20,2–23,8; sàn +0,45) chia xưởng và lab PC: ảnh dựng bằng `tools/phoi_canh/vuon.py`.
 - 27/12 (tối, 3): `index.html` giờ là trang **đi trong nhà** (13 ảnh 360° trong `pano/`, 2048×1024, mũi tên giữa các phòng, khai báo ở hằng `P`). Mô hình 3D xoay cũ chuyển sang `mo-hinh.html`. Dựng lại ảnh: `tools/phoi_canh/toan.py net [san,khach,...]` (3–5 phút mỗi điểm, chạy `thu` để thử nhanh, xoá `.xong` để dựng lại).
 - 27/12 (tối, 4): chủ nhà chốt **phòng khách thành lab PC** (vách kính chữ L làm sau), xưởng còn 1 phòng 19m². Vẽ WC 2 (a 12,35–13,95; b 15,4–16,7). Thêm **góc về nhà**: sàn nước 1,4×1,4m (a 6,9–8,3; b 6,3–7,7; +0,27 so với nền hiện tại), hiên khô, kệ giày, cửa D7 đổi thành cửa lùa, móc khóa và kệ nón ở vách cạnh cửa. Ống chính đổi tuyến: (7,3; 4,95) → (7,95; 4,3) → hầm. Mô hình xoay chưa có xưởng, lab. **Bàn thờ chưa chốt chỗ.** Mã ảnh: `toan.py` gọi `lab_wc2.py`, `cua_vao.py`.
+- 01/01/2027 (rà soát kín đáo + bếp + chi phí): bỏ mọi bông gió, khe thoáng hở (khu giặt, nhà phụ, tường trước); cửa sau hành lang thép bọc tôn kín 2 chốt; bếp tạm nối dài 2,9m đúng thứ tự tủ lạnh → chậu → sơ chế → gas → đặt nồi, quạt hút + ô chớp có song; dây điện trừ ~310m chủ nhà đang có (DV 25,2 → 21,9tr). Ảnh anh/, pano/ và PDF vẫn còn bông gió cũ, chưa dựng lại.
