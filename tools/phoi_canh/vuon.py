@@ -6,7 +6,7 @@ i=s.index('def gz(');j=s.index('vs=[];fs=[];nx,ny')
 s=s[:i]+'''
 def _st(t):t=min(max(t,0),1);return t*t*(3-2*t)
 def gz(x,y):
-    r=max(_st((y-23.95)/.75),_st((x-21.7)/.6));f=max(_st((y-25.7)/2.4),_st((x-23.0)/2.2))
+    r=0;f=max(_st((y-25.7)/2.4),_st((x-23.0)/2.2))   # 02/01/2027 bo de/ke sau vuon: mep vuon giu cao do, bo dat tu nhien xuong ao
     return Y+.57*r-2.4*f+noise.noise((x*.35,y*.35,0))*.03
 '''+s[j:]
 s=s.replace('nx,ny=110,120','nx,ny=190,200')
@@ -233,13 +233,7 @@ PT=[(14.4,19.5),(14.5,20.1),(14.5,20.7),(13.6,20.5),(12.7,20.45)]
 for i in range(9):PT.append((15.6+i*.66,20.55+.08*math.sin(i)))
 PT+=[(16.0,21.9),(16.0,22.6),(15.9,23.3),(15.9,23.95),(17.0,21.0)]
 for x,y in PT:o=cyl(x,y,gz(x,y)-.0,.27,.045,CO,9,.26,False);o.rotation_euler[2]=random.random()*6;o.scale=(1.15,.85,1)
-# mat de: loi soi + rao
-vs=[];fs=[];n=60
-for i in range(n+1):
-    x=6.3+(22.3-6.3)*i/n
-    for y in(24.75,25.45):vs.append((x,y,gz(x,y)+.018))
-fs=[(2*i,2*i+2,2*i+3,2*i+1) for i in range(n)];obj('loide',vs,fs,SO)
-vs=[(x,6+19.45*i/n,gz(x,6+19.45*i/n)+.018) for i in range(n+1) for x in(22.3,22.85)];obj('loide2',vs,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n)],SO)
+# rao luoi B40 coc tram chan tre nho o mep vuon (02/01/2027: khong lam de, khong loi dao)
 LU=mat('luoi',(.35,.36,.36),.5,.7)
 def rao(p,q_):
     p,q_=Vector(p),Vector(q_);L=(q_-p).length;n=int(L/1.6)
@@ -249,8 +243,6 @@ def rao(p,q_):
     m=int(L/.13)
     for i in range(m):r=p.lerp(q_,i/m);z=gz(r.x,r.y);tube((r.x,r.y,z+.05),(r.x,r.y,z+.95),.0022,LU,4)
 rao((6.6,25.55,0),(22.95,25.55,0));rao((22.95,25.55,0),(22.95,6,0))
-for x in(8.5,12.5,16.5,20.5):
-    z=gz(x,24.65);box(x-.04,24.6,z,.08,.08,.42,GX);den((x,24.64,z+.47),4*kE,.04)
 # cay
 
 LC=leafmat('lachuoi',(.085,.20,.03),.45);LT=leafmat('lathien',(.04,.13,.035),.3);LM=leafmat('lamon',(.03,.105,.022),.3)
@@ -351,7 +343,7 @@ G1=(5,21.7,18.6,24.25);G2=(18.35,21.6,7,18.6)
 def tg(x,y):random.choice([lambda:thiendieu(x,y,random.uniform(.8,1.25)),lambda:trauba(x,y,random.uniform(.95,1.45)),lambda:trauba(x,y,random.uniform(.9,1.3)),lambda:mon(x,y,gz(x,y),random.uniform(.7,1.05))])()
 def tt(x,y):random.choice([lambda:fern(x,y,gz(x,y),random.uniform(.5,.85)),lambda:fern(x,y,gz(x,y),random.uniform(.4,.7)),lambda:trauba(x,y,random.uniform(.5,.75)),lambda:trauba(x,y,random.uniform(.6,.85),RD,9),lambda:mon(x,y,gz(x,y),random.uniform(.35,.5)),lambda:bui(x,y,random.uniform(.6,.9),random.choice([HV,HT,None,None]))])()
 rai(34,*G1,.62,.12,tg);rai(26,*G2,.7,0,tg);rai(95,*G1,.33,-.04,tt);rai(50,*G2,.4,0,tt)
-# mai ngoai de: chi cay thap, dua nuoc sat mep nuoc
+# bo ao ngoai rao: chi cay thap, dua nuoc sat mep nuoc
 def mn(x,y):random.choice([lambda:fern(x,y,gz(x,y),random.uniform(.5,.9)),lambda:mon(x,y,gz(x,y),random.uniform(.4,.75)),lambda:bui(x,y,random.uniform(.7,1.2),random.choice([HV,None,None])),lambda:trauba(x,y,random.uniform(.6,.95))])()
 rai(80,6.6,22.8,25.95,27.0,.5,0,mn)
 # dat phu la kho, reu
@@ -365,7 +357,7 @@ for i in range(520):
     if noise.noise((x*1.3+y,z*1.1,7))>-.18:inst(random.choice(LV),(x,y,z),(random.uniform(-.5,.5),random.uniform(-.5,.5),random.uniform(0,6)),random.uniform(.6,1.15))
 random.seed(5)
 def av(x,y):
-    return (7.7<x<18.2 and y<18.6) or (12.7<x<15.8 and y<19.6) or (x-12)**2+(y-19.75)**2<.9 or (15.9<x<17.3 and 20.1<y<21.4) or x<y*.247 or gz(x,y)<-.95 or (5.85<x<11.9 and 19.55<y<23.95) or (6.15<x<7.95 and 17.1<y<20.2) or (12.1<x<15.3 and 21<y<23.65) or (17.5<x<21.5 and 21.25<y<23.55) or (24.72<y<25.48) or (22.27<x<22.88) or any((x-a_)**2+(y-b_)**2<.07 for a_,b_ in PT)
+    return (7.7<x<18.2 and y<18.6) or (12.7<x<15.8 and y<19.6) or (x-12)**2+(y-19.75)**2<.9 or (15.9<x<17.3 and 20.1<y<21.4) or x<y*.247 or gz(x,y)<-.95 or (5.85<x<11.9 and 19.55<y<23.95) or (6.15<x<7.95 and 17.1<y<20.2) or (12.1<x<15.3 and 21<y<23.65) or (17.5<x<21.5 and 21.25<y<23.55) or any((x-a_)**2+(y-b_)**2<.07 for a_,b_ in PT)
 grass(5.5,23.8,17,27,0,34000 if q else 14000,.09,av,gz);grass(18,23.4,5,17,0,9000 if q else 3500,.09,av,gz);grass(3.5,7.9,9,18,0,9000 if q else 4000,.07,lambda x,y:av(x,y) or 4.3<x<7.2 and y<16.5,gz)
 i=src.index('# co nuoc mep ao');j=src.index("box(-60,-60,-.4,160,53,.3,CD)");t=src[i:j].replace('random.gauss(26.65,.18)','random.gauss(27.0,.2)').replace('random.gauss(22.75,.18)','random.gauss(24.0,.2)');k_=t.index('for i,(x,y) in enumerate([(-8');exec(t[:k_])
 random.seed(12)
@@ -373,12 +365,33 @@ for x,y,h in((-9,-13,7),(-5,-17,8.5),(2,-14,7.5),(6,-19,9),(12,-15,7),(17,-18,8.
 ND=[frond(2.6,LF1,44,.2,.28,1.35,.05),frond(2.2,LF2,44,.2,.35,1.25,.05)]
 for x,y in((7.0,27.2),(8.6,27.5),(10.6,27.3),(22.6,27.3),(24.1,25.6),(24.3,22.5)):
     for i in range(13):inst(random.choice(ND),(x+random.gauss(0,.16),y+random.gauss(0,.12),-1.05),(random.uniform(-.1,.1),random.uniform(-.15,.35),i*2.4),random.uniform(.65,1.05))
+# 02/01/2027 chu nha: khong lam ke sau nha; ao trong ranh so toi moc 3-4 (b~41-45), tiep theo 30-40m dat chua cap quyen roi moi toi song.
+# Ve bo ao phia xa theo ban do ao ve tinh (b~66) voi cay hien trang (ban, dua nuoc), bo bao ranh trai, ranh phai; song nam sau bo xa, tu vuon khong thay.
+BX=mat('boxa',(.10,.125,.045),.95,bump=(.7,.03,5),var=.45,vs=.6,spec=.15)
+box(-80,66,-1.3,240,90,1.05,BX);box(53.6,-6,-1.3,70,72,1.05,BX)
+# bo bao trai: dai dat tu nhien (khong be tong), mat go ghe, co + bui phu kin
+vs=[];fs=[];N_=80
+for k in range(N_+1):
+    y_=26+40*k/N_;a_=5.2+(y_-26)*.2525
+    for j,(da,z_) in enumerate(((0,-1.05),(.35,-.36),(.85,-.3),(1.35,-.36),(1.7,-1.05))):vs.append((a_+da+random.gauss(0,.05),y_,z_+random.gauss(0,.05)*(0<j<4)))
+for k in range(N_):
+    for j in range(4):fs.append((k*5+j,k*5+j+1,k*5+j+6,k*5+j+5))
+obj('bobao',vs,fs,BX)
+grass(5.0,17.5,26,66,-.33,4500,.38,lambda x,y:not(5.35+(y-26)*.2525<x<6.75+(y-26)*.2525))
+grass(-20,60,65.6,69,-.27,5000,.42)
+random.seed(21)
+for i in range(70):inst(random.choice(ND),(random.uniform(-10,60),66+random.gauss(0,.25),-1.05),(random.uniform(-.1,.1),random.uniform(-.15,.35),random.uniform(0,6.3)),random.uniform(.8,1.3))
+for i in range(16):x=-12+i*5.2+random.uniform(-1.5,1.5);tree(x,random.uniform(67.5,71),-.25,random.uniform(4.5,7.5),random.uniform(2.2,3.4),[[LF1,LF2,LF3][i%3],LF2],120,.2,.18,.09,seed=60+i)
+for i in range(12):tree(random.uniform(-15,60),random.uniform(69,78),-.25,random.uniform(3.5,9.5),random.uniform(1.8,4.0),[[LF1,LF2,LF3][i%3],LF3],110,.2,.18,.09,seed=90+i)
+for i in range(40):inst(random.choice(BUI),(random.uniform(-12,58),66.3+random.gauss(0,.5),-.22),(0,0,random.uniform(0,6)),random.uniform(.9,1.6))
+for i in range(30):t_=random.random();inst(random.choice(BUI),(5.8+10*t_+random.gauss(0,.3),26+40*t_,-.15),(0,0,random.uniform(0,6)),random.uniform(.7,1.2))
+for i in range(36):y_=random.uniform(0,66);inst(random.choice(BUI),(53.9+random.gauss(0,.3),y_,-.1),(0,0,random.uniform(0,6)),random.uniform(.8,1.3))
 RU=mat('ruong',(.13,.17,.055),.95,var=.5,vs=.05);box(-900,-1500,-.45,1800,1493,.3,RU)
 vua=sys.argv[-1]=='vua';W,H_=(1440,900) if q else (1200,750) if vua else (720,450);sp=72 if q else 44 if vua else 26
 if dem:
     world(262,5,.045,.05,2,(1,.55,.35));area((14.9,18.2,2.0),(14.9,21,0),.8,1.6,22,(1,.8,.55))
 else:world(205,34,.15,4.6,.7,(1,.85,.66))
-V={'vuon':((18.4,29.0,3.0),(12.9,20.4,1.15),23,.6),'dem':((15.6,28.3,2.5),(12.2,21.3,1.2),24,2.1),'xuong':((7.55,19.95,2.05),(8.2,23.0,1.2),16,.7),'lab':((11.05,20.4,2.0),(10.2,23.5,1.28),17,.5),'gan':((15.45,20.3,1.7),(11.7,22.5,1.4),19,.9)}
+V={'vuon':((20.4,25.0,1.75),(12.9,20.4,1.15),19,.6),'dem':((13.4,25.45,1.6),(13.3,21.9,1.05),20,.9),'xuong':((7.55,19.95,2.05),(8.2,23.0,1.2),16,.7),'lab':((11.05,20.4,2.0),(10.2,23.5,1.28),17,.5),'gan':((15.45,20.3,1.7),(11.7,22.5,1.4),19,.9)}
 p,t_,l_,ex=V[VIEW];cam(p,t_,l_)
 # bo la xuyen vao trong nha va la sat ong kinh
 bpy.context.view_layer.update();PC=Vector(p);LAF={m_.name for m_ in(LF1,LF2,LF3,LC,LT,LM)}|{'lado','hoagiay','hoavang','hoatrang','co'};xoa=0

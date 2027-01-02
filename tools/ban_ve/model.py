@@ -42,7 +42,7 @@ SLABS = [
 # Do dac/noi that: (a0,a1,b0,b1,z0,z1,ten,loai)
 FURN = [
     (8.1, 9.3, 7.9, 8.3, 0, 1.8, 'Tủ chén', 'tu'),
-    (8.36, 9.44, 7.32, 7.68, .3, .74, 'Kệ giày', 'tg'),  # goc ve nha 27/12: ngoai cua, duoi hien kho +0,30
+    (7.05, 9.35, 7.33, 7.73, .3, .75, 'Ghế băng + kệ giày', 'tg'),  # 02/01/2027: ghe bang go cu tren hien gach tau +0,30
     (8.1, 8.8, 9.6, 10.3, 0, 1.75, 'Tủ lạnh', 'tl'),
     (8.1, 8.7, 10.4, 13.8, 0, .85, 'Mặt bếp', 'mb'),
     (8.1, 8.6, 12.55, 13.3, 2.0, 2.3, 'Hút mùi (đợt 2)', 'hm'),
@@ -74,7 +74,7 @@ TANK = (8.3, 9.7, 1.7, 4.7)  # ham xay 3 ngan chot 27/12 (chu nha bo bon composi
 SOAK = (1.0, 2.3, 2.0, 8.3)
 WELL = (12.0, 19.75)
 WTANK = (15.9, 20.1)  # bon nhua dung 1.000L tren be 0,5m; a15,35-16,45 de W3 (a16,55-17,75) khong bi che gio (KT-16)
-CARPORT = (3.9, 7.45, 8.6, 15.3)  # nha xe 3,55x6,7 canh nha phu (tong-the 27/12)
+CARPORT = (3.9, 7.9, 8.6, 15.3)  # nha xe 4,0x6,7 sat nha phu, goc truoc phai la san nuoc (02/01/2027)
 OLD_PIT = (9.8, 19.4)
 ROAD_Z = 0.7; YARD_Z = -0.05  # chu nha do 19/11/2026
 
@@ -82,7 +82,7 @@ ROAD_Z = 0.7; YARD_Z = -0.05  # chu nha do 19/11/2026
 OUT = [
     (15.4, 16.4, 19.6, 20.6, 0, 0.5, 'Bệ gạch 0,5m'), (15.35, 16.45, 19.55, 20.65, 0.5, 1.7, 'Bồn nhựa 1.000L'),
     (18.0, 18.9, 9.6, 10.4, 0.4, 0.95, 'Dàn nóng'),
-    (6.9, 8.3, 6.3, 7.7, -0.1, 0.27, 'Sàn nước'),
+    (6.85, 7.95, 8.8, 10.2, -0.1, 0.27, 'Sàn nước'), (6.85, 7.78, 8.66, 8.71, -0.1, 1.85, 'Vách gỗ'),
 ]
 ROOMS = [  # ten, a,b (tam nhan), dien tich m2 (thong thuy)
     ('HIÊN', 16.0, 4.0, 4.0 * 3.0), ('LAB PC', 16.0, 8.1, 3.6 * 4.3), ('HÀNH LANG', 14.8, 13.0, 1.2 * 8.2),

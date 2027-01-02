@@ -2,7 +2,7 @@ from sheets_sec import *
 from sheets_plan import *
 
 # 27/12 (tong-the.html): giu ao nen bo 4 cay lon ve trong ao va 3 cay C1-C3 sat ong thoat; con 2 mu u san sau, cau doc hong phai
-TREES = [(21.2, 24, 1.0, 'Mù u'), (9.4, 25.6, .8, 'Mù u'), (30, 69.5, 1.1, 'Còng'), (45, 67.5, 1, 'Mù u')]
+TREES = [(21.2, 24, 1.0, 'Mù u'), (9.4, 25.6, .8, 'Mù u')]  # 02/01/2027: bo cong, mu u tren phan dat chua cap quyen
 PALMS = [(20.4, 6.8, 'Cau'), (20.2, 12.4, 'Cau'), (20.5, 16.8, 'Cau'), (5.4, 21.6, 'Chà là'), (14.8, 24.6, 'Chà là'), (7.4, 25.8, 'Chà là')]
 WORKSHOP = (6.0, 11.4, 20.2, 23.8)  # xuong go 5,4x3,6 san +0,45 (vuon.py)
 DRIVE = [(3.2, 0), (7.7, 0), (7.2, 6), (7.1, 15.3), (3.9, 15.3), (2.6, 8.6), (2.6, 6)]  # loi xe ra da mi
@@ -20,7 +20,7 @@ def sheet_site(sh):
     v.line([(22.7, 1.0), (22.7, 25.7), (7.2, 25.7)], .25, (.3, .3, .3), [.6, 1.2], 'TRUC'); v.text(22.4, 18.0, 'Rào lưới bờ ao', 1.3, anc='c', rot=90, col=(.3, .3, .3))
     v.poly(LOT, edge=RED, lw=.6, dash=[6, 1.5, 1, 1.5], layer='TRUC')
     v.poly(LAND, edge=(.85, .55, .1), lw=.4, dash=[2, 1.2], layer='TRUC', close=False)
-    v.text(33, 60, 'PHẦN ĐẤT CHƯA CẤP GCN (~1.200m², dò ảnh vệ tinh)', 1.8, anc='c', col=(.6, .4, .1))
+    v.text(33, 60, 'PHẦN ĐẤT CHƯA CẤP QUYỀN SỬ DỤNG (~1.200m², dò ảnh vệ tinh)', 1.8, anc='c', col=(.6, .4, .1)); v.text(33, 57.6, 'Chủ nhà báo sâu 30–40m tới sông: để nguyên hiện trạng, không xây, đắp, trồng, rào, làm kè', 1.5, anc='c', col=(.6, .4, .1))
     v.text(50, 73.0, 'SÔNG (phía Tây Nam)', 2.6, anc='c', bold=True, col=(.2, .4, .6))
     for i, (p, q, L) in enumerate([(LOT[0], LOT[1], '53,45m'), (LOT[1], LOT[2], '44,91m'), (LOT[2], LOT[3], '44,07m'), (LOT[3], LOT[0], '41,65m')]):
         m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
@@ -42,12 +42,12 @@ def sheet_site(sh):
     v.rect(14, 2.5, 18, 18.5, fill=(.55, .55, .55), edge=BLK, lw=.4); v.text(16, 10.5, 'NHÀ CHÍNH', 1.7, anc='c', rot=90, col=(1, 1, 1), bold=True)
     v.rect(7.95, 7.75, 14, 18.5, fill=(1, 1, 1), edge=BLK, lw=.4); v.hatch(7.95, 7.75, 14, 18.5, sp=1.2)
     v.text(11, 13, 'NHÀ PHỤ', 1.7, anc='c', bold=True)
-    v.rect(9.4, 5.6, 13.95, 7.75, edge=GRY, lw=.2, dash=[1.2, .8])
+    v.rect(6.9, 5.6, 13.95, 7.75, edge=GRY, lw=.2, dash=[1.2, .8])
     for a in (11.75, 12.5, 13.25): v.rect(a, 5.6, a + .5, 7.4, edge=GRY, lw=.15)
-    a0, a1, b0, b1 = CARPORT; v.rect(a0, b0, a1, b1, edge=(.45, .3, .2), lw=.3, dash=[2, 1]); v.text((a0 + a1) / 2, 12.0, 'Nhà xe 3,55×6,7', 1.3, anc='c', rot=90, col=(.45, .3, .2))
+    a0, a1, b0, b1 = CARPORT; v.rect(a0, b0, a1, b1, edge=(.45, .3, .2), lw=.3, dash=[2, 1]); v.text((a0 + a1) / 2 - .4, 12.0, 'Nhà xe 4,0×6,7', 1.3, anc='c', rot=90, col=(.45, .3, .2))
     a0, a1, b0, b1 = WORKSHOP; v.rect(a0, b0, a1, b1, edge=(.45, .3, .2), lw=.3, dash=[2, 1]); v.text((a0 + a1) / 2 + .5, b0 + .8, 'Xưởng 5,4×3,6', 1.3, anc='c', col=(.45, .3, .2))
     a0, a1, b0, b1 = TANK; v.rect(a0, b0, a1, b1, fill=(.7, .75, .8), edge=BLK, lw=.3); v.text(a1 + .3, (b0 + b1) / 2, 'Hầm', 1.3, va='m')
-    v.rect(6.9, 6.3, 8.3, 7.7, fill=(.72, .85, .84), edge=BLK, lw=.2)
+    v.rect(6.85, 8.8, 7.95, 10.2, fill=(.72, .85, .84), edge=BLK, lw=.2); v.rect(6.9, 6.5, 11.75, 7.75, fill=(.86, .62, .5), edge=GRY, lw=.15)
     a0, a1, b0, b1 = SOAK; v.rect(a0, b0, a1, b1, fill=(.9, .87, .78), edge=GRY, lw=.25, dash=[1.5, 1]); v.text(1.65, 5.2, 'Bãi thấm', 1.3, anc='c', rot=90)
     v.circle(*WELL, .35, fill=BLU, edge=BLU); v.text(WELL[0] - .6, WELL[1] + .6, 'Giếng', 1.4, anc='r', col=BLU)
     v.circle(*WTANK, .55, fill=(1, 1, 1), edge=BLK); v.text(WTANK[0] + .9, WTANK[1] - .4, 'Bồn 1.000L', 1.4, col=BLK)
@@ -61,7 +61,7 @@ def sheet_site(sh):
     north(sh, 225, 268, NORTH_PLAN)
     view_title(sh, 45, 282.5, 'TỔNG MẶT BẰNG', '1:300')
     y = notes(sh, 255, 280, 'GHI CHÚ', [
-        'Ranh GCN thửa 320 tờ 51 (đỏ, theo GCN): 53,45 – 44,91 – 44,07 – 41,65m. Phần sau sát sông (~1.200m²) sử dụng ổn định, chưa cấp GCN – không xây công trình kiên cố tại đây.',
+        'Ranh GCN thửa 320 tờ 51 (đỏ, theo GCN): 53,45 – 44,91 – 44,07 – 41,65m. Phần sau mốc 3–4 tới sông (~1.200m², chủ nhà báo sâu 30–40m) chưa được cấp quyền sử dụng: để nguyên hiện trạng, không xây, không đắp, không trồng, không rào, không làm kè.',
         'Toạ độ công trình: gốc tại mốc 2, trục a dọc lộ, b vào trong. Nhà chính cách ranh trái 14,0m, cách mép lộ 2,5m (hiên).',
         'Mặt bằng tổng thể chốt 27/12/2026 (trang Tổng thể): giữ ao, bỏ san lấp; nhà xe 3,55×6,7m sát hông trái nhà phụ, nền phẳng; lối xe đá mi từ cổng xe 4,5m; cửa đi bộ gỗ 1,2m vào sân sỏi; tường rào 10cm kín cao 1,9m, 16,5m dọc lộ.',
         'Hầm tự hoại xây gạch 3 ngăn 1,4×3,0m (a 8,3–9,7; b 1,7–4,7) dưới sân trước bếp, cách giếng ≈15,2m (chủ nhà bỏ bồn composite 02/01/2027). [12] Cửa đi bộ chỉ cho người; mọi xe vào cổng xe, không xe nào chạy lên nắp hầm.',
@@ -122,8 +122,8 @@ def sheet_roof(sh):
 # ------------------------------------------------------------------ MAT DUNG
 def carport_front(S):
     v = S.v
-    for a in (3.95, 7.3): v.rect(a, 0, a + .12, 2.5, edge=GRY, lw=.25, dash=[1.5, 1])
-    v.rect(3.8, 2.5, 7.55, 2.76, edge=GRY, lw=.25, dash=[1.5, 1]); v.text(5.7, 1.4, 'Nhà xe gỗ (GĐ5)', 1.6, anc='c', col=GRY)
+    for a in (3.95, 7.7): v.rect(a, 0, a + .12, 2.5, edge=GRY, lw=.25, dash=[1.5, 1])
+    v.rect(3.75, 2.5, 7.93, 2.76, edge=GRY, lw=.25, dash=[1.5, 1]); v.text(5.7, 1.9, 'Nhà xe gỗ 4,0m (GĐ5)', 1.6, anc='c', col=GRY)
 
 
 def louver(v, a0, a1, z0, z1):
@@ -151,12 +151,13 @@ def sheet_elev_fb(sh):
         carport_front(S); v = S.v
         callout(v, 9.0, 2.65, ['Tường gạch xây kín tới mái', '(bỏ bông gió, 01/2027)'], 6.5, 4.6)
         callout(v, 10.2, 1.8, ['D7 nhôm 2 cánh xanh cổ vịt, nửa trên', 'kính mờ, ô kính trên tới lanh tô +2.650 [10]'], 6.5, 3.85)
-        callout(v, 9.8, 2.7, 'Mái hiên 2,1m × 4,6m [5] (GĐ4)', 6.5, 2.9)
+        callout(v, 9.8, 2.7, 'Mái hiên 2,1m × 7,0m [5] (GĐ4), trần phên tre, đèn dây', 6.5, 2.9)
+        callout(v, 8.0, 0.55, ['Hiên gạch tàu +0,30, ghế băng gỗ cũ + kệ giày,', '2 chậu cây, mành tre cuốn đầu hiên (GĐ4)'], 6.4, 0.8)
         callout(v, 16.0, 1.5, 'Cửa xếp/cuốn D1 hiện trạng', 18.8, 3.2)
         callout(v, 12.9, 1.5, 'Cửa sổ rộng W1 2.050×1.350 kính mờ + song trong, nhôm lùa (hộp gỗ đợt 2)', 13.0, 5.1)
         louver(v, 12.6, 13.8, 2.95, 3.35); callout(v, 13.2, 3.3, 'O7 chớp hồi đầu cao mái 1.200×400 [17]', 15.0, 5.6)
-        v.poly([(9.4, 2.8), (13.95, 2.8), (13.95, 2.6), (9.4, 2.6)], fill=None, edge=BLU, lw=.35, layer='DEXUAT')
-        v.text(5.6, -0.6, 'Tường trắng ngà · gỗ nâu · mái xám đậm · cổng song sắt nâu (bỏ qua cổng rào khi vẽ)', 1.6, col=GRY)
+        v.poly([(6.9, 2.8), (13.95, 2.8), (13.95, 2.6), (6.9, 2.6)], fill=None, edge=BLU, lw=.35, layer='DEXUAT')
+        v.text(5.6, -0.6, 'Nhà phụ sơn vàng đất, nhà chính trắng ngà · gỗ nâu · mái xám đậm · cổng song sắt nâu (bỏ qua cổng rào khi vẽ)', 1.6, col=GRY)
     elev(sh, 'b', -1.0, +1, 85, 1.5, 'MẶT ĐỨNG TRƯỚC (nhìn từ lộ – hướng Đông Bắc)', extra=fr, dimx=19.3)
     def bk(S):
         v = S.v
@@ -173,7 +174,8 @@ def sheet_elev_side(sh):
     def lf(S):
         v = S.v
         for b in (8.65, 15.15): v.rect(b, 0, b + .12, 2.5, edge=GRY, lw=.25, dash=[1.5, 1])
-        v.rect(8.5, 2.5, 15.4, 2.76, edge=GRY, lw=.25, dash=[1.5, 1]); v.text(14.2, 2.2, 'Nhà xe gỗ (GĐ5, nét đứt)', 1.6, anc='c', col=GRY)
+        v.rect(7.8, 2.5, 15.4, 2.76, edge=GRY, lw=.25, dash=[1.5, 1]); v.text(13.5, 1.4, 'Nhà xe gỗ 4,0 × 6,7m (GĐ5, nét đứt)', 1.6, anc='c', col=GRY)
+        callout(v, 8.75, 1.3, ['Vách gỗ cũ cao 1,9m che sàn nước rửa tay chân', '(+0,27, dời khỏi mặt tiền 02/01/2027)'], 6.0, 4.0)
         v.line([(6.7, 0.27), (17.4, 0.27)], .5, (.45, .3, .2)); v.text(14.0, 0.45, 'Ống thoát Ø90 đi nổi, dốc 1,5% về hầm', 1.5, col=(.45, .3, .2))
         v.line([(6.7, 0.7), (18.6, 0.7)], .35, BLU); v.text(14.0, 0.85, 'Ống cấp Ø27 cao 0,7m', 1.5, col=BLU)
         v.line([(17.7, 0), (17.7, 3.6)], .4, GRY); v.text(17.85, 3.65, 'Thông hơi Ø60', 1.5)

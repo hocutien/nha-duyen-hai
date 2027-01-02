@@ -3,11 +3,11 @@ OUT='/home/claude/r3d/pano/';os.makedirs(OUT,exist_ok=True)
 MODE=sys.argv[1];CHON=sys.argv[2].split(',') if len(sys.argv)>2 else None
 # diem dung: x,y,san,phoi sang,trong nha
 DIEM={'san':(11.3,3.4,-.5,.15,0),'hien':(9.75,5.55,-.5,.35,0),'khach':(16.95,7.65,0,.55,1),'hl':(15.0,11.7,0,.6,1),'ngu1':(16.55,12.9,0,.6,1),'hl2':(15.0,16.6,0,.6,1),'ngu2':(16.55,15.7,0,.6,1),
-'giat':(11.75,17.0,0,.7,1),'wc2':(13.2,16.3,.05,.9,1),'wc':(9.25,16.75,.05,1.0,1),'bep':(10.0,9.35,0,.85,1),'vuon':(14.55,20.45,-.1,.45,0),'xuong':(9.35,20.95,.45,.8,1),'de':(14.0,25.1,.45,.2,0)}
+'giat':(11.75,17.0,0,.7,1),'wc2':(13.2,16.3,.05,.9,1),'wc':(9.25,16.75,.05,1.0,1),'bep':(10.0,9.35,0,.85,1),'vuon':(14.55,20.45,-.1,.45,0),'xuong':(9.35,20.95,.45,.8,1),'de':(14.0,24.9,-.1,.2,0)}
 sys.argv=['toan','vuon','full']
 s=open('vuon.py').read();s=s[:s.index("RU=mat('ruong'")]
 a_='return Y+.57*r-2.4*f+noise.noise((x*.35,y*.35,0))*.03';assert a_ in s
-s=s.replace("def gz(x,y):","def lo_(x,y):\n    k=1-_st((y-15.6)/1.8) if x<7.9 else 1 if y<8.1 and x<13.9 else 1 if y<2.4 else 0\n    return .38*k\ndef gz(x,y):",1).replace(a_,a_+'-lo_(x,y)')
+s=s.replace("def gz(x,y):","def lo_(x,y):\n    k=1-_st((y-15.6)/1.8) if x<8.1 else 1 if y<8.1 and x<13.9 else 1 if y<2.4 else 0\n    return .38*k\ndef gz(x,y):",1).replace(a_,a_+'-lo_(x,y)')
 def _cat(a,b,moi_=''):
     global s
     i=s.index(a);j=s.index(b,i);s=s[:i]+moi_+s[j:]
@@ -193,7 +193,10 @@ for k,(x,y,z,ex,tr) in DIEM.items():
     if MODE!='thu':open(OUT+k+'.xong','w').close()
 
 # anh phoi canh thuong
-PC_={'ve':((10.3,4.35,1.3),(8.3,7.6,.45),20,.3),'lab':((14.95,7.55,1.8),(17.75,9.25,.95),17,.55),'xuong':((11.1,20.5,2.15),(7.6,22.7,1.05),17,.75)}
+PC_={'ve':((6.2,3.3,1.25),(10.0,7.5,.55),20,.3),'sn':((5.2,11.8,1.05),(7.55,9.45,.05),19,.65),'lab':((14.95,7.55,1.8),(17.75,9.25,.95),17,.55),'xuong':((11.1,20.5,2.15),(7.6,22.7,1.05),17,.75)}
 for k,(p,t,l_,ex) in PC_.items():
     if CHON and 'pc_'+k not in CHON:continue
+    if k=='ve':      # bo cay dai lo vao ngay truoc ong kinh de thay mat tien
+        for o in COL.objects:
+            if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name in LAF|{'hoathien','hoathienx'} and 8.0<o.location.x<9.8 and 2.8<o.location.y<6.5:o.hide_render=True
     cam(p,t,l_);render(OUT+'pc_'+k+('_t' if MODE=='thu' else '')+'.jpg',*((640,400,14) if MODE=='thu' else (1200,750,40)),ex);print('XONG pc',k,flush=True)
