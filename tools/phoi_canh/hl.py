@@ -1,6 +1,6 @@
 import sys;sys.path.insert(0,'/home/claude/r3d')
 from nha import *
-q=sys.argv[-1]=='full';nhachinh(D2=True);opchan();saunha()
+q=sys.argv[-1]=='full';nhachinh();opchan();saunha()
 # canh cua 2 phong ngu mo vao trong
 for b in(13.2,17.3):canhcua(Matrix.Translation((A+.1,b+.05,0))@Matrix.Rotation(1.15,4,'Z')@Matrix.Translation((0,0,0)),.7,2.1)
 canhcua(Matrix.Translation((14.1,16.55,0))@Matrix.Rotation(1.5708,4,'Z'),.7,2.12)

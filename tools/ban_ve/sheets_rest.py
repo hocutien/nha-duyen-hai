@@ -85,7 +85,7 @@ def sheet_roof(sh):
     v.rect(7.75, 7.6, 14.0, 18.7, fill=(1, 1, 1), edge=BLK, lw=.5, layer='MAI')
     for b in [7.7, 9.8, 11.9, 14.0, 16.1, 18.4]: v.line([(7.75, b + .03), (14.0, b + .03)], .15, (.55, .4, .25), [2, 1])
     for k in range(1, 26): v.line([(7.75 + k * .25, 7.6), (7.75 + k * .25, 18.7)], .07, LGR)
-    v.rect(12.9, 18.5, 15.4, 19.7, fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI'); v.text(14.15, 19.1, 'Mái hắt 2,5×1,2m (D10, D2)', 1.4, anc='c')
+    v.rect(12.9, 18.5, 15.4, 19.7, fill=(1, 1, 1), edge=BLK, lw=.3, layer='MAI'); v.text(14.15, 19.1, 'Mái hắt 2,5×1,2m (D10, S2)', 1.4, anc='c')
     v.rect(15.4, 18.5, 17.9, 19.7, edge=GRY, lw=.2, dash=[1.5, 1], layer='DEXUAT'); v.text(16.65, 19.1, 'nối thêm 2,5m che W3 (GĐ6)', 1.3, anc='c', col=GRY)
     v.rect(9.4, 5.6, 13.95, 7.75, edge=BLU, lw=.3, dash=[2, 1], layer='DEXUAT'); v.text(11.7, 6.7, '[5] Mái hiên 2,1m × 4,6m (GĐ4)', 1.5, anc='c', col=BLU)
     v.rect(15.0 - 7.35, 15.0, 14.0, 18.8, edge=RED, lw=.35, dash=[3, 1], layer='DEXUAT'); v.text(10.9, 18.2, 'Đợt 1 (gói tối thiểu): chỉ lợp phần WC + khu giặt b 15,0–18,8', 1.4, anc='c', col=RED)
@@ -109,7 +109,7 @@ def sheet_roof(sh):
         'Giáp tường nhà chính: diềm tôn chụp + keo Silicon/ Sika; kiểm tra sau mưa đầu tiên.',
         'Máng xối mép trái nhà phụ → ống xuống Ø90 ở đầu sau (a 7,67; b 18,72) xả ra vườn sau; đợt sau dẫn về bồn nước mưa / rãnh ra ao (không vào hầm tự hoại). Tôn chồng đầu ≥200, băng keo butyl; mép mái phía gió chướng (hông trái) vít dày.',
         'Mái nhà chính: chưa khảo sát kết cấu. Phương án sân thượng (PA A) hoặc lầu gỗ (PA B) chỉ làm khi có kỹ sư kiểm tra dầm, cột.',
-        'Mái hắt 1,2m sau nhà (đợt 1, 01/2027): a 12,9–15,4 che 2 cửa sau D10, D2 (mặt sau hứng mưa Tây Nam), khung sắt hộp bắt vào tường bằng bulông nở, tôn cũ +2,95 sát tường → +2,72 mép ngoài; láng nền dưới mái dốc ra ngoài. Nối thêm che W3 khi làm W3.',
+        'Mái hắt 1,2m sau nhà (đợt 1, 01/2027): a 12,9–15,4 che cửa sau D10 và cửa sổ cũ S2 (mặt sau hứng mưa Tây Nam), khung sắt hộp bắt vào tường bằng bulông nở, tôn cũ +2,95 sát tường → +2,72 mép ngoài; láng nền dưới mái dốc ra ngoài. Nối thêm che W3 khi làm W3.',
         'Đợt 1 chỉ lợp lại phần WC + khu giặt (khung đỏ), túi khí dưới tôn 18m²; phần nhà phụ phía trước làm ở GĐ4.',
     ], 60, 1.9)
     sh.text(255, 150, 'CAO ĐỘ CHÍNH', 2.6, bold=True)
@@ -160,9 +160,9 @@ def sheet_elev_fb(sh):
     elev(sh, 'b', -1.0, +1, 85, 1.5, 'MẶT ĐỨNG TRƯỚC (nhìn từ lộ – hướng Đông Bắc)', extra=fr, dimx=19.3)
     def bk(S):
         v = S.v
-        callout(v, 13.5, 1.2, ['Cửa sau nhà phụ D10 ra dây phơi,', 'lanh tô +2.650 [10]'], 11.0, 4.3)
-        callout(v, 14.8, 1.4, ['Cửa sau hành lang D2 950×2.000 thép bọc tôn', 'kín, 2 chốt; ô kính trên có song (đợt 1)'], 12.0, 5.0)
-        callout(v, 13.6, 2.85, ['Mái hắt 2,5×1,2m che D10 + D2 (đợt 1),', '+2,95 sát tường → +2,72 mép ngoài'], 9.5, 3.9)
+        callout(v, 13.5, 1.2, ['Cửa sau nhà phụ D10 ra dây phơi,', 'lanh tô +2.650 [10]'], 11.0, 4.6)
+        callout(v, 14.8, 1.4, ['Cửa sổ cũ S2 cuối hành lang giữ nguyên,', 'có song (không đục thành cửa D2)'], 12.0, 5.3)
+        callout(v, 13.6, 2.85, ['Mái hắt 2,5×1,2m che D10 + S2 (đợt 1),', '+2,95 sát tường → +2,72 mép ngoài'], 9.5, 3.9)
         louver(v, 11.8, 13.0, 2.95, 3.35); callout(v, 12.4, 3.3, 'O7 chớp hồi 1.200×400 [17]', 10.0, 5.7)
         callout(v, 17.15, 1.6, 'W3 1.200×1.200 đón gió Tây Nam [17] (GĐ6)', 16.4, 5.45)
         callout(v, 15.9, 1.3, 'Bồn 1.000L, bệ 0,5m + bơm', 15.2, 4.75)
@@ -369,18 +369,18 @@ def sheet_schedule(sh):
     view_title(sh, 30, 280, 'BẢNG THỐNG KÊ CỬA ĐI – CỬA SỔ', '–')
     rows = [
         ['D1', 'Cửa chính nhà chính (vào lab)', '2.800×3.000', '1', 'Cửa xếp/cuốn hiện trạng', 'Giữ; thêm cửa lưới chống muỗi bên trong', 'Hiện trạng'],
-        ['D2', 'Cửa sau hành lang (ra vườn, ao)', '950×2.000 + ô kính trên tới +2.400', '1', 'Thép hộp bọc tôn kín, 2 chốt trong + khoá, ô kính trên có song (01/2027, chủ nhà muốn kín)', 'Phá bệ cửa sổ cũ, giữ lanh tô cũ; dưới mái hắt 1,2m', 'Đợt 1 – mới'],
         ['D3', 'Lab → nhà phụ (bếp)', '900×2.200', '1', 'Gỗ hiện trạng, mở về bếp', 'Đợt 2 nâng nền: nâng lanh tô', 'Hiện trạng'],
         ['D4', 'Hành lang → khu giặt', '800×2.100 + ô kính trên', '1', 'Đục mới (đoạn này đang là tường kín); cửa nhựa, lanh tô đổ +2.600', 'Nâng nền sau vẫn cao 2,1m; đèn cảm biến 2 bên', 'Đợt 1 – mới'],
         ['D5', 'Phòng ngủ 1', '800×2.200', '1', 'Gỗ đỏ ô kính mờ', 'Giữ, thay bản lề, khoá', 'Hiện trạng'],
         ['D6', 'Phòng ngủ 2/kho', '800×2.200', '1', 'Gỗ đỏ ô kính mờ', 'Giữ', 'Hiện trạng'],
-        ['D7', 'Cửa nhà phụ (lối vào hằng ngày)', '2.000×2.650', '1', '2 cánh cao 2.200 nhôm hệ thường sơn tĩnh điện xanh cổ vịt, nửa trên kính mờ 5mm + ô kính trên (rẻ hơn khung sắt hộp; cửa sắt cũ duy nhất đã dùng cho D2)', 'Lanh tô +2.650 [10]', 'GĐ4'],
+        ['D7', 'Cửa nhà phụ (lối vào hằng ngày)', '2.000×2.650', '1', '2 cánh cao 2.200 nhôm hệ thường sơn tĩnh điện xanh cổ vịt, nửa trên kính mờ 5mm + ô kính trên (rẻ hơn khung sắt hộp; cửa sắt cũ duy nhất đã dùng cho D10)', 'Lanh tô +2.650 [10]', 'GĐ4'],
         ['D8', 'Bếp → khu giặt', '800×2.100', '1', 'Cửa gỗ/nhựa, mở về phía bếp. Đợt 1 để ô trống treo rèm', 'a 11,45–12,25 [2]; đợt 1 vách tôn kín, bếp tạm kê sát', 'GĐ4'],
         ['D9', 'Cửa WC 1 (tắm + bồn cầu)', '700×2.080', '1', 'Cửa lùa nhựa lõi thép, ray treo mặt ngoài, lùa về phía bếp', 'Khoá mở được từ ngoài; chiếu nghỉ 0,9×0,9 trước cửa', 'Đợt 1'],
         ['D11', 'Cửa WC 2 (bồn cầu)', '700×2.080', '1', 'Cửa lùa nhựa lõi thép', 'WC 2 chừa chỗ', 'Đợt 2'],
         ['D10', 'Cửa sau khu giặt', '800×2.650', '1', 'Cửa sắt cũ có sẵn lắp lại, cao 2.100 + ô kính mờ có song trên, mở ra', 'Lanh tô +2.650 [10]; dưới mái hắt 1,2m', 'Đợt 1'],
         ['V1', 'Vòm khách → hành lang', '1.100×2.500', '1', 'Ô trống', '', 'Hiện trạng'],
         ['S1', 'Cửa sổ hông phải', '1.200×1.400, đáy +1.000', '3', 'Sắt kính hiện trạng', 'Thêm lưới; nếu là cánh lùa thì đổi 2 cánh mở quay ra ngoài 90° làm cánh đón gió (KT-16)', 'Hiện trạng'],
+        ['S2', 'Cửa sổ cuối hành lang', '950×1.450, đáy +900', '1', 'Sắt kính hiện trạng, giữ nguyên; kiểm tra song', 'Không đục thành cửa D2 (02/01/2027): D10 cách 0,4m đã ra vườn sau; dưới mái hắt 1,2m', 'Hiện trạng'],
         ['W3', 'Cửa sổ sau P.ngủ 2 (đón gió Tây Nam)', '1.200×1.200, đáy +1.000', '1', 'Khung nhôm/gỗ, kính trơn, 2 cánh mở quay + lưới', 'Đục mới, lanh tô BTCT; nối mái hắt thêm 2,5m che W3', 'GĐ6'],
         ['W1', 'Cửa sổ rộng trước nhà phụ', '2.050×1.350, đáy +0.900', '1', 'GĐ4: nhôm thường 2 cánh lùa như W2, kính mờ 5mm, lưới lùa, không ô chia; song sắt hộp 14 a120 phía trong (01/2027, chủ nhà muốn kín). Về sau: gắn thêm hộp ốp viền + bệ nhô 150 bằng gỗ thông sơn PU theo ảnh mẫu', 'Thay S2 (theo ảnh mẫu)', 'GĐ4'],
         ['W2', 'Cửa sổ rộng hông bếp', '2.000×900, đáy +1.350', '1', 'Đáy +1.350 để cao hơn mặt bếp +1.300 sau khi nâng nền đợt 2; đỉnh +2.250. Kính mờ + song sắt trong a120 (chủ nhà muốn kín). Làm đơn giản cho đỡ vật liệu: nhôm hệ thường màu xám, kính mờ 5mm, 2 cánh lùa + lưới chống muỗi lùa; không hộp gỗ, không ốp viền, không bệ (bậu vữa láng dốc ra ngoài)', 'Thay S3; chỉ W1 mặt trước làm theo mẫu có bệ', 'GĐ4'],
@@ -427,10 +427,11 @@ REVIEW = [
     ['17', 'Thông gió theo hướng', 'Phòng ngủ chỉ có cửa sổ hông phải, song song cả 2 mùa gió → đóng cửa phòng là bí; khoang mái tôn tích nhiệt.', 'W3 vách sau P.ngủ 2, O3 trên cửa D5/D6, O6 giữa 2 phòng, O7 hồi mái nhà phụ; S1 mở quay làm cánh đón gió (KT-16). O5 áp mái để đợt 2.', 'Cao', '+3–4,5tr'],
     ['18', 'Nắng hông trái', 'Vách bếp hướng Đông Nam nắng sáng gắt; 3 cây tán cao đề xuất trước đây sát ống thoát, bãi thấm.', 'Bỏ 3 cây (27/12); nhà xe 3,55×6,7m sát hông trái nhà phụ, mái che nắng sáng.', 'Vừa', '0'],
     ['19', 'Bàn làm việc lab', 'Bàn kê sát cửa sắt trước: không thực tế (chủ nhà 01/2027).', 'Bàn 2,0×1,2 sát vách phòng ngủ 1, tủ mạng cạnh bàn; bàn gỗ cũ làm bàn ăn đợt 1, chừa 0,8m trước tủ điện.', 'Cao', '0'],
-    ['20', 'Kín đáo', 'Bông gió, khe thoáng hở: người ngoài nhìn vào, chui lọt (chủ nhà 01/2027).', 'Bỏ hết bông gió, khe thoáng; W1, W2 kính mờ + song trong; D2 thép bọc tôn 2 chốt; khu giặt quạt hút + ô chớp có song.', 'Cao', '≈0'],
+    ['20', 'Kín đáo', 'Bông gió, khe thoáng hở: người ngoài nhìn vào, chui lọt (chủ nhà 01/2027).', 'Bỏ hết bông gió, khe thoáng; W1, W2 kính mờ + song trong; bỏ cửa D2, giữ cửa sổ cũ; khu giặt quạt hút + ô chớp có song.', 'Cao', '≈0'],
     ['21', 'Bếp tạm đợt 1', 'Nhà phụ phía trước để GĐ4, cần chỗ nấu ngay khi dọn vào; chủ nhà giữ bếp gas, tận dụng bàn gỗ.', 'Bếp tạm 2,9m trong khu giặt (KT-11): tủ lạnh → chậu → sơ chế → gas → đặt nồi, ghép tủ gỗ thấp + bàn văn phòng có sẵn.', 'Cao', '~2tr'],
     ['22', 'Hầm tự hoại', 'Bể nhựa 2.000L dễ nổi khi triều cao; bồn composite neo đã xét rồi bỏ.', 'Hầm xây gạch 3 ngăn ~3m³ (27/12; chủ nhà bỏ composite 02/01/2027). Tạm dừng đào tới khi đo triều cường + thử thấm (N-02).', 'Cao', 'nhóm bể ≈29,9tr'],
-    ['23', 'Nắng, mưa tạt', 'Chưa tính nắng từng mặt; mưa Tây Nam tạt mặt sau.', 'Tính NOAA (01/01/2027): mái hắt 1,2m trên D10, D2; túi khí dưới tôn; ống xuống đầu sau máng; rèm 2 cửa sổ hông phải (KT-16).', 'Vừa', '+2,4tr'],
+    ['23', 'Nắng, mưa tạt', 'Chưa tính nắng từng mặt; mưa Tây Nam tạt mặt sau.', 'Tính NOAA (01/01/2027): mái hắt 1,2m trên D10, S2; túi khí dưới tôn; ống xuống đầu sau máng; rèm 2 cửa sổ hông phải (KT-16).', 'Vừa', '+2,4tr'],
+    ['24', 'Hai cửa ra sau sát nhau', 'Cửa D2 cuối hành lang cách cửa D10 khu giặt 0,4m, cùng ra vườn sau; phải phá bệ cửa sổ dưới lanh tô cũ.', 'Bỏ D2, giữ cửa sổ cũ S2 (02/01/2027); ra sau qua D4 → D10, thêm ~1,5m; bớt 1 cửa phải khoá.', 'Vừa', '−3,25tr'],
 ]
 
 
@@ -440,7 +441,7 @@ def sheet_review(sh):
     cols = [('#', 8), ('Hạng mục', 38), ('Vấn đề phát hiện', 132), ('Đề xuất (đã đưa vào bản vẽ)', 140), ('Ưu tiên', 16), ('Chi phí thêm', 46)]
     y = table(sh, 30, 266, cols, REVIEW, 1.9, 4.6)
     notes(sh, 30, y - 6, 'TỔNG HỢP', [
-        'Gói tối thiểu dọn vào ở (22/12/2026, giá 02/01/2027 ≈152,5tr, trang Gói tối thiểu): điện, WC + khu giặt + bếp tạm, hầm, sơn, mái khu giặt, mái hắt sau. Nhà phụ phía trước, bếp lớn, sân, tường rào, nhà xe: GĐ4–GĐ6 (trang Tổng thể).',
+        'Gói tối thiểu dọn vào ở (22/12/2026, giá 02/01/2027 ≈149,0tr, trang Gói tối thiểu): điện, WC + khu giặt + bếp tạm, hầm, sơn, mái khu giặt, mái hắt sau. Nhà phụ phía trước, bếp lớn, sân, tường rào, nhà xe: GĐ4–GĐ6 (trang Tổng thể).',
         'Giữ nguyên: vị trí WC, bếp 1 dãy (GĐ4), hầm tự hoại sân trước bếp, tủ điện 24 module, mặt tiền kín đáo.',
         'Rà soát chi phí độc lập 21/11/2026 đã sửa vào bản vẽ: bỏ đóng tủ kho, tủ giày; nhà phụ không lát gạch; WC bồn cầu 2 khối, rèm tắm thay vách kính, bỏ O2; W1 vật liệu rẻ hơn giữ dáng; mái hắt sau chỉ 5m, mái hiên 4,6m; O5 dời đợt 2; cổng chính chỉ đi bộ; gờ chắn chỉ a0–23, rãnh hở thay B200; bồn nước bệ 0,5m + bơm tăng áp; cáp nguồn 2×16; bể tự hoại tấm lót chống nổi dày hơn. Chủ nhà chốt hoãn sang đợt 2: W3, O3, O6, D8, quạt trần, hộp + bệ gỗ W1, mái hiên trước, đá mặt bếp; D7 đổi nhôm hệ thường; chừa chỗ máy rửa chén.',
         'Chi phí thêm là ước tính sơ bộ, chưa có báo giá thợ địa phương.',
@@ -461,7 +462,7 @@ def sheet_cover(sh, index_rows):
         'Bản v2.0 (02/01/2027) đồng bộ với các trang web của dự án. Tờ E-01, E-02 (điện), N-01, N-02 (nước), M-01 (mạng) đọc thẳng dữ liệu của he-thong.js và trang Tự làm điện, Nước, Mạng; phụ lục PDF in lại từ chính các trang đó.',
         'Giai đoạn: Đợt 1 = gói tối thiểu dọn vào ở (điện, WC + khu giặt + bếp tạm, hầm, sơn). GĐ4 nhà phụ + bếp lớn; GĐ5 tường, cổng, sân, nhà xe; GĐ6 tiện nghi (W3, O3, O6, camera…). Giá ở trang Gói tối thiểu, Tổng thể.',
         'Kích thước hiện trạng là ước tính từ mô hình – thợ/kỹ sư ĐO KIỂM TẠI CHỖ trước khi thi công, sai lệch báo lại để chỉnh bản vẽ.',
-        'Hạng mục kết cấu (đục cửa D4, D2, mái hắt, hầm tự hoại, PA sân thượng/lầu) cần kỹ sư có chứng chỉ kiểm tra và ký.',
+        'Hạng mục kết cấu (đục cửa D4, mái hắt, hầm tự hoại, PA sân thượng/lầu) cần kỹ sư có chứng chỉ kiểm tra và ký.',
         'Ô lục giác số xanh [n]: điểm tối ưu sau rà soát 19/11/2026, sửa theo rà soát chi phí 21/11/2026 (xem KT-04, KT-14).',
     ], 110, 1.85)
     notes(sh, 255, 158, 'GIẢ ĐỊNH CẦN XÁC NHẬN', [

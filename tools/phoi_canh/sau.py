@@ -21,11 +21,11 @@ WA=mat('nuoc',(.055,.075,.05),.04,bump=(.12,.02,3.2),spec=.6);box(-20,-5,-1.0,90
 for i in range(9):
     o=cyl(12.9+i*.03+random.uniform(-.08,.08),19.1+i*.72,Y+.0,.27,.05,CO,9,.26,False);o.rotation_euler[2]=random.random()*6;o.scale=(1.15,.85,1)
 # ---- nha chinh that: mai ton doc ve sau
-nhachinh(D4=True,D2=True)
+nhachinh(D4=True)  # 02/01/2027 bo cua D2, giu cua so cu (D10 cach 0,4m)
 XB=mat('xmsach',(.25,.24,.22),.9,bump=(.35,.005,16),var=.36,vs=.55);AL=SS
 w0,w1=14.3,15.35
 R_=RW+.2
-wall('x',13.98,18.5,-.4,R_-13.96,.03,zr(18.5)+.4,[(w0+.05-13.98,w1-.05-13.98,.4,2.75)],XB)
+wall('x',13.98,18.5,-.4,R_-13.96,.03,zr(18.5)+.4,[(w0+.05-13.98,w1-.05-13.98,1.3,2.75)],XB)
 ys=[5.5,8,11,14,18.5]
 vs=[(R_+.005,5.5,-.4),(R_+.005,18.53,-.4),(R_+.005,18.53,zr(18.53)),(R_+.005,5.5,zr(5.5))]
 def pgx(b0,b1,z0,z1t):obj('h',[(R_+.004,b0,z0),(R_+.004,b1,z0),(R_+.004,b1,z1t(b1)),(R_+.004,b0,z1t(b0))],[(0,1,2,3)],XB)

@@ -74,8 +74,8 @@ def sheet_long_sections(sh):
     sec_long(sh, 'A', 14.8, 190, 'MẶT CẮT A-A (dọc qua hành lang nhà chính, nhìn về hông trái)', [
         (4.0, 4.56, ['Mái hiện trạng: tôn sau tường chắn mái +4.500', '(giả định – khảo sát lại, chống dột trước khi vào ở)'], 5.5, 5.25),
         (12.0, 3.31, 'Trần thả nhựa hiện trạng +3.300', 12.5, 3.9),
-        (18.4, 2.0, ['Cửa sau D2 950×2.400 (phá bệ cửa sổ cũ)', 'giữ lanh tô cũ, kỹ sư kiểm tra'], 19.5, 1.2),
-        (19.2, 2.7, 'Mái hắt tôn 1,2m', 20.0, 3.3),
+        (18.4, 1.6, ['Cửa sổ cũ S2 giữ nguyên', '(bỏ cửa D2: D10 cách 0,4m)'], 20.9, 1.0),
+        (19.2, 2.7, 'Mái hắt tôn 1,2m', 20.9, 3.3),
         (9.0, -0.05, 'Nền BT hiện trạng + gạch men; đợt 2 nâng +0.450', 9.5, -0.6),
     ])
     sec_long(sh, 'B', 9.0, 84, 'MẶT CẮT B-B (dọc qua hầm tự hoại – bếp – WC, nhìn về hông trái)', [

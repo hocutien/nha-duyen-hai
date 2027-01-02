@@ -3,7 +3,7 @@ from plan import *
 PROPOSALS = [
     ('1', 11.3, 18.0, 'Bậc lên WC (27/12): chiếu nghỉ 0,9×0,9m (+0,5) trước cửa lùa D9 + 2 bậc cao 170, rộng 300 quay ra cửa hành lang D4 + tay vịn. Bậc làm tạm (khung gạch, tấm đan rời), nâng nền khu giặt thì bỏ.'),
     ('16', 13.55, 16.95, 'Đợt 1 làm 1 WC (tắm + bồn cầu). Khu giặt nền ±0: lavabo a 11,62–12,17, máy giặt + sấy a 12,33–12,95 sát vách sau, ống chính bắt đầu cạnh máy. Bếp tạm dọc vách trước, đúng chỗ WC 2 (KT-11). WC 2 (bồn cầu + lavabo) xây sau khi nâng nền, ống Ø90 chờ sẵn trong nền WC 1.'),
-    ('20', 11.0, 19.05, 'Khu giặt kín (01/2027, chủ nhà muốn kín): bỏ bông gió, khe thoáng; thoát nóng bằng quạt hút trên bếp gas + ô chớp nhôm có song trên chậu; mái hắt 1,2m che 2 cửa sau D10, D2 (mặt sau hứng mưa Tây Nam).'),
+    ('20', 11.0, 19.05, 'Khu giặt kín (01/2027, chủ nhà muốn kín): bỏ bông gió, khe thoáng; thoát nóng bằng quạt hút trên bếp gas + ô chớp nhôm có song trên chậu; mái hắt 1,2m che cửa sau D10 và cửa sổ cũ S2 (mặt sau hứng mưa Tây Nam).'),
     ('17', 16.6, 18.95, 'Thông gió theo hướng thửa (mặt tiền 49,7° Đông Bắc – sau 229,7° Tây Nam): W3 sau P.ngủ 2, ô thoáng trên cửa D5, D6 (O3), vách 2 phòng ngủ (O6), chớp hồi mái nhà phụ (O7); O5 áp mái để đợt 2. Xem KT-16.'),
     ('18', 7.0, 11.2, 'Nhà xe 3,55×6,7m sát hông trái nhà phụ (27/12): mái nhà xe che nắng sáng Đông Nam cho vách bếp, thay 3 cây tán cao (bỏ vì rễ sát ống thoát, bãi thấm).'),
     ('2', 11.85, 14.55, 'Cửa D8 (bếp → khu giặt) ở a 11,45–12,25, mở về phía bếp; làm ở GĐ4 cùng nhà phụ. Đợt 1 vách tôn kín, bếp tạm kê sát.'),
@@ -24,7 +24,7 @@ PROPOSALS = [
 def plan_base(sh, v, tags=True):
     plan_walls(v, tags=tags)
     # mai hien de xuat (net dut, tren cao)
-    for (a0, b0, a1, b1, lab) in [(9.4, 5.6, 13.95, 7.75, 'Mái hiên 2,1m (GĐ4)'), (12.9, 18.5, 15.4, 19.7, 'Mái hắt 1,2m D10, D2 (đợt 1)')]:
+    for (a0, b0, a1, b1, lab) in [(9.4, 5.6, 13.95, 7.75, 'Mái hiên 2,1m (GĐ4)'), (12.9, 18.5, 15.4, 19.7, 'Mái hắt 1,2m D10, S2 (đợt 1)')]:
         v.rect(a0, b0, a1, b1, edge=BLU if 'đề xuất' in lab else GRY, lw=.2, dash=[2, 1], layer='MAI')
         v.text((a0 + a1) / 2, b0 + .15, lab, 1.5, anc='c', col=BLU if 'đề xuất' in lab else GRY)
     # hien, bac tam cap
@@ -134,7 +134,7 @@ def sheet_existing(sh):
     v.rect(8.05, 15.3, 11.45, 18.45, edge=RED, lw=.3, dash=[1.5, 1]); v.text(9.75, 16.9, 'WC CŨ – phá dỡ, xây lại tại chỗ', 1.8, anc='c', col=RED)
     v.circle(OLD_PIT[0], OLD_PIT[1], .7, edge=RED, lw=.3, dash=[1.5, 1]); v.text(OLD_PIT[0] + .9, OLD_PIT[1], 'Hầm cầu cũ: hút sạch, rắc vôi, lấp cát, đậy BT', 1.7, col=RED)
     v.circle(WELL[0], WELL[1], .25, edge=BLU, lw=.3); v.text(WELL[0] - .4, WELL[1] + .4, 'Giếng khoan (giữ)', 1.7, anc='r', col=BLU)
-    v.text(14.8, 18.8, 'Cửa sổ cuối hành lang → đục thành cửa sau D2 (đợt 1)', 1.7, col=RED)
+    v.text(14.8, 18.8, 'Cửa sổ cuối hành lang S2: giữ nguyên', 1.7, col=GRY)
     v.text(16.0, 4.0, 'HIÊN', 2.0, anc='c', bold=True)
     for name, a, b, S in ROOMS[1:5]:
         v.text(a, b, name, 2.0, anc='c', bold=True)
@@ -152,6 +152,6 @@ def sheet_existing(sh):
     notes(sh, 255, 200, 'PHÁ DỠ / THÁO (đợt 1)', [
         'Tháo vách tôn cũ nhà tạm (giữ mái, cột gỗ, thay vít có long đền cao su).',
         'Phá dỡ WC cũ; hút sạch, khử trùng, lấp hầm cũ.',
-        'Phá bệ cửa sổ cuối hành lang thành cửa đi D2 950 × 2.400 (cánh 2.000 + ô kính trên), giữ lanh tô cũ – kỹ sư kiểm tra lanh tô, chống đỡ tạm trước khi cắt.',
+        'Giữ cửa sổ cuối hành lang S2, không phá bệ làm cửa D2 (02/01/2027): cửa D10 khu giặt cách 0,4m đã ra vườn sau.',
         'Không đục tường chịu lực khác. Mọi lỗ xuyên tường (ống, máy lạnh) khoan rút lõi.',
     ], 60, 1.9, col=RED)

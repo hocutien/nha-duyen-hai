@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461407.771678241
+2461408.2640046296
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461407.771678241
+2461408.2640046296
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{18FB0066-0AEC-4102-9BA6-F782C9AF13FB}
+{94BB3F1D-F5E9-4CE9-8FA1-944925CD8066}
   9
 $VERSIONGUID
   2
-{56DE3E4B-EE90-4AFA-87C5-EC9ABD9D03A4}
+{994E6205-0E1A-4DAA-AEB0-C5F28AEF6427}
   9
 $EXTNAMES
 290
@@ -7003,7 +7003,7 @@ AcDbText
  40
 105.0
   1
-Mái hắt 2,5×1,2m (D10, D2)
+Mái hắt 2,5×1,2m (D10, S2)
  72
 1
  11
@@ -9569,7 +9569,7 @@ AcDbText
  40
 142.5
   1
-Mái hắt 1,2m sau nhà (đợt 1, 01/2027): a 12,9–15,4 che 2 cửa
+Mái hắt 1,2m sau nhà (đợt 1, 01/2027): a 12,9–15,4 che cửa
  11
 19125.0
  21
@@ -9601,7 +9601,7 @@ AcDbText
  40
 142.5
   1
-sau D10, D2 (mặt sau hứng mưa Tây Nam), khung sắt hộp bắt
+sau D10 và cửa sổ cũ S2 (mặt sau hứng mưa Tây Nam), khung
  11
 19350.0
  21
@@ -9633,7 +9633,7 @@ AcDbText
  40
 142.5
   1
-vào tường bằng bulông nở, tôn cũ +2,95 sát tường → +2,72 mép
+sắt hộp bắt vào tường bằng bulông nở, tôn cũ +2,95 sát tường
  11
 19350.0
  21
@@ -9665,7 +9665,7 @@ AcDbText
  40
 142.5
   1
-ngoài; láng nền dưới mái dốc ra ngoài. Nối thêm che W3 khi
+→ +2,72 mép ngoài; láng nền dưới mái dốc ra ngoài. Nối thêm
  11
 19350.0
  21
@@ -9697,7 +9697,7 @@ AcDbText
  40
 142.5
   1
-làm W3.
+che W3 khi làm W3.
  11
 19350.0
  21
@@ -14451,7 +14451,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T18:31:13.946820+00:00
+1.4.5 @ 2027-01-02T06:20:10.717090+00:00
   0
 VISUALSTYLE
   5
@@ -21013,7 +21013,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T18:31:13.961511+00:00
+1.4.5 @ 2027-01-02T06:20:10.726750+00:00
   0
 ENDSEC
   0
