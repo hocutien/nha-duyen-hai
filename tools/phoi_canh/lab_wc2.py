@@ -1,20 +1,4 @@
-# lab PC trong phong khach cu (a 14,2-18,5; b 5,7-10), vach kinh tach loi di D1 - vom
-KT=mat('kinhtrong',(.80,.92,.90),.05);[q_ for q_ in KT.node_tree.nodes if q_.type=='BSDF_PRINCIPLED'][0].inputs['Alpha'].default_value=.13
-VT=mat('vachtrang',(.74,.735,.71),.6)
-def vk(ax,p,s0,s1,cua=None,cot=()):
-    H_=zc(9)-.01
-    def B(u,v,z0,z1,d,m):
-        if v-u>.004:box(u,p-d,z0,v-u,2*d,z1-z0,m) if ax=='x' else box(p-d,u,z0,2*d,v-u,z1-z0,m)
-    segs=[(s0,s1)] if not cua else [(s0,cua[0]),(cua[1],s1)]
-    for u,v in segs:
-        B(u,v,0,.95,.025,VT);B(u,v,.95,H_,.004,KT);B(u,v,.93,.98,.03,DE);B(u,v,2.12,2.17,.03,DE)
-    B(s0,s1,H_-.05,H_,.03,DE)
-    if cua:B(cua[0],cua[1],2.17,H_,.004,KT);B(cua[0],cua[1],2.12,2.17,.03,DE)
-    for c in(s0+.02,s1-.02)+tuple(cot)+(cua or ()):B(c-.022,c+.022,0,H_,.03,DE)
-vk('x',8.15,14.21,15.95,None,(15.08,));vk('y',15.92,8.15,9.99,(8.52,9.36))
-g=[(.03,0,1.05,.05,.03,2.1,DE),(.80,0,1.05,.05,.03,2.1,DE),(.415,0,2.08,.8,.03,.05,DE),(.415,0,.03,.8,.03,.06,DE),(.415,0,1.05,.76,.008,2.05,KT),(.74,-.03,1.05,.02,.04,.3,IN)]
-mt_=Matrix.Translation((15.95,8.54,.01))@Matrix.Rotation(-.22,4,'Z')
-for x,y,z,a_,b_,c_,m in g:o=box(-a_/2,-b_/2,-c_/2,a_,b_,c_,m,.003);o.matrix_world=mt_@Matrix.Translation((x,y,z))
+# lab PC trong phong khach cu (a 14,2-18,5; b 5,7-10), de trong, khong vach ngan (chu nha bo vach kinh 02/01/2027)
 # rem kin sat cua sat truoc
 RM=mat('remlab',(.20,.255,.25),.95,bump=(.3,.004,40))
 def man(ax,p,s0,s1,z0,z1,m,k=1.05,d=.035):
