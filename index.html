@@ -28,7 +28,7 @@ nav a{color:#dfe8e8;text-decoration:none;padding:13px 14px;white-space:nowrap;fo
 // Toa do (m): x doc lo, y tu lo vao trong. n: [diem toi, x cua, y cua, huong nhin khi toi (do, 0 = nhin vao trong, 90 = sang phai)]
 const P={
 san:{t:'Sân trước',s:'Cửa đi bộ, đá bước, chỗ để xe máy có mái',p:[11.3,3.4],h:-20,n:[['hien',10,5.2,-35]]},
-hien:{t:'Góc về nhà',s:'Rửa chân, sơ chế đồ ăn, cởi giày',p:[9.75,5.55],h:-35,n:[['san',11,4,150],['bep',10.1,7.7,-35]]},
+hien:{t:'Hiên nhà phụ',s:'Hiên gạch tàu, ghế băng cởi giày, cửa vào bếp',p:[9.75,5.55],h:-35,n:[['san',11,4,150],['bep',10.1,7.7,-35]]},
 khach:{t:'Lab PC',s:'Phòng khách cũ, để trống, không vách ngăn',p:[16.95,7.65],h:20,n:[['hl',15.9,8.95,0],['bep',15.7,8.3,-40]]},
 lab1:{t:'Lab lúc dọn vào',s:'Đợt 1: đồ đang có, bàn gỗ cũ làm bàn ăn. 16h ngày 21/4, cửa sổ kính mờ đóng',p:[15.55,8.7],h:145,d1:1,n:[['hl',14.8,10,0]]},
 hl:{t:'Hành lang',s:'',p:[15,11.7],h:0,n:[['khach',15.4,10,20],['lab1',14.75,10,145],['bep',14.6,10,200],['ngu1',15.9,13.5,95],['hl2',15,16,0]]},
@@ -42,7 +42,7 @@ wc2:{t:'WC 2',s:'Làm sau khi nâng nền khu giặt',p:[13.2,16.3],h:215,n:[['g
 bep:{t:'Bếp và bàn ăn',s:'Móc chìa khóa, kệ nón ở vách cạnh cửa',p:[10,9.35],h:10,n:[['hien',10.1,7.7,-150],['khach',14.1,8.9,20],['giat',11.85,15.3,-70]]},
 vuon:{t:'Vườn sau',s:'Giàn hoa giấy, bàn trà',p:[14.55,20.45],h:-25,n:[['giat',13.5,18.4,180],['xuong',11.4,20.95,-50],['de',15.85,23.7,10]]},
 xuong:{t:'Xưởng mộc, sửa xe',s:'Một phòng rộng, chỗ sửa một xe',p:[9.35,20.95],h:-45,n:[['vuon',11.4,20.95,60]]},
-de:{t:'Đê sát ao',s:'Đê kiêm lối dạo',p:[14,25.1],h:150,n:[['vuon',15.3,23.9,195]]}};
+de:{t:'Mép ao sau vườn',s:'Bờ đất tự nhiên, rào lưới, không làm kè',p:[14,25.1],h:150,n:[['vuon',15.3,23.9,195]]}};
 const $=q=>document.querySelector(q),D=Math.PI/180,V=$('#v'),C=$('#c'),mt=$('#mt'),gi=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl=C.getContext('webgl',{antialias:false,alpha:false}),W,H,yaw=0,pit=-7*D,fov,zoom=1,cur,busy=false,can=true;const T={};
 const vs='attribute vec2 a;varying vec2 q;void main(){q=a;gl_Position=vec4(a,0.,1.);}',

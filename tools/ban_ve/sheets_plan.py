@@ -5,11 +5,11 @@ PROPOSALS = [
     ('16', 13.55, 16.95, 'Đợt 1 làm 1 WC (tắm + bồn cầu). Khu giặt nền ±0: lavabo a 11,62–12,17, máy giặt + sấy a 12,33–12,95 sát vách sau, ống chính bắt đầu cạnh máy. Bếp tạm dọc vách trước, đúng chỗ WC 2 (KT-11). WC 2 (bồn cầu + lavabo) xây sau khi nâng nền, ống Ø90 chờ sẵn trong nền WC 1.'),
     ('20', 11.0, 19.05, 'Khu giặt kín (01/2027, chủ nhà muốn kín): bỏ bông gió, khe thoáng; thoát nóng bằng quạt hút trên bếp gas + ô chớp nhôm có song trên chậu; mái hắt 1,2m che cửa sau D10 và cửa sổ cũ S2 (mặt sau hứng mưa Tây Nam).'),
     ('17', 16.6, 18.95, 'Thông gió theo hướng thửa (mặt tiền 49,7° Đông Bắc – sau 229,7° Tây Nam): W3 sau P.ngủ 2, ô thoáng trên cửa D5, D6 (O3), vách 2 phòng ngủ (O6), chớp hồi mái nhà phụ (O7); O5 áp mái để đợt 2. Xem KT-16.'),
-    ('18', 7.0, 11.2, 'Nhà xe 3,55×6,7m sát hông trái nhà phụ (27/12): mái nhà xe che nắng sáng Đông Nam cho vách bếp, thay 3 cây tán cao (bỏ vì rễ sát ống thoát, bãi thấm).'),
+    ('18', 5.0, 13.6, 'Nhà xe 4,0×6,7m sát hông trái nhà phụ (02/01/2027 rộng thêm 0,4m): mái nhà xe che nắng sáng Đông Nam cho vách bếp, che luôn sàn nước ở góc trước, kéo tới b 7,8 luồn dưới mái hiên; thay 3 cây tán cao (bỏ vì rễ sát ống thoát, bãi thấm).'),
     ('2', 11.85, 14.55, 'Cửa D8 (bếp → khu giặt) ở a 11,45–12,25, mở về phía bếp; làm ở GĐ4 cùng nhà phụ. Đợt 1 vách tôn kín, bếp tạm kê sát.'),
     ('3', 9.7, 14.25, 'Chỗ chứa đồ dọc vách WC phía bếp (GĐ4): tủ gỗ thấp + tủ nhựa có sẵn (đợt 1 tủ gỗ thấp dùng ở bếp tạm); kệ sắt lớn có sẵn ở vách phải. Không đóng tủ mới.'),
-    ('4', 9.9, 7.1, 'Góc về nhà (27/12): sàn nước 1,4×1,4m (+0,27) rửa chân, sơ chế; hiên khô trước D7 có kệ giày + ghế, móc chìa khoá, áo mưa ở vách cạnh cửa.'),
-    ('5', 13.2, 6.0, 'Mái hiên trước 2,1×4,6m (a 9,4–14,0) che D7, W1 và 3 xe máy, +2,8 sát tường → +2,6 mép ngoài; GĐ4 nối dài che sàn nước.'),
+    ('4', 9.9, 7.1, 'Góc về nhà (02/01/2027): sàn nước 1,1×1,4m (+0,27) dời sang hông trái, góc trước nhà xe, vách gỗ cũ cao 1,9m che phía sân; hiên gạch tàu 1,25×4,85m (+0,30) trước D7: ghế băng gỗ cũ + kệ giày, trần phên tre, đèn dây, 2 chậu cây, mành tre đầu hiên; tường nhà phụ sơn vàng đất.'),
+    ('5', 13.2, 6.0, 'Mái hiên trước 2,1×4,6m (a 9,4–14,0) che D7, W1 và 3 xe máy, +2,8 sát tường → +2,6 mép ngoài; GĐ4 nối dài tới a 6,9 che ghế băng, đầu hiên.'),
     ('6', 9.0, 12.95, 'Bỏ lồng bình gas ngoài vách (27/12, xe chạy sát). Đợt 1: bình gas trong gầm bàn văn phòng dưới bếp tạm. GĐ4: bình trong hộc tủ dưới bếp âm 1 gas + 1 từ, hộc có lỗ thoáng sát đáy (KT-12).'),
     ('19', 16.9, 7.75, 'Lab PC ở phòng khách cũ (27/12): bàn làm việc 2,0×1,2 sát vách phòng ngủ 1, tủ mạng cạnh bàn; không kê bàn sát cửa sắt trước (01/2027). Bàn gỗ cũ làm bàn ăn đợt 1, chừa trống 0,8m trước tủ điện.'),
     ('7', 16.25, 11.45, 'P.ngủ 1: bỏ tủ áo (dời sang P.ngủ 2), giường đầu quay vách phải, 2 bên đều lên xuống được; dàn lạnh lên vách trước, không thổi thẳng đầu giường.'),
@@ -24,7 +24,7 @@ PROPOSALS = [
 def plan_base(sh, v, tags=True):
     plan_walls(v, tags=tags)
     # mai hien de xuat (net dut, tren cao)
-    for (a0, b0, a1, b1, lab) in [(9.4, 5.6, 13.95, 7.75, 'Mái hiên 2,1m (GĐ4)'), (12.9, 18.5, 15.4, 19.7, 'Mái hắt 1,2m D10, S2 (đợt 1)')]:
+    for (a0, b0, a1, b1, lab) in [(6.9, 5.6, 13.95, 7.75, 'Mái hiên 2,1m (GĐ4)'), (12.9, 18.5, 15.4, 19.7, 'Mái hắt 1,2m D10, S2 (đợt 1)')]:
         v.rect(a0, b0, a1, b1, edge=BLU if 'đề xuất' in lab else GRY, lw=.2, dash=[2, 1], layer='MAI')
         v.text((a0 + a1) / 2, b0 + .15, lab, 1.5, anc='c', col=BLU if 'đề xuất' in lab else GRY)
     # hien, bac tam cap
@@ -94,12 +94,12 @@ def sheet_furn_plan(sh):
     furn_plan(v)
     steps_plan(v); future_wc2(v)
     # ong thoat (nuoc.html 27/12), nha xe, goc ve nha
-    v.line([(7.3, 17.6), (7.3, 4.95), (7.95, 4.3), (8.3, 4.3)], .5, (.45, .3, .2), [3, 1]); v.text(7.15, 11.0, 'Ống thoát Ø90 đi nổi chân tường', 1.5, rot=90, col=(.45, .3, .2), anc='c')
-    v.rect(4.45, 8.6, 7.45, 15.3, edge=GRY, lw=.25, dash=[2, 1]); v.text(5.9, 12.0, 'NHÀ XE 3,55 × 6,7m (GĐ5)', 1.7, anc='c', rot=90, col=GRY)
+    v.line([(7.3, 17.6), (7.3, 4.95), (7.95, 4.3), (8.3, 4.3)], .5, (.45, .3, .2), [3, 1]); v.text(7.15, 12.7, 'Ống thoát Ø90 đi nổi chân tường', 1.5, rot=90, col=(.45, .3, .2), anc='c')
+    a0, a1, b0, b1 = CARPORT; v.rect(a0, b0, a1, b1, edge=GRY, lw=.25, dash=[2, 1]); v.text(5.4, 12.0, 'NHÀ XE 4,0 × 6,7m (GĐ5)', 1.7, anc='c', rot=90, col=GRY)
     v.rect(18.0, 9.6, 18.9, 10.4, edge=BLU, lw=.3, layer='DEXUAT'); v.text(18.45, 10.0, 'DN', 1.5, anc='c', va='m', col=BLU)
     v.rect(18.05, 12.45, 18.35, 13.25, edge=RED, lw=.2, dash=[1, .8]); v.text(18.5, 12.85, 'DN cũ', 1.3, col=RED)
-    v.rect(6.9, 6.3, 8.3, 7.7, edge=BLK, lw=.3); v.text(7.6, 7.0, 'Sàn nước', 1.5, anc='c', va='m'); v.text(7.6, 6.6, '+0,27', 1.3, anc='c', va='m', col=GRY)
-    v.rect(8.3, 6.5, 11.7, 7.75, edge=GRY, lw=.2, dash=[1.2, .8]); v.text(10.6, 6.75, 'Hiên khô +0,30 (GĐ4)', 1.3, anc='c', col=GRY)
+    v.rect(6.85, 8.8, 7.95, 10.2, edge=BLK, lw=.3); v.text(7.4, 9.75, 'Sàn', 1.3, anc='c', va='m'); v.text(7.4, 9.3, '+0,27', 1.2, anc='c', va='m', col=GRY); v.line([(6.85, 8.68), (7.78, 8.68)], .5, (.45, .3, .2)); v.text(6.7, 8.45, 'Vách gỗ che', 1.2, anc='r', col=(.45, .3, .2))
+    v.rect(6.9, 6.5, 11.75, 7.75, edge=GRY, lw=.2, dash=[1.2, .8]); v.text(8.2, 6.75, 'Hiên gạch tàu +0,30 (GĐ4)', 1.3, anc='c', col=GRY)
     # ham tu hoai xay 3 ngan (27/12)
     a0, a1, b0, b1 = TANK; v.rect(a0, b0, a1, b1, edge=(.3, .3, .3), lw=.25, dash=[2, 1])
     for bb in (3.1, 2.4): v.line([(a0 + .2, bb + .05), (a1 - .2, bb + .05)], .15, GRY, [1, .6])
